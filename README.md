@@ -1,0 +1,57 @@
+# Music — плеер официальной музыки в Telegram
+
+Mini app для бота [@befayer_music_bot](https://t.me/befayer_music_bot): каталог артистов, альбомы, синглы, концерты, поиск,
+«Моя музыка» (лайки хранятся в Telegram у каждого пользователя), очередь, перемешивание, повтор.
+
+- **Каталог** — Deezer API: дискография, обложки, пометки explicit. Запиканные (edited/clean) версии отбрасываются,
+  из двух изданий релиза остаётся оригинальное.
+- **Звук** — полная версия с официального канала артиста на YouTube (встроенный плеер), иначе 30-секундный фрагмент Deezer.
+  Источники — в `src/sources.ts`; лицензированные файлы можно добавить туда же, не трогая интерфейс.
+
+Ограничения YouTube: плеер должен быть виден (не меньше 200×200), поэтому при полной версии над мини-плеером
+показывается видео; на телефоне звук останавливается, когда Telegram свёрнут или экран заблокирован.
+
+## Разработка
+
+```bash
+pnpm install
+pnpm dev            # http://localhost:5180
+pnpm catalog        # пересобрать public/catalog.json (артисты — data/artists.json)
+```
+
+Добавить артиста: дописать его в `data/artists.json` (id ищется на `https://api.deezer.com/search/artist?q=…`,
+`youtubeChannels` — точные названия его официальных каналов, включая «… - Topic»), затем `pnpm catalog`.
+
+### Полные версии с YouTube
+
+1. [console.cloud.google.com](https://console.cloud.google.com) → создать проект → «APIs & Services» → «Enable APIs» →
+   **YouTube Data API v3** → Enable.
+2. «Credentials» → «Create credentials» → **API key**. Вписать в `.env` как `YOUTUBE_API_KEY`.
+3. `pnpm catalog`. Бесплатной квоты хватает примерно на 100 песен в день — найденное кешируется в
+   `data/youtube-cache.json`, так что просто запускай раз в день, пока не найдётся всё.
+4. Неверное совпадение или ненайденная песня — поправить руками в `data/youtube-overrides.json`:
+   `{ "<id трека Deezer>": "<id видео YouTube>" }` (или `null`, чтобы оставить фрагмент).
+
+## Публикация (GitHub Pages)
+
+Приложение живёт на **https://befayer.github.io/music-bot/** и обновляется само: каждый push в `main`
+собирает и выкладывает его (`.github/workflows/pages.yml`). Обновить каталог = `pnpm catalog` → commit → push.
+
+Если адрес поменялся — вписать его в `.env` как `APP_URL` и выполнить `pnpm bot:setup`
+(кнопка «Слушать» и описание бота).
+
+Необязательно: @BotFather → `/mybots` → бот → Bot Settings → Configure Mini App → Enable Mini App → тот же адрес.
+Тогда в профиле бота появится кнопка «Открыть» и ссылка `https://t.me/befayer_music_bot?startapp`.
+
+### Ответ на /start (по желанию)
+
+GitHub Pages отдаёт только статические файлы, поэтому бот на сообщения не отвечает — кнопка «Слушать» работает и без этого.
+Если нужен ответ на /start, функция `functions/telegram.ts` готова для Cloudflare Pages: задать там переменные
+`TELEGRAM_BOT_TOKEN`, `WEBHOOK_SECRET`, `APP_URL` и запустить `pnpm bot:setup` с `WEBHOOK_SECRET` в `.env`.
+
+Ссылки на конкретный релиз: `https://t.me/befayer_music_bot?startapp=album_<id>` (или `artist_<id>`).
+
+## Права
+
+Музыку проигрывают официальные плееры YouTube и Deezer; файлы не скачиваются и не хранятся. Все права принадлежат
+правообладателям. Для своих файлов (фоновое воспроизведение, без YouTube) нужна лицензия правообладателей.
