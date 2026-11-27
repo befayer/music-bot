@@ -61,7 +61,11 @@ export const storage = {
     };
     const cs = tg?.isVersionAtLeast("6.9") ? tg.CloudStorage : undefined;
     if (!cs) return Promise.resolve(local());
-    return new Promise((resolve) => cs.getItem(key, (err, v) => resolve(err ? local() : v || local())));
+    // Some clients never call back — don't let that block the app.
+    return new Promise((resolve) => {
+      const t = setTimeout(() => resolve(local()), 1500);
+      cs.getItem(key, (err, v) => (clearTimeout(t), resolve(err ? local() : v || local())));
+    });
   },
   set(key: string, value: string) {
     try {
