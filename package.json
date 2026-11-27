@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "catalog": "tsx --env-file-if-exists=.env scripts/catalog.ts",
-    "bot:setup": "tsx --env-file-if-exists=.env scripts/bot-setup.ts"
+    "bot:setup": "tsx --env-file-if-exists=.env scripts/bot-setup.ts",
+    "release": "sh scripts/deploy.sh"
   },
   "dependencies": {
     "react": "18.3.1",

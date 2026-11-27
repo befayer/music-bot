@@ -34,8 +34,13 @@ pnpm catalog        # пересобрать public/catalog.json (артисты
 
 ## Публикация (GitHub Pages)
 
-Приложение живёт на **https://befayer.github.io/music-bot/** и обновляется само: каждый push в `main`
-собирает и выкладывает его (`.github/workflows/pages.yml`). Обновить каталог = `pnpm catalog` → commit → push.
+Приложение живёт на **https://befayer.github.io/music-bot/**. Выложить новую версию (после правок или `pnpm catalog`):
+
+```bash
+pnpm run release
+```
+
+Скрипт собирает приложение и публикует `dist/` в ветку `gh-pages`; GitHub обновляет сайт за минуту-две.
 
 Если адрес поменялся — вписать его в `.env` как `APP_URL` и выполнить `pnpm bot:setup`
 (кнопка «Слушать» и описание бота).
