@@ -11,7 +11,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import type { Album, AlbumType, Artist, Catalog, Track } from "../src/types";
 
-type ArtistConfig = { deezerId: number; name: string; youtubeChannels: string[] };
+/** youtubeTopicChannels: ids of the auto-generated «Artist - Topic» channels with the label's official uploads. */
+type ArtistConfig = { deezerId: number; name: string; youtubeTopicChannels?: string[] };
 
 const root = new URL("../", import.meta.url);
 const readJson = async <T>(path: string, fallback: T): Promise<T> => {
@@ -169,10 +170,16 @@ async function loadArtist(cfg: ArtistConfig) {
 type YtCache = Record<string, { videoId: string | null; checked: string }>;
 class QuotaExceeded extends Error {}
 
-async function yt<T>(path: string, key: string): Promise<T> {
+async function yt<T>(path: string, key: string, attempt = 0): Promise<T> {
   const res = await fetch(`https://www.googleapis.com/youtube/v3/${path}&key=${key}`);
   const body = (await res.json()) as T & { error?: { message: string; errors?: { reason: string }[] } };
   if (body.error) {
+    // Per-minute search limit: wait it out.
+    if (/per minute/i.test(body.error.message) && attempt < 5) {
+      process.stdout.write("  (YouTube rate limit — waiting a minute)\n");
+      await new Promise((r) => setTimeout(r, 61_000));
+      return yt(path, key, attempt + 1);
+    }
     if (body.error.errors?.some((e) => e.reason === "quotaExceeded" || e.reason === "dailyLimitExceeded")) throw new QuotaExceeded();
     throw new Error(`YouTube: ${body.error.message}`);
   }
@@ -184,74 +191,151 @@ const isoSeconds = (d: string) => {
   return m ? +(m[1] ?? 0) * 3600 + +(m[2] ?? 0) * 60 + +(m[3] ?? 0) : 0;
 };
 
-/** Finds a full, embeddable upload on the artist's Topic/official channel with a matching duration. */
-async function findOnYoutube(track: Track, cfg: ArtistConfig, key: string): Promise<string | null> {
-  const q = encodeURIComponent(`${cfg.name} ${track.title}`);
-  const search = await yt<{ items: { id: { videoId: string } }[] }>(`search?part=id&type=video&maxResults=8&q=${q}`, key);
-  const ids = search.items.map((i) => i.id.videoId).filter(Boolean);
-  if (!ids.length) return null;
-  const videos = await yt<{
-    items: { id: string; snippet: { title: string; channelTitle: string }; contentDetails: { duration: string }; status: { embeddable: boolean } }[];
-  }>(`videos?part=snippet,contentDetails,status&id=${ids.join(",")}`, key);
+type YtVideo = { id: string; title: string; duration: number; embeddable: boolean };
+type ChannelCache = Record<
+  string,
+  { fetched: string | null; videos: YtVideo[]; progress?: { ids: string[]; done: string[]; order?: string; page?: string } }
+>;
 
-  const channels = cfg.youtubeChannels.map((c) => c.toLowerCase());
-  const want = norm(track.title);
-  let best: { id: string; score: number } | null = null;
-  for (const v of videos.items) {
-    if (!v.status.embeddable) continue;
-    const channel = v.snippet.channelTitle.toLowerCase();
-    if (!channels.includes(channel)) continue;
-    const diff = Math.abs(isoSeconds(v.contentDetails.duration) - track.duration);
-    if (diff > Math.max(10, track.duration * 0.06)) continue;
-    const titleOk = norm(v.snippet.title).includes(want);
-    if (!titleOk) continue;
-    const score = (channel.endsWith("- topic") ? 10 : 0) - diff;
-    if (!best || score > best.score) best = { id: v.id, score };
+/** Title key for matching: no «feat./при уч.» credits, no punctuation; versions like «(Live)» or «(DFM Mix)» stay. */
+const ytKey = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[([](?:feat\.?|ft\.?|при уч\.?|при участии|prod\.?)[^)\]]*[)\]]/gi, " ")
+    .replace(/\s(?:feat\.?|ft\.?)\s.*$/i, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+async function videoDetails(ids: string[], key: string): Promise<YtVideo[]> {
+  const out: YtVideo[] = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const r = await yt<{ items: { id: string; snippet: { title: string }; contentDetails: { duration: string }; status: { embeddable: boolean } }[] }>(
+      `videos?part=snippet,contentDetails,status&id=${ids.slice(i, i + 50).join(",")}`,
+      key,
+    );
+    out.push(...r.items.map((v) => ({ id: v.id, title: v.snippet.title, duration: isoSeconds(v.contentDetails.duration), embeddable: v.status.embeddable })));
+  }
+  return out;
+}
+
+/**
+ * All uploads of an auto-generated «Artist - Topic» channel (official label uploads, audio only).
+ * Topic channels have no listable uploads playlist, so it's a channel search in several orders
+ * (each order returns up to ~500). ~100 quota units per 50 videos; cached for a week.
+ */
+async function channelVideos(channelId: string, key: string, cache: ChannelCache): Promise<YtVideo[]> {
+  const c = (cache[channelId] ??= { fetched: null, videos: [] });
+  if (c.fetched && Date.now() - Date.parse(c.fetched) < 7 * 86400_000) return c.videos;
+  // Resumable: the daily search limit can stop us mid-way; progress is saved after every page.
+  const p = (c.progress ??= { ids: [], done: [] });
+  const ids = new Set(p.ids);
+  const save = () => ((p.ids = [...ids]), writeJson("data/youtube-channels.json", cache));
+  for (const order of ["date", "viewCount", "title"]) {
+    if (p.done.includes(order)) continue;
+    const before = ids.size;
+    let page: string | undefined = p.order === order ? p.page : undefined;
+    do {
+      const r: { items: { id: { videoId: string } }[]; nextPageToken?: string } = await yt(
+        `search?part=id&type=video&maxResults=50&channelId=${channelId}&order=${order}${page ? `&pageToken=${page}` : ""}`,
+        key,
+      );
+      r.items.forEach((i) => i.id.videoId && ids.add(i.id.videoId));
+      page = r.nextPageToken;
+      p.order = order;
+      p.page = page;
+      await save();
+    } while (page);
+    p.done.push(order);
+    await save();
+    console.log(`  YouTube channel ${channelId}: ${ids.size} videos (order=${order}, +${ids.size - before})`);
+    if (ids.size - before < 5 && order !== "date") break; // nothing new — stop spending quota
+  }
+  c.videos = await videoDetails([...ids], key);
+  c.fetched = new Date().toISOString();
+  delete c.progress;
+  await writeJson("data/youtube-channels.json", cache);
+  return c.videos;
+}
+
+function bestMatch(track: Track, videos: YtVideo[]): string | null {
+  const want = ytKey(track.title);
+  let best: { id: string; diff: number } | null = null;
+  for (const v of videos) {
+    if (!v.embeddable || ytKey(v.title) !== want) continue;
+    const diff = Math.abs(v.duration - track.duration);
+    if (diff > Math.max(6, track.duration * 0.04)) continue;
+    if (!best || diff < best.diff) best = { id: v.id, diff };
   }
   return best?.id ?? null;
 }
 
 async function matchYoutube(catalog: Catalog, configs: ArtistConfig[]) {
   const key = process.env.YOUTUBE_API_KEY;
-  const cache = await readJson<YtCache>("data/youtube-cache.json", {});
+  const channelCache = await readJson<ChannelCache>("data/youtube-channels.json", {});
+  const searchCache = await readJson<YtCache>("data/youtube-cache.json", {});
   const overrides = await readJson<Record<string, string | null>>("data/youtube-overrides.json", {});
-
-  // One search per distinct song (same title on an album and a single).
-  const groups = new Map<string, Track[]>();
-  for (const t of catalog.tracks) {
-    const album = catalog.albums.find((a) => a.id === t.albumId)!;
-    const k = `${album.artistId}:${norm(t.title)}:${album.live ? "live" : "studio"}`;
-    groups.set(k, [...(groups.get(k) ?? []), t]);
-  }
-
-  let searched = 0;
   let quota = false;
-  for (const group of groups.values()) {
-    const cached = group.map((t) => cache[t.id]).find((c) => c?.videoId) ?? group.map((t) => cache[t.id]).find(Boolean);
-    let videoId = cached?.videoId ?? null;
-    if (!cached && key && !quota) {
-      const t = group[0]!;
-      const cfg = configs.find((c) => c.deezerId === catalog.albums.find((a) => a.id === t.albumId)!.artistId)!;
+  let searched = 0;
+
+  for (const cfg of configs) {
+    const tracks = catalog.tracks.filter((t) => catalog.albums.find((a) => a.id === t.albumId)!.artistId === cfg.deezerId);
+    let videos: YtVideo[] = [];
+    for (const ch of cfg.youtubeTopicChannels ?? []) {
+      if (!key || quota) {
+        videos.push(...(channelCache[ch]?.videos ?? []));
+        continue;
+      }
       try {
-        videoId = await findOnYoutube(t, cfg, key);
+        videos.push(...(await channelVideos(ch, key, channelCache)));
+      } catch (e) {
+        if (!(e instanceof QuotaExceeded)) throw e;
+        quota = true;
+        videos.push(...(channelCache[ch]?.videos ?? []));
+      }
+    }
+    for (const t of tracks) t.yt = bestMatch(t, videos) ?? undefined;
+
+    // Not on the channel list: one search per song inside the channel, most popular first, while quota lasts.
+    const missing = tracks.filter((t) => !t.yt).sort((a, b) => b.rank - a.rank);
+    for (const t of missing) {
+      const cached = searchCache[t.id];
+      if (cached) {
+        if (cached.videoId) t.yt = cached.videoId;
+        continue;
+      }
+      if (!key || quota) continue;
+      try {
+        const found: YtVideo[] = [];
+        for (const ch of cfg.youtubeTopicChannels ?? []) {
+          const r = await yt<{ items: { id: { videoId: string } }[] }>(
+            `search?part=id&type=video&maxResults=10&channelId=${ch}&q=${encodeURIComponent(t.title.replace(/\(.*$/, ""))}`,
+            key,
+          );
+          found.push(...(await videoDetails(r.items.map((i) => i.id.videoId), key)));
+        }
         searched++;
-        for (const g of group) cache[g.id] = { videoId, checked: new Date().toISOString().slice(0, 10) };
+        const id = bestMatch(t, found);
+        searchCache[t.id] = { videoId: id, checked: new Date().toISOString().slice(0, 10) };
+        if (id) t.yt = id;
+        if (searched % 10 === 0) await writeJson("data/youtube-cache.json", searchCache);
       } catch (e) {
         if (!(e instanceof QuotaExceeded)) throw e;
         quota = true;
       }
     }
-    for (const t of group) {
-      const o = overrides[String(t.id)];
-      const id = o !== undefined ? o : videoId;
-      if (id) t.yt = id;
-    }
   }
-  await writeJson("data/youtube-cache.json", cache);
+
+  for (const t of catalog.tracks) {
+    const o = overrides[String(t.id)];
+    if (o !== undefined) t.yt = o ?? undefined;
+  }
+  await writeJson("data/youtube-channels.json", channelCache);
+  await writeJson("data/youtube-cache.json", searchCache);
 
   const matched = catalog.tracks.filter((t) => t.yt).length;
   if (!key) console.log("YouTube: YOUTUBE_API_KEY not set — only cached/overridden matches used.");
-  console.log(`YouTube: ${matched}/${catalog.tracks.length} tracks have a full version (${searched} new searches${quota ? ", daily quota reached — run again tomorrow" : ""}).`);
+  console.log(`YouTube: ${matched}/${catalog.tracks.length} tracks have a full version (${searched} extra searches${quota ? ", daily quota reached — run again tomorrow" : ""}).`);
 }
 
 // ───────────── main ─────────────
