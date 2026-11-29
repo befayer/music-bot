@@ -282,6 +282,8 @@ function Footer() {
       Каталог и 30-секундные фрагменты — Deezer. Полные версии — загруженные аудиофайлы или официальные каналы артистов на YouTube.
       <br />
       Все права на музыку принадлежат правообладателям.
+      <br />
+      <a href={`${import.meta.env.BASE_URL}privacy.html`}>Политика конфиденциальности</a>
     </footer>
   );
 }
@@ -486,6 +488,7 @@ export function LibraryScreen() {
       <header className="search-head">
         <h1>Моя музыка</h1>
       </header>
+      <p className="privacy-link"><a href={`${import.meta.env.BASE_URL}privacy.html`}>Политика конфиденциальности</a></p>
       <button className="lib-row" onClick={() => (haptic.tap(), go({ name: "playlist", id: "likes" }))}>
         <div className="lib-art small">♥</div>
         <div className="row-meta">

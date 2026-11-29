@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
 
   const name = msg.from?.first_name ? `, ${msg.from.first_name}` : "";
   const text = msg.text?.startsWith("/start")
-    ? `Привет${name}! 🎧\n\nЗдесь официальная музыка — альбомы, синглы и концерты. Жми кнопку, чтобы слушать.`
+    ? `Привет${name}! 🎧\n\nЗдесь музыкальный плеер — треки, альбомы и плейлисты. Жми кнопку, чтобы слушать.`
     : "Вся музыка — в плеере 👇";
 
   await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {

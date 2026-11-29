@@ -682,6 +682,14 @@ body.yt-on .app {
   line-height: 1.5;
   text-align: center;
 }
+.footer a, .privacy-link a {
+  color: var(--text-2);
+  text-underline-offset: 3px;
+}
+.privacy-link {
+  margin: 0 16px 20px;
+  font-size: 13px;
+}
 
 /* ───────── tab bar & mini player ───────── */
 .tabbar {
@@ -1420,4 +1428,56 @@ input[type="range"]::-moz-range-thumb {
 }
 .now-card .btn:not(.primary) {
   background: var(--shade);
+}
+
+/* ───────── colours from the cover of the playing track ───────── */
+.sheet {
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.32s,
+    background-color 0.7s ease;
+}
+.sheet.open {
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.7s ease;
+}
+.sheet.tinted {
+  /* Base colour cross-fades between tracks; the gradient on top deepens it towards the bottom. */
+  background-color: var(--np-bg);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 35%, rgba(0, 0, 0, 0.42) 100%);
+  --bg: var(--np-bg);
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.66);
+  --line: rgba(255, 255, 255, 0.2);
+  --bg-raised: rgba(255, 255, 255, 0.1);
+  --accent: #ffffff;
+  --accent-text: var(--np-bg2);
+  color: var(--text);
+}
+.sheet.tinted .play-main {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.sheet.tinted .np-cover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.sheet.tinted .queue-row:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mini {
+  transition: background-color 0.7s ease;
+}
+.tinted .mini {
+  background: var(--tint-light);
+}
+:root[data-theme="dark"].tinted .mini {
+  background: var(--tint-dark);
+}
+.tinted .now-card {
+  background: var(--tint-light);
+  transition: background-color 0.7s ease;
+}
+:root[data-theme="dark"].tinted .now-card {
+  background: var(--tint-dark);
 }
