@@ -1,6 +1,7 @@
 import { memo } from "react";
-import { albumOf, artistsLine, coverOf, formatTime, TYPE_LABEL, year } from "./catalog";
-import { Heart, Pause, Play } from "./icons";
+import { albumOf, artistsLine, coverOf, formatTime, library, TYPE_LABEL, year } from "./catalog";
+import { Heart, More, Note, Pause, Play } from "./icons";
+import { openMenu } from "./menus";
 import { toggleLike, useLikes } from "./likes";
 import { currentTrack, playList, playTrackIn, toggle, usePlayer } from "./player";
 import { haptic } from "./telegram";
@@ -31,10 +32,10 @@ export function Equalizer() {
   );
 }
 
-type RowProps = { track: Track; list: number[]; context: string; index?: number; showCover?: boolean };
+type RowProps = { track: Track; list: number[]; context: string; index?: number; showCover?: boolean; playlistId?: string };
 
 /** One track in a list. Tap → plays `list` from this track. */
-export const TrackRow = memo(function TrackRow({ track, list, context, index, showCover = true }: RowProps) {
+export const TrackRow = memo(function TrackRow({ track, list, context, index, showCover = true, playlistId }: RowProps) {
   const p = usePlayer();
   const likes = useLikes();
   const isCurrent = currentTrack(p)?.id === track.id;
@@ -77,9 +78,64 @@ export const TrackRow = memo(function TrackRow({ track, list, context, index, sh
       >
         <Heart size={20} filled={liked} />
       </button>
+      <button
+        className="icon-btn more"
+        aria-label="Ещё"
+        onClick={(e) => {
+          e.stopPropagation();
+          haptic.tap();
+          openMenu({ kind: "track", trackId: track.id, playlistId });
+        }}
+      >
+        <More size={20} />
+      </button>
     </div>
   );
 });
+
+/** Distinct album covers of the first tracks: a 2×2 collage, one cover, or a gradient with a note. */
+export function PlaylistCover({ ids, size, radius = 10, colors, label, className = "" }: { ids: number[]; size?: number; radius?: number; colors?: [string, string]; label?: string; className?: string }) {
+  const l = library();
+  const style = { width: size, height: size, borderRadius: radius };
+  if (colors)
+    return (
+      <div className={`cover pl-cover gradient ${className}`} style={{ ...style, background: `linear-gradient(135deg, ${colors[0]}, ${colors[1]})` }}>
+        {label && <span className="pl-cover-label">{label}</span>}
+      </div>
+    );
+  const covers: string[] = [];
+  for (const id of ids) {
+    const t = l.track.get(id);
+    if (!t) continue;
+    const c = albumOf(t).coverSmall;
+    if (!covers.includes(c)) covers.push(c);
+    if (covers.length === 4) break;
+  }
+  if (!covers.length)
+    return (
+      <div className={`cover pl-cover empty-cover ${className}`} style={style}>
+        <Note />
+      </div>
+    );
+  if (covers.length < 4) return <Cover src={covers[0]!} size={size} radius={radius} className={className} />;
+  return (
+    <div className={`cover pl-cover collage ${className}`} style={style}>
+      {covers.map((c) => (
+        <img key={c} src={c} alt="" loading="lazy" decoding="async" />
+      ))}
+    </div>
+  );
+}
+
+export function PlaylistCard({ id, title, subtitle, ids, colors }: { id: string; title: string; subtitle: string; ids: number[]; colors?: [string, string] }) {
+  return (
+    <button className="album-card" onClick={() => (haptic.tap(), go({ name: "playlist", id }))}>
+      <PlaylistCover ids={ids} colors={colors} label={colors ? title : undefined} className="album-card-cover" />
+      <div className="album-card-title ellipsis">{title}</div>
+      <div className="album-card-sub ellipsis">{subtitle}</div>
+    </button>
+  );
+}
 
 export function AlbumCard({ album, subtitle }: { album: Album; subtitle?: string }) {
   return (
@@ -109,7 +165,7 @@ export function Shelf({ title, onAll, children }: { title: string; onAll?: () =>
   );
 }
 
-export function PlayButtons({ ids, context, compact = false }: { ids: number[]; context: string; compact?: boolean }) {
+export function PlayButtons({ ids, context, compact = false, onMore }: { ids: number[]; context: string; compact?: boolean; onMore?: () => void }) {
   const p = usePlayer();
   const cur = currentTrack(p);
   const playingHere = p.context === context && cur && ids.includes(cur.id);
@@ -135,6 +191,11 @@ export function PlayButtons({ ids, context, compact = false }: { ids: number[]; 
       >
         Вперемешку
       </button>
+      {onMore && (
+        <button className="btn round" aria-label="Ещё" onClick={() => (haptic.tap(), onMore())}>
+          <More size={20} />
+        </button>
+      )}
     </div>
   );
 }

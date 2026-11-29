@@ -1,10 +1,13 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { albumOf, formatFans, formatTotal, isStudio, library, plural, search, TYPE_LABEL, year } from "./catalog";
-import { AlbumCard, Cover, Explicit, PlayButtons, Shelf, TrackRow } from "./components";
-import { Back, Chevron, Close, Search as SearchIcon } from "./icons";
+import { AlbumCard, Cover, Explicit, PlayButtons, PlaylistCard, PlaylistCover, Shelf, TrackRow } from "./components";
+import { collections, getCollection } from "./collections";
+import { openMenu } from "./menus";
+import { getPlaylist, moveTrack, removeTrack, usePlaylists } from "./playlists";
+import { ArrowDown, ArrowUp, Back, Chevron, Close, Plus, Search as SearchIcon } from "./icons";
 import { useLikes } from "./likes";
-import { back, canGoBack, go, useRouter } from "./router";
-import { tg } from "./telegram";
+import { back, canGoBack, go, switchTab, useRouter } from "./router";
+import { haptic, tg } from "./telegram";
 import type { Album, Artist } from "./types";
 
 // ───────────── helpers ─────────────
@@ -52,6 +55,7 @@ function PageHeader({ title, transparent = false }: { title?: string; transparen
 export function HomeScreen() {
   const l = library();
   const likes = useLikes();
+  const playlists = usePlaylists();
   const latest = useMemo(() => [...l.albums].sort((a, b) => b.released.localeCompare(a.released)).slice(0, 12), [l]);
   const fullTracks = useMemo(() => {
     const seen = new Set<string>();
@@ -76,6 +80,20 @@ export function HomeScreen() {
         <ArtistHero key={artist.id} artist={artist} />
       ))}
 
+      <Shelf title="Подборки">
+        {collections().map((c) => (
+          <PlaylistCard key={c.id} id={c.id} title={c.title} subtitle={c.subtitle} ids={c.trackIds} colors={c.colors} />
+        ))}
+      </Shelf>
+
+      {playlists.length > 0 && (
+        <Shelf title="Мои плейлисты" onAll={() => switchTab("library")}>
+          {playlists.map((p) => (
+            <PlaylistCard key={p.id} id={`u:${p.id}`} title={p.name} subtitle={`${p.trackIds.length} ${plural(p.trackIds.length, "трек", "трека", "треков")}`} ids={p.trackIds} />
+          ))}
+        </Shelf>
+      )}
+
       {fullTracks.length > 0 && (
         <section className="block">
           <div className="shelf-head"><h2>Полные треки</h2></div>
@@ -87,7 +105,7 @@ export function HomeScreen() {
       )}
 
       {likes.length > 0 && (
-        <button className="mix-card" onClick={() => go({ name: "library" })}>
+        <button className="mix-card" onClick={() => go({ name: "playlist", id: "likes" })}>
           <div className="mix-card-art">♥</div>
           <div>
             <div className="mix-card-title">Моя музыка</div>
@@ -276,7 +294,7 @@ export function AlbumScreen({ id }: { id: number }) {
             {artist.name}
           </button>
         )}
-        <PlayButtons ids={album.trackIds} context={album.title} />
+        <PlayButtons ids={album.trackIds} context={album.title} onMore={() => openMenu({ kind: "add", trackIds: album.trackIds, title: "Добавить релиз в плейлист" })} />
       </div>
       <section className="block">
         {tracks.map((t, i) => (
@@ -382,41 +400,169 @@ export function SearchScreen() {
 
 export function LibraryScreen() {
   const likes = useLikes();
+  const playlists = usePlaylists();
   const l = library();
-  const ids = likes.filter((id) => l.track.has(id));
-  const total = ids.reduce((s, id) => s + l.track.get(id)!.duration, 0);
+  const liked = likes.filter((id) => l.track.has(id)).length;
   return (
     <div className="screen">
       <header className="search-head">
         <h1>Моя музыка</h1>
       </header>
-      {ids.length === 0 ? (
-        <div className="empty">
-          <div className="empty-heart">♡</div>
-          <b>Здесь будут любимые треки</b>
-          Нажми ♡ у песни — она сохранится в твоём Telegram и будет доступна на телефоне и компьютере.
+      <button className="lib-row" onClick={() => (haptic.tap(), go({ name: "playlist", id: "likes" }))}>
+        <div className="lib-art small">♥</div>
+        <div className="row-meta">
+          <div className="lib-row-title">Мне нравится</div>
+          <div className="row-sub">{liked ? `${liked} ${plural(liked, "трек", "трека", "треков")}` : "Нажми ♡ у песни, чтобы сохранить её"}</div>
         </div>
-      ) : (
-        <>
-          <div className="lib-head">
-            <div className="lib-art">♥</div>
-            <div>
-              <div className="lib-title">Мне нравится</div>
-              <div className="lib-sub">
-                {ids.length} {plural(ids.length, "трек", "трека", "треков")} · {formatTotal(total)}
-              </div>
+        <Chevron />
+      </button>
+
+      <div className="shelf-head lib-section">
+        <h2>
+          Плейлисты {playlists.length > 0 && <span className="count">{playlists.length}</span>}
+        </h2>
+      </div>
+      <button className="lib-row" onClick={() => (haptic.tap(), openMenu({ kind: "name", openAfter: true }))}>
+        <div className="pl-new big">
+          <Plus size={28} />
+        </div>
+        <div className="row-meta">
+          <div className="lib-row-title">Создать плейлист</div>
+        </div>
+      </button>
+      {playlists.map((p) => (
+        <button key={p.id} className="lib-row" onClick={() => (haptic.tap(), go({ name: "playlist", id: `u:${p.id}` }))}>
+          <PlaylistCover ids={p.trackIds} size={56} radius={8} />
+          <div className="row-meta">
+            <div className="lib-row-title ellipsis">{p.name}</div>
+            <div className="row-sub">
+              {p.trackIds.length} {plural(p.trackIds.length, "трек", "трека", "треков")}
             </div>
           </div>
-          <div className="pad">
-            <PlayButtons ids={ids} context="Мне нравится" />
+          <Chevron />
+        </button>
+      ))}
+      {playlists.length === 0 && <p className="lib-hint">Собирай свои плейлисты: нажми ⋯ у любой песни → «Добавить в плейлист». Они сохранятся в твоём Telegram — на телефоне и компьютере.</p>}
+
+      <Shelf title="Подборки">
+        {collections().map((c) => (
+          <PlaylistCard key={c.id} id={c.id} title={c.title} subtitle={c.subtitle} ids={c.trackIds} colors={c.colors} />
+        ))}
+      </Shelf>
+    </div>
+  );
+}
+
+// ───────────── Playlist ─────────────
+
+export function PlaylistScreen({ id }: { id: string }) {
+  const likes = useLikes();
+  usePlaylists(); // re-render on changes
+  const [editing, setEditing] = useState(false);
+  const l = library();
+
+  const userId = id.startsWith("u:") ? id.slice(2) : null;
+  const user = userId ? getPlaylist(userId) : undefined;
+  const coll = id.startsWith("c:") ? getCollection(id) : undefined;
+  const view =
+    id === "likes"
+      ? { kind: "Плейлист", title: "Мне нравится", sub: undefined, ids: likes, cover: <div className="lib-art playlist-cover">♥</div> }
+      : user
+        ? { kind: "Плейлист", title: user.name, sub: undefined, ids: user.trackIds, cover: <PlaylistCover ids={user.trackIds} radius={12} className="playlist-cover" /> }
+        : coll
+          ? { kind: "Подборка", title: coll.title, sub: coll.subtitle, ids: coll.trackIds, cover: <PlaylistCover ids={coll.trackIds} colors={coll.colors} label={coll.title} radius={12} className="playlist-cover" /> }
+          : null;
+  if (!view) return <NotFound />;
+
+  const ids = view.ids.filter((t) => l.track.has(t));
+  const total = ids.reduce((s, t) => s + l.track.get(t)!.duration, 0);
+  const isEditing = editing && !!user && ids.length > 0;
+
+  return (
+    <div className="screen">
+      <PageHeader transparent />
+      <div className="album-head">
+        {view.cover}
+        <div className="album-type">{view.kind}{view.sub ? ` · ${view.sub}` : ""}</div>
+        <h1 className="album-title">{view.title}</h1>
+        <div className="pl-meta">
+          {ids.length} {plural(ids.length, "трек", "трека", "треков")}
+          {ids.length > 0 && `, ${formatTotal(total)}`}
+        </div>
+        {ids.length > 0 && (
+          <PlayButtons
+            ids={ids}
+            context={view.title}
+            onMore={() => (user ? openMenu({ kind: "playlist", playlistId: user.id }) : openMenu({ kind: "add", trackIds: ids, title: "Добавить все треки в плейлист" }))}
+          />
+        )}
+        {user && ids.length === 0 && (
+          <div className="play-buttons">
+            <button className="btn primary" onClick={() => switchTab("search")}>
+              Найти треки
+            </button>
+            <button className="btn round" aria-label="Ещё" onClick={() => openMenu({ kind: "playlist", playlistId: user.id })}>
+              ⋯
+            </button>
           </div>
-          <section className="block">
-            {ids.map((id) => (
-              <TrackRow key={id} track={l.track.get(id)!} list={ids} context="Мне нравится" />
-            ))}
-          </section>
-        </>
+        )}
+      </div>
+
+      {user && ids.length > 0 && (
+        <div className="pl-toolbar">
+          <button className="link" onClick={() => (haptic.tap(), setEditing(!editing))}>
+            {isEditing ? "Готово" : "Изменить"}
+          </button>
+        </div>
       )}
+
+      {ids.length === 0 ? (
+        <div className="empty">
+          {id === "likes" ? (
+            <>
+              <b>Здесь будут любимые треки</b>Нажми ♡ у песни — она сохранится в твоём Telegram.
+            </>
+          ) : (
+            <>
+              <b>Плейлист пуст</b>Нажми ⋯ у любой песни → «Добавить в плейлист».
+            </>
+          )}
+        </div>
+      ) : isEditing ? (
+        <section className="block">
+          {ids.map((t, i) => (
+            <EditRow key={t} trackId={t} first={i === 0} last={i === ids.length - 1} onUp={() => moveTrack(user!.id, i, i - 1)} onDown={() => moveTrack(user!.id, i, i + 1)} onRemove={() => removeTrack(user!.id, t)} />
+          ))}
+        </section>
+      ) : (
+        <section className="block">
+          {ids.map((t) => (
+            <TrackRow key={t} track={l.track.get(t)!} list={ids} context={view.title} playlistId={user?.id} />
+          ))}
+        </section>
+      )}
+    </div>
+  );
+}
+
+function EditRow({ trackId, first, last, onUp, onDown, onRemove }: { trackId: number; first: boolean; last: boolean; onUp: () => void; onDown: () => void; onRemove: () => void }) {
+  const t = library().track.get(trackId)!;
+  return (
+    <div className="row edit-row">
+      <button className="icon-btn remove" aria-label="Убрать из плейлиста" onClick={() => (haptic.impact(), onRemove())}>
+        <span className="remove-dot" />
+      </button>
+      <Cover src={albumOf(t).coverSmall} size={40} radius={5} />
+      <div className="row-meta">
+        <div className="row-title ellipsis">{t.title}</div>
+        <div className="row-sub ellipsis">{t.artists.join(", ")}</div>
+      </div>
+      <button className="icon-btn" disabled={first} aria-label="Выше" onClick={() => (haptic.tap(), onUp())}>
+        <ArrowUp />
+      </button>
+      <button className="icon-btn" disabled={last} aria-label="Ниже" onClick={() => (haptic.tap(), onDown())}>
+        <ArrowDown />
+      </button>
     </div>
   );
 }

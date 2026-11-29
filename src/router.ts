@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from "react";
 
 export type Tab = "home" | "search" | "library";
-export type Route = { name: Tab } | { name: "artist"; id: number } | { name: "album"; id: number } | { name: "releases"; artistId: number; kind: "albums" | "singles" | "live" };
+export type Route = { name: Tab } | { name: "artist"; id: number } | { name: "album"; id: number } | { name: "releases"; artistId: number; kind: "albums" | "singles" | "live" }
+  /** "likes" | "u:<user playlist id>" | "c:<collection id>" */
+  | { name: "playlist"; id: string };
 
 /** A history stack per tab, like native music apps. */
 type State = { tab: Tab; stacks: Record<Tab, Route[]>; sheet: boolean };

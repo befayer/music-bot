@@ -58,3 +58,38 @@ export const Down = ({ size = 26 }: P) => svg(size, <path d="m6 9 6 6 6-6" />, f
 export const Back = ({ size = 26 }: P) => svg(size, <path d="m15 5-7 7 7 7" />, false);
 export const Chevron = ({ size = 18 }: P) => svg(size, <path d="m9 5 7 7-7 7" />, false);
 export const Close = ({ size = 18 }: P) => svg(size, <path d="M6 6l12 12M18 6 6 18" />, false);
+export const More = ({ size = 22 }: P) =>
+  svg(
+    size,
+    <>
+      <circle cx="5.5" cy="12" r="1.8" />
+      <circle cx="12" cy="12" r="1.8" />
+      <circle cx="18.5" cy="12" r="1.8" />
+    </>,
+  );
+export const Plus = ({ size = 22 }: P) => svg(size, <path d="M12 5v14M5 12h14" />, false);
+export const ArrowUp = ({ size = 20 }: P) => svg(size, <path d="M12 19V5M6 11l6-6 6 6" />, false);
+export const ArrowDown = ({ size = 20 }: P) => svg(size, <path d="M12 5v14M6 13l6 6 6-6" />, false);
+export const Note = ({ size = 28 }: P) => svg(size, <path d="M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />, false);
+export const Check = ({ size = 20 }: P) => svg(size, <path d="m5 12.5 4.5 4.5L19 7.5" />, false);
+export const Edit = ({ size = 20 }: P) => svg(size, <path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" />, false);
+export const Trash = ({ size = 20 }: P) => svg(size, <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />, false);
+export const QueueNext = ({ size = 20 }: P) => svg(size, <path d="M4 6h11M4 12h11M4 18h7M17 15v6M14 18h6" />, false);
+export const Disc = ({ size = 20 }: P) =>
+  svg(
+    size,
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="2" />
+    </>,
+    false,
+  );
+export const Person = ({ size = 20 }: P) =>
+  svg(
+    size,
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" />
+    </>,
+    false,
+  );

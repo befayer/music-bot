@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { library, loadCatalog } from "./catalog";
 import { loadLikes } from "./likes";
+import { loadPlaylists } from "./playlists";
 import { mountSources, restore } from "./player";
 import { go } from "./router";
 import { initTelegram, startParam, tg } from "./telegram";
@@ -21,7 +22,7 @@ tg?.onEvent("themeChanged", applyTheme);
 // No top-level await: older Telegram WebViews (Safari 14 / Chrome 87) don't support it.
 void (async () => {
 try {
-  await Promise.all([loadCatalog(), loadLikes()]);
+  await Promise.all([loadCatalog(), loadLikes(), loadPlaylists()]);
   mountSources(document.getElementById("audio") as HTMLAudioElement, document.getElementById("yt-host")!);
   restore();
 

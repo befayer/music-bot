@@ -20,6 +20,7 @@ type WebApp = {
   BackButton: { show(): void; hide(): void; onClick(cb: () => void): void; offClick(cb: () => void): void };
   HapticFeedback: { impactOccurred(s: "light" | "medium"): void; selectionChanged(): void; notificationOccurred(t: "success"): void };
   CloudStorage?: CloudStorage;
+  showConfirm?(message: string, cb: (ok: boolean) => void): void;
 };
 
 export const tg: WebApp | null = (() => {
@@ -77,3 +78,9 @@ export const storage = {
     cs?.setItem(key, value);
   },
 };
+
+/** Native Telegram confirmation dialog (falls back to the browser's). */
+export function confirmDialog(message: string): Promise<boolean> {
+  if (tg?.showConfirm && tg.isVersionAtLeast("6.2")) return new Promise((resolve) => tg!.showConfirm!(message, resolve));
+  return Promise.resolve(window.confirm(message));
+}

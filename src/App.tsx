@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { albumOf, artistsLine, formatTime, library } from "./catalog";
 import { Cover, Explicit } from "./components";
-import { Down, Heart, Home, Library, Next, Pause, Play, Prev, Repeat, Search, Shuffle } from "./icons";
+import { Down, Heart, Home, Library, Next, Pause, Play, Plus, Prev, Repeat, Search, Shuffle } from "./icons";
 import { toggleLike, useLikes } from "./likes";
 import { currentTrack, cycleRepeat, jumpTo, next, prev, seek, toggle, toggleShuffle, upNext, usePlayer } from "./player";
 import { back, canGoBack, currentRoute, go, openSheet, switchTab, useRouter, type Tab } from "./router";
-import { AlbumScreen, ArtistScreen, HomeScreen, LibraryScreen, ReleasesScreen, SearchScreen } from "./screens";
+import { AlbumScreen, ArtistScreen, HomeScreen, LibraryScreen, PlaylistScreen, ReleasesScreen, SearchScreen } from "./screens";
+import { closeMenu, menuOpen, openMenu, useMenus } from "./menus";
+import { Sheets } from "./sheets";
 import { haptic, tg } from "./telegram";
 
 export function App() {
@@ -13,16 +15,17 @@ export function App() {
   const p = usePlayer();
   const route = currentRoute(r);
   const hasTrack = !!currentTrack(p);
+  const { menu } = useMenus();
 
   // Telegram's native Back button mirrors our history.
   useEffect(() => {
     if (!tg) return;
-    if (canGoBack(r)) tg.BackButton.show();
+    if (canGoBack(r) || menu) tg.BackButton.show();
     else tg.BackButton.hide();
-  }, [r]);
+  }, [r, menu]);
   useEffect(() => {
     if (!tg) return;
-    const onBack = () => (haptic.tap(), back());
+    const onBack = () => (haptic.tap(), menuOpen() ? closeMenu() : back());
     tg.BackButton.onClick(onBack);
     return () => tg!.BackButton.offClick(onBack);
   }, []);
@@ -42,10 +45,12 @@ export function App() {
         {route.name === "artist" && <ArtistScreen key={route.id} id={route.id} />}
         {route.name === "album" && <AlbumScreen key={route.id} id={route.id} />}
         {route.name === "releases" && <ReleasesScreen artistId={route.artistId} kind={route.kind} />}
+        {route.name === "playlist" && <PlaylistScreen key={route.id} id={route.id} />}
       </main>
       {hasTrack && <MiniPlayer />}
       <TabBar active={r.tab} />
       {hasTrack && <NowPlaying open={r.sheet} />}
+      <Sheets />
     </>
   );
 }
@@ -155,6 +160,9 @@ function NowPlaying({ open }: { open: boolean }) {
             </div>
             <div className="np-artist ellipsis">{artistsLine(t)}</div>
           </div>
+          <button className="icon-btn" onClick={() => (haptic.tap(), openMenu({ kind: "add", trackIds: [t.id] }))} aria-label="Добавить в плейлист">
+            <Plus size={26} />
+          </button>
           <button className={`icon-btn like${liked ? " on" : ""}`} onClick={() => (haptic.impact(), toggleLike(t.id))} aria-label="Нравится">
             <Heart size={26} filled={liked} />
           </button>

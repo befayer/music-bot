@@ -133,6 +133,18 @@ export function playTrackIn(ids: number[], id: number, context: string) {
   playList(ids, context, id);
 }
 
+/** Put a track right after the current one (or start it when nothing is queued). */
+export function playNext(id: number) {
+  if (!currentTrack()) return playList([id], "Очередь");
+  const queue = [...state.queue];
+  queue.splice(state.index + 1, 0, id);
+  const cur = state.queue[state.index];
+  const at = ordered.indexOf(cur ?? -1);
+  ordered = at >= 0 ? [...ordered.slice(0, at + 1), id, ...ordered.slice(at + 1)] : [...ordered, id];
+  set({ queue });
+  persist();
+}
+
 export function toggle() {
   if (!active || !currentTrack()) return;
   if (state.error) return start(currentTrack()!, true, undefined, state.position);
