@@ -1,0 +1,6651 @@
+{
+ "updatedAt": "2026-11-29T10:23:19.514Z",
+ "artists": [
+  {
+   "id": 4170146,
+   "name": "Баста",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/bac9a8bce57b3feb07a8a69b985032b1/1000x1000-000000-80-0-0.jpg",
+   "fans": 338575,
+   "top": [
+    4079463421,
+    4159509402,
+    4036143231,
+    4022375071,
+    691260242,
+    4078383111,
+    842871132,
+    4165735312,
+    4165735242,
+    4191109852,
+    4221810042,
+    4090361241,
+    4221810122,
+    4190619122,
+    4190619282,
+    4053180561,
+    4071529171,
+    4128792391,
+    4088101391,
+    4192400342,
+    4279191042,
+    4165735332
+   ]
+  }
+ ],
+ "albums": [
+  {
+   "id": 1156596491,
+   "artistId": 4170146,
+   "title": "По краю (Из сериала \"Тайный город\")",
+   "type": "single",
+   "released": "2026-11-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/87292abc5720801405c6f7fb9f327463/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/87292abc5720801405c6f7fb9f327463/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4442182711
+   ]
+  },
+  {
+   "id": 1081099402,
+   "artistId": 4170146,
+   "title": "Ростов",
+   "type": "single",
+   "released": "2026-09-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c2225d5141cfbbedab6bf6c2d81ff730/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/c2225d5141cfbbedab6bf6c2d81ff730/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4292611992
+   ]
+  },
+  {
+   "id": 1075958662,
+   "artistId": 4170146,
+   "title": "Сияй",
+   "type": "single",
+   "released": "2026-09-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9f41909383d8804eb237d4528062490d/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/9f41909383d8804eb237d4528062490d/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Koala Music",
+   "live": false,
+   "trackIds": [
+    4279191042
+   ]
+  },
+  {
+   "id": 1053689422,
+   "artistId": 4170146,
+   "title": "Буду всегда с тобой",
+   "type": "single",
+   "released": "2026-08-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/95d182877226e4221369273771afa7c0/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/95d182877226e4221369273771afa7c0/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4222590892
+   ]
+  },
+  {
+   "id": 1042483802,
+   "artistId": 4170146,
+   "title": "Возле дома твоего",
+   "type": "single",
+   "released": "2026-07-31",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/853a1212b5d1512e580466a0dbba8422/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/853a1212b5d1512e580466a0dbba8422/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4192400342
+   ]
+  },
+  {
+   "id": 1031266752,
+   "artistId": 4170146,
+   "title": "Если я буду танцевать",
+   "type": "single",
+   "released": "2026-07-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f6aedd14f1cd84ee2ac688b1facf8519/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/f6aedd14f1cd84ee2ac688b1facf8519/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4159509402
+   ]
+  },
+  {
+   "id": 1020031851,
+   "artistId": 4170146,
+   "title": "Феникс",
+   "type": "single",
+   "released": "2026-07-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/200c031168691aaf3a13b0500281c679/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/200c031168691aaf3a13b0500281c679/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4129599501
+   ]
+  },
+  {
+   "id": 983022661,
+   "artistId": 4170146,
+   "title": "Доедешь - пиши",
+   "type": "single",
+   "released": "2026-05-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8891dbaf483e938481875764dae2f610/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/8891dbaf483e938481875764dae2f610/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "NVN prod.",
+   "live": false,
+   "trackIds": [
+    4022375071
+   ]
+  },
+  {
+   "id": 963192361,
+   "artistId": 4170146,
+   "title": "Баста/Гуф 2026",
+   "type": "album",
+   "released": "2026-04-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5341f4770b03f75f435b3a75e6d4d425/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5341f4770b03f75f435b3a75e6d4d425/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ/ Музыкальный лейбл DOMA",
+   "live": false,
+   "trackIds": [
+    3966183011
+   ]
+  },
+  {
+   "id": 991392281,
+   "artistId": 4170146,
+   "title": "Джунгли зовут (Green Vibes, Dimа Pulsar Remix)",
+   "type": "single",
+   "released": "2026-02-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0a3b59a05bb20e14908aa8e05429185f/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/0a3b59a05bb20e14908aa8e05429185f/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4045139461
+   ]
+  },
+  {
+   "id": 988098251,
+   "artistId": 4170146,
+   "title": "Железный человек 2.0",
+   "type": "single",
+   "released": "2025-11-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/84ec8bf586dec0f33fafde71d4b0af16/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/84ec8bf586dec0f33fafde71d4b0af16/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4036138811
+   ]
+  },
+  {
+   "id": 856698002,
+   "artistId": 4170146,
+   "title": "Я это ты (LAB Live с Антоном Беляевым)",
+   "type": "single",
+   "released": "2025-11-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0291a3aef3b8d46ff73d63b2846a8f62/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/0291a3aef3b8d46ff73d63b2846a8f62/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Cold Bank",
+   "live": true,
+   "trackIds": [
+    3656828942
+   ]
+  },
+  {
+   "id": 988099411,
+   "artistId": 4170146,
+   "title": "Девочка в цветах",
+   "type": "single",
+   "released": "2025-11-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2f6d0eb4016cb8e9955a3c56bda35fae/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/2f6d0eb4016cb8e9955a3c56bda35fae/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4036143231
+   ]
+  },
+  {
+   "id": 1014276251,
+   "artistId": 4170146,
+   "title": "Любовь без памяти (Из мюзикла «Любовь без памяти»)",
+   "type": "single",
+   "released": "2025-11-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6b051311c0d4cab9f1da618cd94f6e86/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/6b051311c0d4cab9f1da618cd94f6e86/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4113695001
+   ]
+  },
+  {
+   "id": 985561801,
+   "artistId": 4170146,
+   "title": "Черный Стоник",
+   "type": "single",
+   "released": "2025-10-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0202dfd637846f51ca08ccb2ab76b9a7/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/0202dfd637846f51ca08ccb2ab76b9a7/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4028935311
+   ]
+  },
+  {
+   "id": 988057751,
+   "artistId": 4170146,
+   "title": "Мотылек",
+   "type": "single",
+   "released": "2025-05-12",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/99bfa5a13e043a5a409d9c1d0f119ad8/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/99bfa5a13e043a5a409d9c1d0f119ad8/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4036020961
+   ]
+  },
+  {
+   "id": 994212911,
+   "artistId": 4170146,
+   "title": "Мама, я могу!",
+   "type": "single",
+   "released": "2025-04-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0861fea2f64b6f46945ea71e033b1c57/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/0861fea2f64b6f46945ea71e033b1c57/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4053179961
+   ]
+  },
+  {
+   "id": 994212851,
+   "artistId": 4170146,
+   "title": "Сектор",
+   "type": "single",
+   "released": "2025-04-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/693ab4d96b56f48f47f56fe4573fa117/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/693ab4d96b56f48f47f56fe4573fa117/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4053179751
+   ]
+  },
+  {
+   "id": 1020708281,
+   "artistId": 4170146,
+   "title": "Космос",
+   "type": "single",
+   "released": "2025-04-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/227b0070646f5655851625915e896c50/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/227b0070646f5655851625915e896c50/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4131390981
+   ]
+  },
+  {
+   "id": 1020708211,
+   "artistId": 4170146,
+   "title": "Светом [From \"С самых низов\"]",
+   "type": "single",
+   "released": "2025-04-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b095d9102d1d289f4dd71623a2022ac1/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/b095d9102d1d289f4dd71623a2022ac1/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4131390801
+   ]
+  },
+  {
+   "id": 1019731611,
+   "artistId": 4170146,
+   "title": "Февраль",
+   "type": "single",
+   "released": "2025-03-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/56e576db7a8694c7ee11541c2276fe07/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/56e576db7a8694c7ee11541c2276fe07/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128791751
+   ]
+  },
+  {
+   "id": 1019727651,
+   "artistId": 4170146,
+   "title": "Последний рейв",
+   "type": "single",
+   "released": "2025-02-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d853a3628c7d8a67daf80e9bd283cd6b/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/d853a3628c7d8a67daf80e9bd283cd6b/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128781041
+   ]
+  },
+  {
+   "id": 994213081,
+   "artistId": 4170146,
+   "title": "Ветер дорог",
+   "type": "single",
+   "released": "2025-01-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8efe69673c88f0a6ba9c670a054823ef/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/8efe69673c88f0a6ba9c670a054823ef/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4053180561
+   ]
+  },
+  {
+   "id": 1019727561,
+   "artistId": 4170146,
+   "title": "Про бабки",
+   "type": "single",
+   "released": "2024-12-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c0a279c4bb3df5d005f02a1f58a81005/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/c0a279c4bb3df5d005f02a1f58a81005/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128780881
+   ]
+  },
+  {
+   "id": 994213121,
+   "artistId": 4170146,
+   "title": "ВАВИЛОН",
+   "type": "single",
+   "released": "2024-07-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b1922afb39714e85f8c087c1370af256/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/b1922afb39714e85f8c087c1370af256/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4053180601
+   ]
+  },
+  {
+   "id": 984098181,
+   "artistId": 4170146,
+   "title": "Никто меня не найдет",
+   "type": "single",
+   "released": "2024-06-22",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4e551e29164c68217246a617efb7bd7a/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/4e551e29164c68217246a617efb7bd7a/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4025288441
+   ]
+  },
+  {
+   "id": 994213201,
+   "artistId": 4170146,
+   "title": "Худи",
+   "type": "single",
+   "released": "2024-05-31",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8bb16a07dd0bc1aa1d28d1cb0ffc6127/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/8bb16a07dd0bc1aa1d28d1cb0ffc6127/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4053180681
+   ]
+  },
+  {
+   "id": 584455452,
+   "artistId": 4170146,
+   "title": "Я рано научился летать (МУЗ.ЛИТ)",
+   "type": "single",
+   "released": "2024-05-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8997c90baa6eecb04f7601c1a3657af5/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/8997c90baa6eecb04f7601c1a3657af5/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    2792336382
+   ]
+  },
+  {
+   "id": 1019745321,
+   "artistId": 4170146,
+   "title": "Благоразумный разбойник",
+   "type": "single",
+   "released": "2024-05-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0303ef8e64628d952b37291b9c3eb326/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/0303ef8e64628d952b37291b9c3eb326/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128832441
+   ]
+  },
+  {
+   "id": 1019731771,
+   "artistId": 4170146,
+   "title": "Я найду тебя через века",
+   "type": "single",
+   "released": "2024-04-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/27ed86fbaf33b96c2f1d7eb0ea00dd41/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/27ed86fbaf33b96c2f1d7eb0ea00dd41/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128792391
+   ]
+  },
+  {
+   "id": 563453192,
+   "artistId": 4170146,
+   "title": "Босые ноги",
+   "type": "single",
+   "released": "2024-03-22",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8111ab443c6dfd12c3a1c797e4706e08/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/8111ab443c6dfd12c3a1c797e4706e08/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "Golden Sound",
+   "live": false,
+   "trackIds": [
+    2716634702
+   ]
+  },
+  {
+   "id": 560355392,
+   "artistId": 4170146,
+   "title": "Клиффхэнгер",
+   "type": "single",
+   "released": "2024-03-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/094c70a2ecf60b0f273941fc7cc58501/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/094c70a2ecf60b0f273941fc7cc58501/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "Effective Records",
+   "live": false,
+   "trackIds": [
+    2704242972
+   ]
+  },
+  {
+   "id": 1020705041,
+   "artistId": 4170146,
+   "title": "НОВЫЙ GOAT",
+   "type": "single",
+   "released": "2023-12-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/755209cc8566c41561f27f91c00122d8/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/755209cc8566c41561f27f91c00122d8/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4131384701
+   ]
+  },
+  {
+   "id": 1042009982,
+   "artistId": 4170146,
+   "title": "Карма",
+   "type": "single",
+   "released": "2023-12-22",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d22095d18fb7056c3564bd741e667610/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/d22095d18fb7056c3564bd741e667610/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZGOLDER",
+   "live": false,
+   "trackIds": [
+    4190676162
+   ]
+  },
+  {
+   "id": 1019731441,
+   "artistId": 4170146,
+   "title": "В разные стороны (Из Муздрамы \"Маяковский\")",
+   "type": "single",
+   "released": "2023-12-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d861184b3ea51bb863e552664550c8e7/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/d861184b3ea51bb863e552664550c8e7/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128791391
+   ]
+  },
+  {
+   "id": 1019735691,
+   "artistId": 4170146,
+   "title": "Не забывай меня",
+   "type": "single",
+   "released": "2023-11-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/862afa215561ab855ce09b2c4c0e97fc/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/862afa215561ab855ce09b2c4c0e97fc/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128800801
+   ]
+  },
+  {
+   "id": 1019727971,
+   "artistId": 4170146,
+   "title": "Джунгли зовут",
+   "type": "single",
+   "released": "2023-09-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6b051781da8c0da368a3ab9138883a23/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/6b051781da8c0da368a3ab9138883a23/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128781991
+   ]
+  },
+  {
+   "id": 1003337611,
+   "artistId": 4170146,
+   "title": "Железный человек",
+   "type": "single",
+   "released": "2023-09-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/67a8aaf71fc784e07cf869e1fa48aa05/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/67a8aaf71fc784e07cf869e1fa48aa05/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080284681
+   ]
+  },
+  {
+   "id": 1014189121,
+   "artistId": 4170146,
+   "title": "Акробаты разбитых надежд (From Муздрама \"Маяковский\")",
+   "type": "single",
+   "released": "2023-09-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4e7ec8a515bc1edb733d2c3e60bbc570/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/4e7ec8a515bc1edb733d2c3e60bbc570/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4113346351
+   ]
+  },
+  {
+   "id": 1006849981,
+   "artistId": 4170146,
+   "title": "Девочка-самурай",
+   "type": "single",
+   "released": "2023-07-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/349929a2f4bdb9276d357247a62a5c82/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/349929a2f4bdb9276d357247a62a5c82/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090361241
+   ]
+  },
+  {
+   "id": 1003337571,
+   "artistId": 4170146,
+   "title": "Рэквием",
+   "type": "single",
+   "released": "2023-06-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7e12b6f5209e6369f209109d8ccc9310/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/7e12b6f5209e6369f209109d8ccc9310/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080284531
+   ]
+  },
+  {
+   "id": 1006847571,
+   "artistId": 4170146,
+   "title": "Кавабанга 2.0",
+   "type": "single",
+   "released": "2023-05-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/15107856c965bf95740f3a53f8ee24bf/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/15107856c965bf95740f3a53f8ee24bf/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090356591
+   ]
+  },
+  {
+   "id": 1003333131,
+   "artistId": 4170146,
+   "title": "Помни",
+   "type": "single",
+   "released": "2023-04-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/301660163bbff7773d3d13b2d726eee7/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/301660163bbff7773d3d13b2d726eee7/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080272311
+   ]
+  },
+  {
+   "id": 432424667,
+   "artistId": 4170146,
+   "title": "Где ты теперь и с кем",
+   "type": "single",
+   "released": "2023-04-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5bc1bfc45e4ecafa2382f91a3f419895/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5bc1bfc45e4ecafa2382f91a3f419895/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Lotus Music / Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    2248173007
+   ]
+  },
+  {
+   "id": 1000256501,
+   "artistId": 4170146,
+   "title": "Кавабанга",
+   "type": "single",
+   "released": "2023-04-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fc248b475e6a43f0c48d02cd7bb0407f/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/fc248b475e6a43f0c48d02cd7bb0407f/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4070171701
+   ]
+  },
+  {
+   "id": 1046811342,
+   "artistId": 4170146,
+   "title": "ЧП23",
+   "type": "single",
+   "released": "2023-03-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/565179d66a99e3dfd21a225aeb10ddb8/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/565179d66a99e3dfd21a225aeb10ddb8/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4204991912
+   ]
+  },
+  {
+   "id": 1014189191,
+   "artistId": 4170146,
+   "title": "Семейный бизнес",
+   "type": "single",
+   "released": "2023-02-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b3b3482ba426cfa7ec5a312195bb13db/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/b3b3482ba426cfa7ec5a312195bb13db/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4113346501
+   ]
+  },
+  {
+   "id": 1000511721,
+   "artistId": 4170146,
+   "title": "Удали",
+   "type": "single",
+   "released": "2023-02-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/902f6b1f245295d70a1fb8d9fe8a12ad/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/902f6b1f245295d70a1fb8d9fe8a12ad/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4071529171
+   ]
+  },
+  {
+   "id": 1014189641,
+   "artistId": 4170146,
+   "title": "Лёгкие деньги",
+   "type": "single",
+   "released": "2023-01-31",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/06851d8f54182f8fb64f5b62d7aff8e7/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/06851d8f54182f8fb64f5b62d7aff8e7/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4113347971
+   ]
+  },
+  {
+   "id": 1000369251,
+   "artistId": 4170146,
+   "title": "Времени нет",
+   "type": "single",
+   "released": "2022-11-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5f745212040d23e9147dd140a9be801a/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5f745212040d23e9147dd140a9be801a/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4070803221
+   ]
+  },
+  {
+   "id": 1000540301,
+   "artistId": 4170146,
+   "title": "Сансара (DFM Mix)",
+   "type": "single",
+   "released": "2022-10-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5072fcffe83b30d0b9b0b30ddd00d97a/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5072fcffe83b30d0b9b0b30ddd00d97a/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4071665081
+   ]
+  },
+  {
+   "id": 1019731731,
+   "artistId": 4170146,
+   "title": "Белый шум",
+   "type": "single",
+   "released": "2022-10-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2ebf73a5aca169099dfc0c354fe662a7/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/2ebf73a5aca169099dfc0c354fe662a7/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128792161
+   ]
+  },
+  {
+   "id": 1002641441,
+   "artistId": 4170146,
+   "title": "Осень (20.22)",
+   "type": "single",
+   "released": "2022-09-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4103bacc3845493a923433783e49499d/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/4103bacc3845493a923433783e49499d/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4078383111
+   ]
+  },
+  {
+   "id": 1003350311,
+   "artistId": 4170146,
+   "title": "Ты была права (DFM Mix)",
+   "type": "single",
+   "released": "2022-07-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ab99f82a3c71bb2b5db6527cf4f80074/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/ab99f82a3c71bb2b5db6527cf4f80074/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080321201
+   ]
+  },
+  {
+   "id": 1002646311,
+   "artistId": 4170146,
+   "title": "Верю в тебя",
+   "type": "single",
+   "released": "2022-06-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9c5243affbe8db8e321a8b4382220b5b/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/9c5243affbe8db8e321a8b4382220b5b/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4078395411
+   ]
+  },
+  {
+   "id": 1006847461,
+   "artistId": 4170146,
+   "title": "Наугад (Из к/ф «Одна»)",
+   "type": "single",
+   "released": "2022-05-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c71f7af7b70d813f40043ef48404a59c/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/c71f7af7b70d813f40043ef48404a59c/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090356391
+   ]
+  },
+  {
+   "id": 1003473131,
+   "artistId": 4170146,
+   "title": "Мутная вода",
+   "type": "single",
+   "released": "2022-05-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6cebe22dea28055353a82646d9a4db0f/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/6cebe22dea28055353a82646d9a4db0f/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080895941
+   ]
+  },
+  {
+   "id": 308977677,
+   "artistId": 4170146,
+   "title": "Моргенштерн Скриптонит Легенда",
+   "type": "single",
+   "released": "2022-05-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/94dec43c964e781771ad64db6f99a606/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/94dec43c964e781771ad64db6f99a606/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "Баста",
+   "live": false,
+   "trackIds": [
+    1711271137
+   ]
+  },
+  {
+   "id": 1000511991,
+   "artistId": 4170146,
+   "title": "AUSHPANA",
+   "type": "single",
+   "released": "2022-03-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ef34c219a83e735150f00854abd44247/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/ef34c219a83e735150f00854abd44247/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4071529781
+   ]
+  },
+  {
+   "id": 267564912,
+   "artistId": 4170146,
+   "title": "Ты была права (Remix)",
+   "type": "single",
+   "released": "2021-11-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/91f57719a09c98a9588190e7e3a45409/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/91f57719a09c98a9588190e7e3a45409/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Первое Музыкальное по лицензии Gazgolder",
+   "live": false,
+   "trackIds": [
+    1530371082
+   ]
+  },
+  {
+   "id": 1000218031,
+   "artistId": 4170146,
+   "title": "Knockdown",
+   "type": "single",
+   "released": "2021-05-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f9f7fe785c51aa39230114ccfe6aa616/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/f9f7fe785c51aa39230114ccfe6aa616/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4070077231
+   ]
+  },
+  {
+   "id": 562738552,
+   "artistId": 4170146,
+   "title": "Война (LAB с Антоном Беляевым)",
+   "type": "single",
+   "released": "2021-05-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a811e81ab3684e0fbb4a07d4b0519279/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/a811e81ab3684e0fbb4a07d4b0519279/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Cold Bank",
+   "live": false,
+   "trackIds": [
+    2713883502
+   ]
+  },
+  {
+   "id": 805628831,
+   "artistId": 4170146,
+   "title": "Криоген",
+   "type": "single",
+   "released": "2021-02-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c15aa6f10dc62a9f6dc48e75829a9252/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/c15aa6f10dc62a9f6dc48e75829a9252/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Streaming Club, under exclusive license to Rhymes Music Inc.",
+   "live": false,
+   "trackIds": [
+    3510728271
+   ]
+  },
+  {
+   "id": 1007174871,
+   "artistId": 4170146,
+   "title": "40",
+   "type": "album",
+   "released": "2020-11-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/75d7889478d0305ed18d83ce960cc946/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/75d7889478d0305ed18d83ce960cc946/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4091320411,
+    4091320421,
+    4091320431,
+    4091320441,
+    4091320451,
+    4091320461,
+    4091320471,
+    4091320481,
+    4091320491,
+    4091320501,
+    4091320511,
+    4091320521,
+    4091320531,
+    4091320541,
+    4091320551,
+    4091320561,
+    4091320571,
+    4091320581,
+    4091320591,
+    4091320601,
+    4091320611,
+    4091320621
+   ]
+  },
+  {
+   "id": 169231402,
+   "artistId": 4170146,
+   "title": "Я поднимаюсь над землей (Krot Remix)",
+   "type": "single",
+   "released": "2020-08-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/60a1346a76b8bde5884d02f527196c0e/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/60a1346a76b8bde5884d02f527196c0e/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    1060951632
+   ]
+  },
+  {
+   "id": 164118552,
+   "artistId": 4170146,
+   "title": "неболей",
+   "type": "single",
+   "released": "2020-08-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1bf64e6d128ee886674a0e09b0024831/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/1bf64e6d128ee886674a0e09b0024831/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    1037814852
+   ]
+  },
+  {
+   "id": 163394372,
+   "artistId": 4170146,
+   "title": "Шар",
+   "type": "single",
+   "released": "2020-07-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b87d2f27b11ec00456ec06f6fd191dba/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/b87d2f27b11ec00456ec06f6fd191dba/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    1034704882
+   ]
+  },
+  {
+   "id": 157030622,
+   "artistId": 4170146,
+   "title": "Когда я смотрю на небо (Tuman, Doyeq Remix)",
+   "type": "single",
+   "released": "2020-07-02",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7e6354fe2cc7316ac3460e7289a719d4/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/7e6354fe2cc7316ac3460e7289a719d4/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    1003855932
+   ]
+  },
+  {
+   "id": 150481112,
+   "artistId": 4170146,
+   "title": "Каждый перед Богом наг (На стихи Иосифа Бродского)",
+   "type": "single",
+   "released": "2020-05-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/69aa9f8b14d43c3c6e407c57cf93778c/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/69aa9f8b14d43c3c6e407c57cf93778c/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    970587962
+   ]
+  },
+  {
+   "id": 146429052,
+   "artistId": 4170146,
+   "title": "ЧК (DJ Noiz Remix)",
+   "type": "single",
+   "released": "2020-05-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ffe68a676f8cb63f04c90f8564cfe077/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/ffe68a676f8cb63f04c90f8564cfe077/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    951602692
+   ]
+  },
+  {
+   "id": 145203962,
+   "artistId": 4170146,
+   "title": "Сансара (Timujin Remix)",
+   "type": "single",
+   "released": "2020-05-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/024dcf659983e7c57fddc378809990dd/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/024dcf659983e7c57fddc378809990dd/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    946023622
+   ]
+  },
+  {
+   "id": 140894532,
+   "artistId": 4170146,
+   "title": "#поприколу",
+   "type": "single",
+   "released": "2020-04-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5722be7e4536ded6754320a45f69aef8/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5722be7e4536ded6754320a45f69aef8/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    926290982
+   ]
+  },
+  {
+   "id": 124613192,
+   "artistId": 4170146,
+   "title": "Так и живьём. Дорожный альбом (Live)",
+   "type": "album",
+   "released": "2019-12-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/94ea9d22d2d75d8149ae6b50305cfeef/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/94ea9d22d2d75d8149ae6b50305cfeef/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": true,
+   "trackIds": [
+    842871062,
+    842871072,
+    842871082,
+    842871092,
+    842871102,
+    842871112,
+    842871122,
+    842871132,
+    842871142,
+    842871152,
+    842871162,
+    842871172,
+    842871182,
+    842871192,
+    842871202
+   ]
+  },
+  {
+   "id": 118474392,
+   "artistId": 4170146,
+   "title": "Мама мы ЦСКА",
+   "type": "single",
+   "released": "2019-11-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b6efc08ca472a796e74dc1036bf6ec7c/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/b6efc08ca472a796e74dc1036bf6ec7c/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    802771152
+   ]
+  },
+  {
+   "id": 1003333291,
+   "artistId": 4170146,
+   "title": "Страшно так жить (Из к/ф \"Текст\")",
+   "type": "single",
+   "released": "2019-10-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c8591f7b5c6b5fafacb2b86dd34adfd2/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/c8591f7b5c6b5fafacb2b86dd34adfd2/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080272551
+   ]
+  },
+  {
+   "id": 1006843741,
+   "artistId": 4170146,
+   "title": "СКА Ростов",
+   "type": "single",
+   "released": "2019-09-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1e64ee33c74490808c1a45fc11814433/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/1e64ee33c74490808c1a45fc11814433/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090346561
+   ]
+  },
+  {
+   "id": 99273612,
+   "artistId": 4170146,
+   "title": "Привет",
+   "type": "single",
+   "released": "2019-06-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/42aa31ca908180983ea59810c344f60f/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/42aa31ca908180983ea59810c344f60f/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    691260242
+   ]
+  },
+  {
+   "id": 1003333251,
+   "artistId": 4170146,
+   "title": "Не пара",
+   "type": "single",
+   "released": "2019-05-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7f7fb722cf06a7810bb30f81f3810966/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/7f7fb722cf06a7810bb30f81f3810966/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080272511
+   ]
+  },
+  {
+   "id": 93756502,
+   "artistId": 4170146,
+   "title": "Зажигать",
+   "type": "single",
+   "released": "2019-04-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/472fd07aa30f864a2fe7dfc803a93e40/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/472fd07aa30f864a2fe7dfc803a93e40/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    665820942
+   ]
+  },
+  {
+   "id": 1027880592,
+   "artistId": 4170146,
+   "title": "Музыка, будь со мной",
+   "type": "single",
+   "released": "2019-04-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3110233278039c87b970f505f0c9f6ea/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/3110233278039c87b970f505f0c9f6ea/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4150592022
+   ]
+  },
+  {
+   "id": 1019731651,
+   "artistId": 4170146,
+   "title": "Без тебя",
+   "type": "single",
+   "released": "2019-03-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/24fbc07701ac45ec757788660ebfa098/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/24fbc07701ac45ec757788660ebfa098/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128791951
+   ]
+  },
+  {
+   "id": 1006070151,
+   "artistId": 4170146,
+   "title": "На заре",
+   "type": "single",
+   "released": "2019-03-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5ee6b047eb825de969787645f3666dc4/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5ee6b047eb825de969787645f3666dc4/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4088101391
+   ]
+  },
+  {
+   "id": 1007009391,
+   "artistId": 4170146,
+   "title": "Америка, салют!",
+   "type": "single",
+   "released": "2019-01-22",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/bd4736d6579502f1be4f6dd823a5e42c/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/bd4736d6579502f1be4f6dd823a5e42c/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090800011
+   ]
+  },
+  {
+   "id": 1006869191,
+   "artistId": 4170146,
+   "title": "STAY",
+   "type": "single",
+   "released": "2018-12-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/85ed678a24a141ae7edf6a6452ebdd51/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/85ed678a24a141ae7edf6a6452ebdd51/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090412901
+   ]
+  },
+  {
+   "id": 1000521661,
+   "artistId": 4170146,
+   "title": "Под палящим огнём (Из к/ф \"Т-34\")",
+   "type": "single",
+   "released": "2018-12-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4b89dad2898fc4687001a521883b04f5/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/4b89dad2898fc4687001a521883b04f5/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4071579241
+   ]
+  },
+  {
+   "id": 1019731991,
+   "artistId": 4170146,
+   "title": "Мы с тобой",
+   "type": "single",
+   "released": "2018-08-09",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2224ef9e394d4909971c0a2af857b56a/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/2224ef9e394d4909971c0a2af857b56a/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128792921
+   ]
+  },
+  {
+   "id": 66989252,
+   "artistId": 4170146,
+   "title": "Million Golosov (CVPELLV Remix \"Colors\" by Jason Derulo)",
+   "type": "single",
+   "released": "2018-06-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4909c86273edcdf20dc65263dcc5c4cc/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/4909c86273edcdf20dc65263dcc5c4cc/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Warner Music Russia",
+   "live": false,
+   "trackIds": [
+    520023042
+   ]
+  },
+  {
+   "id": 63004032,
+   "artistId": 4170146,
+   "title": "Million Golosov (Remake \"Colors\" by Jason Derulo)",
+   "type": "single",
+   "released": "2018-05-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6c7376771f563ccd3a8c2aa2fb13c68d/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/6c7376771f563ccd3a8c2aa2fb13c68d/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Warner Music Russia",
+   "live": false,
+   "trackIds": [
+    496547202
+   ]
+  },
+  {
+   "id": 1014276641,
+   "artistId": 4170146,
+   "title": "Папа What's Up",
+   "type": "single",
+   "released": "2017-12-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e627e19d73f3c4dd889b0bbf0fcbfc2c/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/e627e19d73f3c4dd889b0bbf0fcbfc2c/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4113695971
+   ]
+  },
+  {
+   "id": 1006843311,
+   "artistId": 4170146,
+   "title": "Приглашение в тур по Германии (Дойчланд)",
+   "type": "single",
+   "released": "2017-10-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/abf19875f4cca35f061d6baa06d69b1e/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/abf19875f4cca35f061d6baa06d69b1e/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090345561
+   ]
+  },
+  {
+   "id": 1003027791,
+   "artistId": 4170146,
+   "title": "Сансара",
+   "type": "single",
+   "released": "2017-10-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7d74bcd00ea637b681db4cf0f4f55baf/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/7d74bcd00ea637b681db4cf0f4f55baf/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4079463421
+   ]
+  },
+  {
+   "id": 1000540261,
+   "artistId": 4170146,
+   "title": "Мастер и Маргарита",
+   "type": "single",
+   "released": "2017-10-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b51c40c180189b59ef358849ca4c7735/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/b51c40c180189b59ef358849ca4c7735/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4071665021
+   ]
+  },
+  {
+   "id": 1014271551,
+   "artistId": 4170146,
+   "title": "Улица (Из т/с \"Улица\")",
+   "type": "single",
+   "released": "2017-09-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a493dc0c017cc6e5dbd4de425fcfa17b/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/a493dc0c017cc6e5dbd4de425fcfa17b/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4113660591
+   ]
+  },
+  {
+   "id": 1003337941,
+   "artistId": 4170146,
+   "title": "Бонни и Клайд",
+   "type": "single",
+   "released": "2016-09-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/32a168e99e954b4a2735af1629907168/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/32a168e99e954b4a2735af1629907168/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4080285511
+   ]
+  },
+  {
+   "id": 1042010022,
+   "artistId": 4170146,
+   "title": "Я поднимаюсь над землёй [Astero Remix]",
+   "type": "single",
+   "released": "2016-09-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/94de1877920f5d3789c0ddd9fa82e506/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/94de1877920f5d3789c0ddd9fa82e506/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4190676732
+   ]
+  },
+  {
+   "id": 1020705251,
+   "artistId": 4170146,
+   "title": "Родная",
+   "type": "single",
+   "released": "2016-07-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3b3827e7b4bc18a3957cc57dc85ff5fa/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/3b3827e7b4bc18a3957cc57dc85ff5fa/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4131385321
+   ]
+  },
+  {
+   "id": 1019735561,
+   "artistId": 4170146,
+   "title": "ЧК (Anton Liss Remix)",
+   "type": "single",
+   "released": "2016-07-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9e45ca2f6d80214b6200f85b45c7f905/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/9e45ca2f6d80214b6200f85b45c7f905/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128800481
+   ]
+  },
+  {
+   "id": 1014271571,
+   "artistId": 4170146,
+   "title": "Слон (Из к/ф \"Ке-ды\")",
+   "type": "single",
+   "released": "2016-07-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/417737c6eb391d45100cc0abc1e79e1e/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/417737c6eb391d45100cc0abc1e79e1e/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4113660611
+   ]
+  },
+  {
+   "id": 1028245112,
+   "artistId": 4170146,
+   "title": "Приглашение на фестиваль Gazgolder Live",
+   "type": "single",
+   "released": "2016-06-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/843dc6134e34e2a6e10a66af8574b4a8/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/843dc6134e34e2a6e10a66af8574b4a8/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": true,
+   "trackIds": [
+    4151696062
+   ]
+  },
+  {
+   "id": 1019731411,
+   "artistId": 4170146,
+   "title": "I Just Live My Life (Из к/ф \"Хардкор\")",
+   "type": "single",
+   "released": "2016-04-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/36c5e301fa6af32eec7a86031749f1d3/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/36c5e301fa6af32eec7a86031749f1d3/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": true,
+   "trackIds": [
+    4128791321,
+    4128791331
+   ]
+  },
+  {
+   "id": 1042006702,
+   "artistId": 4170146,
+   "title": "Я смотрю на небо (Из к/ф \"Ке-ды\")",
+   "type": "single",
+   "released": "2016-02-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/657f3a8ff3e23655e332295e81117256/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/657f3a8ff3e23655e332295e81117256/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4190648012
+   ]
+  },
+  {
+   "id": 1018787091,
+   "artistId": 4170146,
+   "title": "Ангел веры",
+   "type": "single",
+   "released": "2016-02-12",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/024de55cf2bb8917bdd6b59b59e73fe9/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/024de55cf2bb8917bdd6b59b59e73fe9/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4126124031
+   ]
+  },
+  {
+   "id": 927838471,
+   "artistId": 4170146,
+   "title": "Live @ Ледовый Дворец",
+   "type": "album",
+   "released": "2016-01-12",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4f2255a5a88d1e88a48801224c055ca6/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/4f2255a5a88d1e88a48801224c055ca6/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "Gazgolder Records",
+   "live": true,
+   "trackIds": [
+    3868704271,
+    3868704281,
+    3868704291,
+    3868704301,
+    3868704311,
+    3868704321,
+    3868704331,
+    3868704341,
+    3868704351,
+    3868704361,
+    3868704371,
+    3868704381,
+    3868704391,
+    3868704401,
+    3868704411,
+    3868704421,
+    3868704431,
+    3868704441,
+    3868704451,
+    3868704461,
+    3868704471,
+    3868704481,
+    3868704491,
+    3868704501,
+    3868704511
+   ]
+  },
+  {
+   "id": 1028245092,
+   "artistId": 4170146,
+   "title": "Финальный матч (Гимн Матч ТВ)",
+   "type": "single",
+   "released": "2015-10-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/927173f66bb4e09ad29c20875bab52e1/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/927173f66bb4e09ad29c20875bab52e1/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4151695842
+   ]
+  },
+  {
+   "id": 1042068642,
+   "artistId": 4170146,
+   "title": "Скрипка Страдивари",
+   "type": "single",
+   "released": "2015-04-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/047795eabb37a8671af6cb8602fca683/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/047795eabb37a8671af6cb8602fca683/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4190909422
+   ]
+  },
+  {
+   "id": 1019735471,
+   "artistId": 4170146,
+   "title": "Баста / Смоки Мо",
+   "type": "album",
+   "released": "2015-02-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a020d2eded153accf066ffd70953961c/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/a020d2eded153accf066ffd70953961c/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4128800081,
+    4128800091,
+    4128800101,
+    4128800111,
+    4128800121,
+    4128800131,
+    4128800141,
+    4128800151,
+    4128800161,
+    4128800171,
+    4128800181,
+    4128800191,
+    4128800201,
+    4128800211,
+    4128800221,
+    4128800231
+   ]
+  },
+  {
+   "id": 991392471,
+   "artistId": 4170146,
+   "title": "Там, где нас нет (Из к/ф \"Родина\")",
+   "type": "single",
+   "released": "2015-02-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/71c782625491e159112bc331b61bf52f/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/71c782625491e159112bc331b61bf52f/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4045139721
+   ]
+  },
+  {
+   "id": 1003399801,
+   "artistId": 4170146,
+   "title": "Gazgolder. К тебе",
+   "type": "album",
+   "released": "2015-01-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/49da74d882eafadcf94c4deb5cd7444f/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/49da74d882eafadcf94c4deb5cd7444f/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gaz",
+   "live": false,
+   "trackIds": [
+    4080491671,
+    4080491681,
+    4080491691,
+    4080491701,
+    4080491711,
+    4080491721,
+    4080491731,
+    4080491741,
+    4080491751,
+    4080491761,
+    4080491771,
+    4080491781,
+    4080491791,
+    4080491801,
+    4080491811,
+    4080491821,
+    4080491831,
+    4080491841,
+    4080491851,
+    4080491861
+   ]
+  },
+  {
+   "id": 1020708431,
+   "artistId": 4170146,
+   "title": "Баста+ 2015",
+   "type": "album",
+   "released": "2015-01-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c947facc67819e0c1b4ccab53f716dc6/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/c947facc67819e0c1b4ccab53f716dc6/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4131391471,
+    4131391481,
+    4131391491,
+    4131391501,
+    4131391511,
+    4131391521,
+    4131391531,
+    4131391541,
+    4131391551,
+    4131391561,
+    4131391571,
+    4131391581,
+    4131391591,
+    4131391601
+   ]
+  },
+  {
+   "id": 1000222711,
+   "artistId": 4170146,
+   "title": "Каменные цветы",
+   "type": "single",
+   "released": "2014-10-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8710ed4bb2ded6b9e611ebbf5e59d5ad/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/8710ed4bb2ded6b9e611ebbf5e59d5ad/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4070088021
+   ]
+  },
+  {
+   "id": 1069982882,
+   "artistId": 4170146,
+   "title": "iTunes Session",
+   "type": "ep",
+   "released": "2014-04-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/675578540e4a2eb76737d86a21a39990/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/675578540e4a2eb76737d86a21a39990/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4263875152,
+    4263875162,
+    4263875172,
+    4263875182,
+    4263875192
+   ]
+  },
+  {
+   "id": 1042010012,
+   "artistId": 4170146,
+   "title": "Моё кино (Приглашение в тур Газгольдер)",
+   "type": "single",
+   "released": "2014-04-02",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f212be7e451c08da7bafdd35dae42dec/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/f212be7e451c08da7bafdd35dae42dec/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4190676362
+   ]
+  },
+  {
+   "id": 1042097632,
+   "artistId": 4170146,
+   "title": "Баста 1",
+   "type": "album",
+   "released": "2014-04-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/56dbb4383524d3cc6621665c2994bcbd/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/56dbb4383524d3cc6621665c2994bcbd/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4191109822,
+    4191109832,
+    4191109842,
+    4191109852,
+    4191109862,
+    4191109872,
+    4191109882,
+    4191109892,
+    4191109902,
+    4191109912,
+    4191109922,
+    4191109932,
+    4191109942,
+    4191109952,
+    4191109962,
+    4191109972,
+    4191109982
+   ]
+  },
+  {
+   "id": 1042006542,
+   "artistId": 4170146,
+   "title": "Супергерой (Из к/ф \"Новый Человек-Паук. Высокое напряжение\")",
+   "type": "single",
+   "released": "2014-04-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f0e08a0daa266e1d9d12d6c008361896/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/f0e08a0daa266e1d9d12d6c008361896/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4190647842
+   ]
+  },
+  {
+   "id": 1042068742,
+   "artistId": 4170146,
+   "title": "Моя Вселенная",
+   "type": "single",
+   "released": "2014-04-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/18b9c1924eeedb59f7158060dc5c05e9/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/18b9c1924eeedb59f7158060dc5c05e9/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4190909672
+   ]
+  },
+  {
+   "id": 1007170361,
+   "artistId": 4170146,
+   "title": "Баста+",
+   "type": "album",
+   "released": "2014-01-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fbcda64cc2a3485c7a54d0d0ccad9126/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/fbcda64cc2a3485c7a54d0d0ccad9126/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4091309621,
+    4091309631,
+    4091309641,
+    4091309651,
+    4091309661,
+    4091309671,
+    4091309681,
+    4091309691,
+    4091309701,
+    4091309711,
+    4091309721,
+    4091309731,
+    4091309741,
+    4091309751,
+    4091309761,
+    4091309771
+   ]
+  },
+  {
+   "id": 1043000792,
+   "artistId": 4170146,
+   "title": "Зелёный театр",
+   "type": "single",
+   "released": "2013-07-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fd572cce1698929cb8a4ec690731fcb2/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/fd572cce1698929cb8a4ec690731fcb2/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": true,
+   "trackIds": [
+    4193689542
+   ]
+  },
+  {
+   "id": 1069982842,
+   "artistId": 4170146,
+   "title": "ЧК (Чистый кайф)",
+   "type": "single",
+   "released": "2013-02-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c8c5be7bb1e7f20114f59a980070fcbb/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/c8c5be7bb1e7f20114f59a980070fcbb/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4263874962
+   ]
+  },
+  {
+   "id": 1053403782,
+   "artistId": 4170146,
+   "title": "Баста 4",
+   "type": "album",
+   "released": "2013-01-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/25e0713a338a9ee977a209c8a0305a8d/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/25e0713a338a9ee977a209c8a0305a8d/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4221809982,
+    4221809992,
+    4221810002,
+    4221810012,
+    4221810022,
+    4221810032,
+    4221810042,
+    4221810052,
+    4221810062,
+    4221810072,
+    4221810082,
+    4221810092,
+    4221810102,
+    4221810112,
+    4221810122,
+    4221810132,
+    4221810142
+   ]
+  },
+  {
+   "id": 1020705111,
+   "artistId": 4170146,
+   "title": "Crocus City Hall (Live 2012)",
+   "type": "album",
+   "released": "2012-01-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/92cd9412ce0260fbbb16881b1b15cef8/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/92cd9412ce0260fbbb16881b1b15cef8/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": true,
+   "trackIds": [
+    4131384781,
+    4131384791,
+    4131384811,
+    4131384821,
+    4131384831,
+    4131384841,
+    4131384851,
+    4131384861,
+    4131384871,
+    4131384881,
+    4131384891,
+    4131384901,
+    4131384911,
+    4131384921,
+    4131384931,
+    4131384941,
+    4131384951,
+    4131384961
+   ]
+  },
+  {
+   "id": 1033704942,
+   "artistId": 4170146,
+   "title": "Баста / Гуф",
+   "type": "album",
+   "released": "2010-11-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d97fc82d4e66a12424ad2b8c3a59e2f2/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/d97fc82d4e66a12424ad2b8c3a59e2f2/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4165735202,
+    4165735212,
+    4165735222,
+    4165735232,
+    4165735242,
+    4165735252,
+    4165735262,
+    4165735272,
+    4165735282,
+    4165735292,
+    4165735302,
+    4165735312,
+    4165735322,
+    4165735332
+   ]
+  },
+  {
+   "id": 1042000352,
+   "artistId": 4170146,
+   "title": "Баста 3",
+   "type": "album",
+   "released": "2010-04-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/757c111f6cd7016403b841ee430c29b0/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/757c111f6cd7016403b841ee430c29b0/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4190619122,
+    4190619312,
+    4190619072,
+    4190619292,
+    4190619282,
+    4190619272,
+    4190619082,
+    4190619092,
+    4190619262,
+    4190619112,
+    4190619302,
+    4190619242,
+    4190619222,
+    4190619192,
+    4190619172,
+    4190619162,
+    4190619152,
+    4190619142,
+    4190619102,
+    4190619132
+   ]
+  },
+  {
+   "id": 1006858661,
+   "artistId": 4170146,
+   "title": "К тебе",
+   "type": "album",
+   "released": "2008-03-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a8971880d2653cc7d3d54d98426b0ea1/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/a8971880d2653cc7d3d54d98426b0ea1/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "GAZ",
+   "live": false,
+   "trackIds": [
+    4090385781,
+    4090385791,
+    4090385801,
+    4090385811,
+    4090385831,
+    4090385841,
+    4090385851,
+    4090385861,
+    4090385871,
+    4090385881,
+    4090385901,
+    4090385911
+   ]
+  },
+  {
+   "id": 1042107422,
+   "artistId": 4170146,
+   "title": "Баста 2",
+   "type": "album",
+   "released": "2007-01-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/54d373fff5a3ae1b466e12757725f0d7/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/54d373fff5a3ae1b466e12757725f0d7/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    4191197542,
+    4191197502,
+    4191197382,
+    4191197392,
+    4191197402,
+    4191197422,
+    4191197532,
+    4191197522,
+    4191197432,
+    4191197512,
+    4191197442,
+    4191197452,
+    4191197462,
+    4191197472,
+    4191197552,
+    4191197482,
+    4191197492
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "id": 4442182711,
+   "albumId": 1156596491,
+   "title": "По краю (Из сериала \"Тайный город\")",
+   "artists": [
+    "Mona",
+    "Баста"
+   ],
+   "duration": 150,
+   "explicit": true,
+   "rank": 450872,
+   "isrc": "QTAGD2639509",
+   "audioUrl": "audio/d558aa1afdfa81e9.m4a"
+  },
+  {
+   "id": 4292611992,
+   "albumId": 1081099402,
+   "title": "Ростов",
+   "artists": [
+    "Баста",
+    "Елена Jaya"
+   ],
+   "duration": 178,
+   "explicit": false,
+   "rank": 165072,
+   "isrc": "QT9662642556"
+  },
+  {
+   "id": 4279191042,
+   "albumId": 1075958662,
+   "title": "Сияй",
+   "artists": [
+    "Ramil'",
+    "Баста"
+   ],
+   "duration": 197,
+   "explicit": false,
+   "rank": 282358,
+   "isrc": "RUAGW2632623"
+  },
+  {
+   "id": 4222590892,
+   "albumId": 1053689422,
+   "title": "Буду всегда с тобой",
+   "artists": [
+    "Баста",
+    "AMCHI"
+   ],
+   "duration": 179,
+   "explicit": false,
+   "rank": 247627,
+   "isrc": "RUAJF2633014"
+  },
+  {
+   "id": 4192400342,
+   "albumId": 1042483802,
+   "title": "Возле дома твоего",
+   "artists": [
+    "Баста",
+    "Icegergert",
+    "МАКСИ ГРИН",
+    "Onative"
+   ],
+   "duration": 217,
+   "explicit": false,
+   "rank": 302001,
+   "isrc": "RUAJF2600062"
+  },
+  {
+   "id": 4159509402,
+   "albumId": 1031266752,
+   "title": "Если я буду танцевать",
+   "artists": [
+    "Баста",
+    "Моя Мишель"
+   ],
+   "duration": 180,
+   "explicit": false,
+   "rank": 525791,
+   "isrc": "RUAJE2663536",
+   "audioUrl": "audio/32378099f1009195.m4a"
+  },
+  {
+   "id": 4129599501,
+   "albumId": 1020031851,
+   "title": "Феникс",
+   "artists": [
+    "Баста",
+    "Полина Гагарина"
+   ],
+   "duration": 234,
+   "explicit": false,
+   "rank": 235124,
+   "isrc": "RUAJE2608431"
+  },
+  {
+   "id": 4022375071,
+   "albumId": 983022661,
+   "title": "Доедешь - пиши",
+   "artists": [
+    "Каспийский груз",
+    "Баста"
+   ],
+   "duration": 261,
+   "explicit": false,
+   "rank": 345759,
+   "isrc": "FR96X2699902",
+   "audioUrl": "audio/b6ab29670603812b.m4a"
+  },
+  {
+   "id": 4045139461,
+   "albumId": 991392281,
+   "title": "Джунгли зовут (Green Vibes, Dimа Pulsar Remix)",
+   "artists": [
+    "Баста",
+    "DJ Groove",
+    "Green Vibes",
+    "Dimа Pulsar"
+   ],
+   "duration": 271,
+   "explicit": false,
+   "rank": 33403,
+   "isrc": "FR2X42607159"
+  },
+  {
+   "id": 4036138811,
+   "albumId": 988098251,
+   "title": "Железный человек 2.0",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 240,
+   "explicit": false,
+   "rank": 1998,
+   "isrc": "DGA072529747"
+  },
+  {
+   "id": 3656828942,
+   "albumId": 856698002,
+   "title": "Я это ты (LAB Live с Антоном Беляевым)",
+   "artists": [
+    "Баста",
+    "Therr Maitz"
+   ],
+   "duration": 170,
+   "explicit": false,
+   "rank": 89374,
+   "isrc": "DGA072552582"
+  },
+  {
+   "id": 4036143231,
+   "albumId": 988099411,
+   "title": "Девочка в цветах",
+   "artists": [
+    "Баста",
+    "Дмитрий Журавлёв"
+   ],
+   "duration": 263,
+   "explicit": false,
+   "rank": 52408,
+   "isrc": "DGA072545914"
+  },
+  {
+   "id": 4113695001,
+   "albumId": 1014276251,
+   "title": "Любовь без памяти (Из мюзикла «Любовь без памяти»)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 214,
+   "explicit": false,
+   "rank": 38242,
+   "isrc": "DGA072513130"
+  },
+  {
+   "id": 4028935311,
+   "albumId": 985561801,
+   "title": "Черный Стоник",
+   "artists": [
+    "Баста",
+    "Icegergert"
+   ],
+   "duration": 265,
+   "explicit": true,
+   "rank": 80377,
+   "isrc": "DGA062564891"
+  },
+  {
+   "id": 4036020961,
+   "albumId": 988057751,
+   "title": "Мотылек",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 170,
+   "explicit": false,
+   "rank": 196240,
+   "isrc": "DGA082515872"
+  },
+  {
+   "id": 4053179961,
+   "albumId": 994212911,
+   "title": "Мама, я могу!",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 152,
+   "explicit": false,
+   "rank": 138514,
+   "isrc": "FRX202537263"
+  },
+  {
+   "id": 4053179751,
+   "albumId": 994212851,
+   "title": "Сектор",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 192,
+   "explicit": true,
+   "rank": 93852,
+   "isrc": "FRX202528412"
+  },
+  {
+   "id": 4131390981,
+   "albumId": 1020708281,
+   "title": "Космос",
+   "artists": [
+    "Баста",
+    "Tritia"
+   ],
+   "duration": 272,
+   "explicit": false,
+   "rank": 131596,
+   "isrc": "FRX202507336"
+  },
+  {
+   "id": 4131390801,
+   "albumId": 1020708211,
+   "title": "Светом [From \"С самых низов\"]",
+   "artists": [
+    "Баста",
+    "Серёжа АВЕРИН",
+    "Город 312"
+   ],
+   "duration": 173,
+   "explicit": false,
+   "rank": 140540,
+   "isrc": "FR96X2570052"
+  },
+  {
+   "id": 4128791751,
+   "albumId": 1019731611,
+   "title": "Февраль",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 207,
+   "explicit": false,
+   "rank": 87516,
+   "isrc": "FR59R2594711"
+  },
+  {
+   "id": 4128781041,
+   "albumId": 1019727651,
+   "title": "Последний рейв",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 266,
+   "explicit": false,
+   "rank": 70986,
+   "isrc": "FR2X42599250"
+  },
+  {
+   "id": 4053180561,
+   "albumId": 994213081,
+   "title": "Ветер дорог",
+   "artists": [
+    "Баста",
+    "SERYABKINA"
+   ],
+   "duration": 216,
+   "explicit": false,
+   "rank": 207793,
+   "isrc": "FR10S2566190"
+  },
+  {
+   "id": 4128780881,
+   "albumId": 1019727561,
+   "title": "Про бабки",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 233,
+   "explicit": false,
+   "rank": 126722,
+   "isrc": "DGA0R2450270"
+  },
+  {
+   "id": 4053180601,
+   "albumId": 994213121,
+   "title": "ВАВИЛОН",
+   "artists": [
+    "Baho Khabi",
+    "Баста"
+   ],
+   "duration": 146,
+   "explicit": false,
+   "rank": 22930,
+   "isrc": "DGA062405165"
+  },
+  {
+   "id": 4025288441,
+   "albumId": 984098181,
+   "title": "Никто меня не найдет",
+   "artists": [
+    "Баста",
+    "Gorilla Zippo"
+   ],
+   "duration": 332,
+   "explicit": false,
+   "rank": 84623,
+   "isrc": "DGA062405871"
+  },
+  {
+   "id": 4053180681,
+   "albumId": 994213201,
+   "title": "Худи",
+   "artists": [
+    "Баста",
+    "Mona"
+   ],
+   "duration": 226,
+   "explicit": false,
+   "rank": 200706,
+   "isrc": "FRX872479173"
+  },
+  {
+   "id": 2792336382,
+   "albumId": 584455452,
+   "title": "Я рано научился летать (МУЗ.ЛИТ)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 225,
+   "explicit": false,
+   "rank": 96654,
+   "isrc": "FRX762437492"
+  },
+  {
+   "id": 4128832441,
+   "albumId": 1019745321,
+   "title": "Благоразумный разбойник",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 286,
+   "explicit": false,
+   "rank": 90111,
+   "isrc": "FRX452499272"
+  },
+  {
+   "id": 4128792391,
+   "albumId": 1019731771,
+   "title": "Я найду тебя через века",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 208,
+   "explicit": false,
+   "rank": 248798,
+   "isrc": "DGA052405813"
+  },
+  {
+   "id": 2716634702,
+   "albumId": 563453192,
+   "title": "Босые ноги",
+   "artists": [
+    "Jakone",
+    "Баста"
+   ],
+   "duration": 205,
+   "explicit": true,
+   "rank": 157515,
+   "isrc": "FRX202414750"
+  },
+  {
+   "id": 2704242972,
+   "albumId": 560355392,
+   "title": "Клиффхэнгер",
+   "artists": [
+    "SODA LUV",
+    "Баста"
+   ],
+   "duration": 224,
+   "explicit": true,
+   "rank": 32798,
+   "isrc": "RUB422400641"
+  },
+  {
+   "id": 4131384701,
+   "albumId": 1020705041,
+   "title": "НОВЫЙ GOAT",
+   "artists": [
+    "Buster",
+    "Баста",
+    "Lixxx",
+    "Stopban"
+   ],
+   "duration": 115,
+   "explicit": true,
+   "rank": 73682,
+   "isrc": "DGA0R2318318"
+  },
+  {
+   "id": 4190676162,
+   "albumId": 1042009982,
+   "title": "Карма",
+   "artists": [
+    "Баста",
+    "OG Buda"
+   ],
+   "duration": 395,
+   "explicit": true,
+   "rank": 69569,
+   "isrc": "DGA0R2304151"
+  },
+  {
+   "id": 4128791391,
+   "albumId": 1019731441,
+   "title": "В разные стороны (Из Муздрамы \"Маяковский\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 279,
+   "explicit": false,
+   "rank": 231632,
+   "isrc": "DGA0P2362796"
+  },
+  {
+   "id": 4128800801,
+   "albumId": 1019735691,
+   "title": "Не забывай меня",
+   "artists": [
+    "Баста",
+    "Mona"
+   ],
+   "duration": 238,
+   "explicit": false,
+   "rank": 100151,
+   "isrc": "DGA0P2378925"
+  },
+  {
+   "id": 4128781991,
+   "albumId": 1019727971,
+   "title": "Джунгли зовут",
+   "artists": [
+    "Баста",
+    "DJ Groove"
+   ],
+   "duration": 225,
+   "explicit": false,
+   "rank": 21647,
+   "isrc": "DGA0M2340401"
+  },
+  {
+   "id": 4080284681,
+   "albumId": 1003337611,
+   "title": "Железный человек",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 222,
+   "explicit": true,
+   "rank": 124077,
+   "isrc": "DGA092398257"
+  },
+  {
+   "id": 4113346351,
+   "albumId": 1014189121,
+   "title": "Акробаты разбитых надежд (From Муздрама \"Маяковский\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 267,
+   "explicit": false,
+   "rank": 54342,
+   "isrc": "DGA092331682"
+  },
+  {
+   "id": 4090361241,
+   "albumId": 1006849981,
+   "title": "Девочка-самурай",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 183,
+   "explicit": false,
+   "rank": 169136,
+   "isrc": "DGA062342127"
+  },
+  {
+   "id": 4080284531,
+   "albumId": 1003337571,
+   "title": "Рэквием",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 284,
+   "explicit": false,
+   "rank": 185907,
+   "isrc": "FRX872306485"
+  },
+  {
+   "id": 4090356591,
+   "albumId": 1006847571,
+   "title": "Кавабанга 2.0",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 162,
+   "explicit": true,
+   "rank": 32382,
+   "isrc": "FRX762396201"
+  },
+  {
+   "id": 4080272311,
+   "albumId": 1003333131,
+   "title": "Помни",
+   "artists": [
+    "STRANIZA",
+    "Баста"
+   ],
+   "duration": 163,
+   "explicit": true,
+   "rank": 54374,
+   "isrc": "FRX452337342"
+  },
+  {
+   "id": 4070171701,
+   "albumId": 1000256501,
+   "title": "Кавабанга",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 137,
+   "explicit": true,
+   "rank": 26416,
+   "isrc": "FRX452325350"
+  },
+  {
+   "id": 4204991912,
+   "albumId": 1046811342,
+   "title": "ЧП23",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 249,
+   "explicit": true,
+   "rank": 17792,
+   "isrc": "FRX202326221"
+  },
+  {
+   "id": 4113346501,
+   "albumId": 1014189191,
+   "title": "Семейный бизнес",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 192,
+   "explicit": false,
+   "rank": 30742,
+   "isrc": "FR2X42381956"
+  },
+  {
+   "id": 4071529171,
+   "albumId": 1000511721,
+   "title": "Удали",
+   "artists": [
+    "Баста",
+    "Ramil'"
+   ],
+   "duration": 193,
+   "explicit": false,
+   "rank": 271890,
+   "isrc": "FRX872324911"
+  },
+  {
+   "id": 4113347971,
+   "albumId": 1014189641,
+   "title": "Лёгкие деньги",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 178,
+   "explicit": true,
+   "rank": 64493,
+   "isrc": "FR2X42341939"
+  },
+  {
+   "id": 4070803221,
+   "albumId": 1000369251,
+   "title": "Времени нет",
+   "artists": [
+    "Баста",
+    "FEDUK"
+   ],
+   "duration": 242,
+   "explicit": false,
+   "rank": 179194,
+   "isrc": "DGA062267170"
+  },
+  {
+   "id": 4071665081,
+   "albumId": 1000540301,
+   "title": "Сансара (DFM Mix)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 179,
+   "explicit": false,
+   "rank": 63399,
+   "isrc": "DGA052223864"
+  },
+  {
+   "id": 4128792161,
+   "albumId": 1019731731,
+   "title": "Белый шум",
+   "artists": [
+    "Белый шум",
+    "Баста"
+   ],
+   "duration": 109,
+   "explicit": false,
+   "rank": 31911,
+   "isrc": "DGA052223604"
+  },
+  {
+   "id": 4078383111,
+   "albumId": 1002641441,
+   "title": "Осень (20.22)",
+   "artists": [
+    "Баста",
+    "Andro"
+   ],
+   "duration": 172,
+   "explicit": false,
+   "rank": 208238,
+   "isrc": "FRX202229873"
+  },
+  {
+   "id": 4080321201,
+   "albumId": 1003350311,
+   "title": "Ты была права (DFM Mix)",
+   "artists": [
+    "Баста",
+    "DFM"
+   ],
+   "duration": 227,
+   "explicit": false,
+   "rank": 7836,
+   "isrc": "FRX762264143"
+  },
+  {
+   "id": 4078395411,
+   "albumId": 1002646311,
+   "title": "Верю в тебя",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 294,
+   "explicit": false,
+   "rank": 99952,
+   "isrc": "FRX202247482"
+  },
+  {
+   "id": 4090356391,
+   "albumId": 1006847461,
+   "title": "Наугад (Из к/ф «Одна»)",
+   "artists": [
+    "Баста",
+    "Daria Yanina"
+   ],
+   "duration": 278,
+   "explicit": false,
+   "rank": 163949,
+   "isrc": "FR96X2278247"
+  },
+  {
+   "id": 4080895941,
+   "albumId": 1003473131,
+   "title": "Мутная вода",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 231,
+   "explicit": true,
+   "rank": 7687,
+   "isrc": "FR96X2278246"
+  },
+  {
+   "id": 1711271137,
+   "albumId": 308977677,
+   "title": "Моргенштерн Скриптонит Легенда",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 85,
+   "explicit": true,
+   "rank": 3177,
+   "isrc": "SE6HN2298178"
+  },
+  {
+   "id": 4071529781,
+   "albumId": 1000511991,
+   "title": "AUSHPANA",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 169,
+   "explicit": true,
+   "rank": 64958,
+   "isrc": "FRX202230136"
+  },
+  {
+   "id": 1530371082,
+   "albumId": 267564912,
+   "title": "Ты была права (Remix)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 159,
+   "explicit": false,
+   "rank": 303742,
+   "isrc": "RUB422103338"
+  },
+  {
+   "id": 4070077231,
+   "albumId": 1000218031,
+   "title": "Knockdown",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 187,
+   "explicit": false,
+   "rank": 23375,
+   "isrc": "FR96X2163598"
+  },
+  {
+   "id": 2713883502,
+   "albumId": 562738552,
+   "title": "Война (LAB с Антоном Беляевым)",
+   "artists": [
+    "Баста",
+    "Therr Maitz"
+   ],
+   "duration": 273,
+   "explicit": false,
+   "rank": 1800,
+   "isrc": "QM6N22147273"
+  },
+  {
+   "id": 3510728271,
+   "albumId": 805628831,
+   "title": "Криоген",
+   "artists": [
+    "Rickey F",
+    "Баста"
+   ],
+   "duration": 198,
+   "explicit": false,
+   "rank": 91882,
+   "isrc": "DGA072192996"
+  },
+  {
+   "id": 4091320411,
+   "albumId": 1007174871,
+   "title": "Интро",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 145,
+   "explicit": false,
+   "rank": 22672,
+   "isrc": "FR26V2032136"
+  },
+  {
+   "id": 4091320421,
+   "albumId": 1007174871,
+   "title": "С самых низов",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 339,
+   "explicit": false,
+   "rank": 127656,
+   "isrc": "FR26V2032137"
+  },
+  {
+   "id": 4091320431,
+   "albumId": 1007174871,
+   "title": "Верил всегда",
+   "artists": [
+    "Баста",
+    "Odi"
+   ],
+   "duration": 344,
+   "explicit": true,
+   "rank": 53930,
+   "isrc": "FR26V2032138"
+  },
+  {
+   "id": 4091320441,
+   "albumId": 1007174871,
+   "title": "Время догонит нас",
+   "artists": [
+    "Баста",
+    "MG ZEA"
+   ],
+   "duration": 366,
+   "explicit": false,
+   "rank": 42381,
+   "isrc": "FR26V2032139"
+  },
+  {
+   "id": 4091320451,
+   "albumId": 1007174871,
+   "title": "+ 100500",
+   "artists": [
+    "Баста",
+    "Эрика Лундмоен",
+    "MG ZEA"
+   ],
+   "duration": 348,
+   "explicit": false,
+   "rank": 122987,
+   "isrc": "FR26V2032140"
+  },
+  {
+   "id": 4091320461,
+   "albumId": 1007174871,
+   "title": "Дочь огня",
+   "artists": [
+    "Баста",
+    "Софи"
+   ],
+   "duration": 249,
+   "explicit": false,
+   "rank": 62562,
+   "isrc": "FR26V2032141"
+  },
+  {
+   "id": 4091320471,
+   "albumId": 1007174871,
+   "title": "Я вижу",
+   "artists": [
+    "Баста",
+    "MG ZEA"
+   ],
+   "duration": 415,
+   "explicit": false,
+   "rank": 58329,
+   "isrc": "FR26V2032142"
+  },
+  {
+   "id": 4091320481,
+   "albumId": 1007174871,
+   "title": "Не дотянуться до звезд",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 279,
+   "explicit": false,
+   "rank": 55272,
+   "isrc": "FR26V2032143"
+  },
+  {
+   "id": 4091320491,
+   "albumId": 1007174871,
+   "title": "ГотеMMосква",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 271,
+   "explicit": false,
+   "rank": 61746,
+   "isrc": "FR26V2032144"
+  },
+  {
+   "id": 4091320501,
+   "albumId": 1007174871,
+   "title": "Молодость",
+   "artists": [
+    "Баста",
+    "Скриптонит"
+   ],
+   "duration": 290,
+   "explicit": true,
+   "rank": 184564,
+   "isrc": "FR26V2032145"
+  },
+  {
+   "id": 4091320511,
+   "albumId": 1007174871,
+   "title": "Поколение Х",
+   "artists": [
+    "Баста",
+    "Anikv",
+    "Noize MC"
+   ],
+   "duration": 319,
+   "explicit": false,
+   "rank": 40926,
+   "isrc": "FR26V2032146"
+  },
+  {
+   "id": 4091320521,
+   "albumId": 1007174871,
+   "title": "Вамп 2.0",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 248,
+   "explicit": false,
+   "rank": 20954,
+   "isrc": "FR26V2032147"
+  },
+  {
+   "id": 4091320531,
+   "albumId": 1007174871,
+   "title": "Белый кит",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 319,
+   "explicit": false,
+   "rank": 122480,
+   "isrc": "FR26V2032149"
+  },
+  {
+   "id": 4091320541,
+   "albumId": 1007174871,
+   "title": "Любовь и страх",
+   "artists": [
+    "Баста",
+    "Дворецкая"
+   ],
+   "duration": 320,
+   "explicit": false,
+   "rank": 79633,
+   "isrc": "FR26V2032150"
+  },
+  {
+   "id": 4091320551,
+   "albumId": 1007174871,
+   "title": "Беги пацан",
+   "artists": [
+    "Баста",
+    "Odi"
+   ],
+   "duration": 402,
+   "explicit": true,
+   "rank": 37035,
+   "isrc": "FR26V2032151"
+  },
+  {
+   "id": 4091320561,
+   "albumId": 1007174871,
+   "title": "Лампочка",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 391,
+   "explicit": false,
+   "rank": 106277,
+   "isrc": "FR26V2032152"
+  },
+  {
+   "id": 4091320571,
+   "albumId": 1007174871,
+   "title": "Парень с головой",
+   "artists": [
+    "Баста",
+    "Lucaveros"
+   ],
+   "duration": 269,
+   "explicit": true,
+   "rank": 64382,
+   "isrc": "FR26V2032153"
+  },
+  {
+   "id": 4091320581,
+   "albumId": 1007174871,
+   "title": "Зажигалки вверх",
+   "artists": [
+    "Баста",
+    "ATL"
+   ],
+   "duration": 293,
+   "explicit": true,
+   "rank": 66144,
+   "isrc": "FR26V2032155"
+  },
+  {
+   "id": 4091320591,
+   "albumId": 1007174871,
+   "title": "Кстати",
+   "artists": [
+    "Баста",
+    "T-Fest"
+   ],
+   "duration": 243,
+   "explicit": false,
+   "rank": 27163,
+   "isrc": "FR26V2032156"
+  },
+  {
+   "id": 4091320601,
+   "albumId": 1007174871,
+   "title": "На маяке",
+   "artists": [
+    "Баста",
+    "Е! Вакуленко"
+   ],
+   "duration": 311,
+   "explicit": false,
+   "rank": 46974,
+   "isrc": "FR26V2032157"
+  },
+  {
+   "id": 4091320611,
+   "albumId": 1007174871,
+   "title": "Баста 40",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 334,
+   "explicit": true,
+   "rank": 33163,
+   "isrc": "FR26V2032158"
+  },
+  {
+   "id": 4091320621,
+   "albumId": 1007174871,
+   "title": "Моррисон Кобейн",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 262,
+   "explicit": false,
+   "rank": 35541,
+   "isrc": "FR26V2032159"
+  },
+  {
+   "id": 1060951632,
+   "albumId": 169231402,
+   "title": "Я поднимаюсь над землей (Krot Remix)",
+   "artists": [
+    "Баста",
+    "Алёна Омаргалиева",
+    "Krot"
+   ],
+   "duration": 326,
+   "explicit": false,
+   "rank": 162936,
+   "isrc": "FRX762006875"
+  },
+  {
+   "id": 1037814852,
+   "albumId": 164118552,
+   "title": "неболей",
+   "artists": [
+    "Баста",
+    "Zivert"
+   ],
+   "duration": 334,
+   "explicit": false,
+   "rank": 339169,
+   "isrc": "FRX282030940"
+  },
+  {
+   "id": 1034704882,
+   "albumId": 163394372,
+   "title": "Шар",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 320,
+   "explicit": false,
+   "rank": 221287,
+   "isrc": "FRX282019588"
+  },
+  {
+   "id": 1003855932,
+   "albumId": 157030622,
+   "title": "Когда я смотрю на небо (Tuman, Doyeq Remix)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 487,
+   "explicit": false,
+   "rank": 21202,
+   "isrc": "FRX202039904"
+  },
+  {
+   "id": 970587962,
+   "albumId": 150481112,
+   "title": "Каждый перед Богом наг (На стихи Иосифа Бродского)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 194,
+   "explicit": false,
+   "rank": 58488,
+   "isrc": "FR96X2012214"
+  },
+  {
+   "id": 951602692,
+   "albumId": 146429052,
+   "title": "ЧК (DJ Noiz Remix)",
+   "artists": [
+    "Баста",
+    "DJ Noiz"
+   ],
+   "duration": 164,
+   "explicit": false,
+   "rank": 6863,
+   "isrc": "FR59R2029492"
+  },
+  {
+   "id": 946023622,
+   "albumId": 145203962,
+   "title": "Сансара (Timujin Remix)",
+   "artists": [
+    "Баста",
+    "Timujin"
+   ],
+   "duration": 480,
+   "explicit": false,
+   "rank": 31733,
+   "isrc": "FR59R2004563"
+  },
+  {
+   "id": 926290982,
+   "albumId": 140894532,
+   "title": "#поприколу",
+   "artists": [
+    "Баста",
+    "Ёлка"
+   ],
+   "duration": 279,
+   "explicit": true,
+   "rank": 25031,
+   "isrc": "FR2X42025408"
+  },
+  {
+   "id": 842871062,
+   "albumId": 124613192,
+   "title": "Калифорния (Live) (Самара / 19.10.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 312,
+   "explicit": false,
+   "rank": 113698,
+   "isrc": "FRX281911261"
+  },
+  {
+   "id": 842871072,
+   "albumId": 124613192,
+   "title": "CrazyMFLove (Live) (Оренбург / 24.10.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 244,
+   "explicit": false,
+   "rank": 90963,
+   "isrc": "FRX281911262"
+  },
+  {
+   "id": 842871082,
+   "albumId": 124613192,
+   "title": "Мама (Live) (Стерлитамак / 25.10.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 208,
+   "explicit": false,
+   "rank": 50939,
+   "isrc": "FRX281911263"
+  },
+  {
+   "id": 842871092,
+   "albumId": 124613192,
+   "title": "Там, где нас нет (Live) (Магнитогорск / 26.10.19)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 296,
+   "explicit": false,
+   "rank": 20994,
+   "isrc": "FRX281911264"
+  },
+  {
+   "id": 842871102,
+   "albumId": 124613192,
+   "title": "Мастер и маргарита (Live) (Пермь / 01.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 225,
+   "explicit": false,
+   "rank": 22038,
+   "isrc": "FRX281911265"
+  },
+  {
+   "id": 842871112,
+   "albumId": 124613192,
+   "title": "Раз и навсегда (Live) (Ижевск / 02.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 328,
+   "explicit": false,
+   "rank": 67682,
+   "isrc": "FRX281911266"
+  },
+  {
+   "id": 842871122,
+   "albumId": 124613192,
+   "title": "Урбан (Live) (Набережные челны / 03.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 289,
+   "explicit": false,
+   "rank": 65339,
+   "isrc": "FRX281911267"
+  },
+  {
+   "id": 842871132,
+   "albumId": 124613192,
+   "title": "Выпускной (Live) (Уфа / 05.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 286,
+   "explicit": false,
+   "rank": 80217,
+   "isrc": "FRX281911268"
+  },
+  {
+   "id": 842871142,
+   "albumId": 124613192,
+   "title": "Сансара (Live) (Минск / 09.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 341,
+   "explicit": false,
+   "rank": 126184,
+   "isrc": "FRX281911269"
+  },
+  {
+   "id": 842871152,
+   "albumId": 124613192,
+   "title": "Stay (Live) (Нижний Новгород / 15.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 250,
+   "explicit": false,
+   "rank": 2481,
+   "isrc": "FRX281911270"
+  },
+  {
+   "id": 842871162,
+   "albumId": 124613192,
+   "title": "Без тебя (Live) (Чебоксары / 16.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 268,
+   "explicit": false,
+   "rank": 18170,
+   "isrc": "FRX281911271"
+  },
+  {
+   "id": 842871172,
+   "albumId": 124613192,
+   "title": "Всем нашим братьям (Live) (Пенза / 30.11.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 269,
+   "explicit": false,
+   "rank": 121478,
+   "isrc": "FRX281911272"
+  },
+  {
+   "id": 842871182,
+   "albumId": 124613192,
+   "title": "Осень (Live) (Саранск / 01.12.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 278,
+   "explicit": false,
+   "rank": 50928,
+   "isrc": "FRX281911273"
+  },
+  {
+   "id": 842871192,
+   "albumId": 124613192,
+   "title": "Я смотрю на небо (Live) (Toronto / 13.12.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 233,
+   "explicit": false,
+   "rank": 22005,
+   "isrc": "FRX281911274"
+  },
+  {
+   "id": 842871202,
+   "albumId": 124613192,
+   "title": "Кинолента (Live) (New York / 21.12.2019)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 270,
+   "explicit": false,
+   "rank": 23549,
+   "isrc": "FRX281911275"
+  },
+  {
+   "id": 802771152,
+   "albumId": 118474392,
+   "title": "Мама мы ЦСКА",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 122,
+   "explicit": false,
+   "rank": 54994,
+   "isrc": "FRX201920710"
+  },
+  {
+   "id": 4080272551,
+   "albumId": 1003333291,
+   "title": "Страшно так жить (Из к/ф \"Текст\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 353,
+   "explicit": false,
+   "rank": 142504,
+   "isrc": "FR96X1987767"
+  },
+  {
+   "id": 4090346561,
+   "albumId": 1006843741,
+   "title": "СКА Ростов",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 222,
+   "explicit": false,
+   "rank": 10147,
+   "isrc": "FR96X1963919"
+  },
+  {
+   "id": 691260242,
+   "albumId": 99273612,
+   "title": "Привет",
+   "artists": [
+    "MATRANG",
+    "Баста"
+   ],
+   "duration": 195,
+   "explicit": false,
+   "rank": 328402,
+   "isrc": "FR59R1910172",
+   "audioUrl": "audio/bdfe82b36b559a4e.m4a"
+  },
+  {
+   "id": 4080272511,
+   "albumId": 1003333251,
+   "title": "Не пара",
+   "artists": [
+    "Баста",
+    "STRANIZA"
+   ],
+   "duration": 213,
+   "explicit": false,
+   "rank": 37334,
+   "isrc": "FR2X41993590"
+  },
+  {
+   "id": 665820942,
+   "albumId": 93756502,
+   "title": "Зажигать",
+   "artists": [
+    "Баста",
+    "Venera"
+   ],
+   "duration": 353,
+   "explicit": false,
+   "rank": 184686,
+   "isrc": "FR2X41939728"
+  },
+  {
+   "id": 4150592022,
+   "albumId": 1027880592,
+   "title": "Музыка, будь со мной",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 379,
+   "explicit": false,
+   "rank": 41777,
+   "isrc": "FR2X41939727"
+  },
+  {
+   "id": 4128791951,
+   "albumId": 1019731651,
+   "title": "Без тебя",
+   "artists": [
+    "Баста",
+    "Дворецкая"
+   ],
+   "duration": 309,
+   "explicit": false,
+   "rank": 236691,
+   "isrc": "FR10S1985367"
+  },
+  {
+   "id": 4088101391,
+   "albumId": 1006070151,
+   "title": "На заре",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 306,
+   "explicit": false,
+   "rank": 371285,
+   "isrc": "FR96X1974311"
+  },
+  {
+   "id": 4090800011,
+   "albumId": 1007009391,
+   "title": "Америка, салют!",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 183,
+   "explicit": false,
+   "rank": 1143,
+   "isrc": "FR10S1923316"
+  },
+  {
+   "id": 4090412901,
+   "albumId": 1006869191,
+   "title": "STAY",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 285,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FRX201858381"
+  },
+  {
+   "id": 4071579241,
+   "albumId": 1000521661,
+   "title": "Под палящим огнём (Из к/ф \"Т-34\")",
+   "artists": [
+    "Баста",
+    "Пелагея"
+   ],
+   "duration": 314,
+   "explicit": false,
+   "rank": 120442,
+   "isrc": "FRX201839617"
+  },
+  {
+   "id": 4128792921,
+   "albumId": 1019731991,
+   "title": "Мы с тобой",
+   "artists": [
+    "Баста",
+    "АЛСУ"
+   ],
+   "duration": 346,
+   "explicit": false,
+   "rank": 108572,
+   "isrc": "FR96X1805036"
+  },
+  {
+   "id": 520023042,
+   "albumId": 66989252,
+   "title": "Million Golosov (CVPELLV Remix \"Colors\" by Jason Derulo)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 223,
+   "explicit": false,
+   "rank": 21404,
+   "isrc": "RUA591800623"
+  },
+  {
+   "id": 496547202,
+   "albumId": 63004032,
+   "title": "Million Golosov (Remake \"Colors\" by Jason Derulo)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 355,
+   "explicit": false,
+   "rank": 964,
+   "isrc": "RUA591800458"
+  },
+  {
+   "id": 4113695971,
+   "albumId": 1014276641,
+   "title": "Папа What's Up",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 336,
+   "explicit": false,
+   "rank": 200130,
+   "isrc": "FRX281714015"
+  },
+  {
+   "id": 4090345561,
+   "albumId": 1006843311,
+   "title": "Приглашение в тур по Германии (Дойчланд)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 142,
+   "explicit": false,
+   "rank": 2757,
+   "isrc": "FRX201734922"
+  },
+  {
+   "id": 4079463421,
+   "albumId": 1003027791,
+   "title": "Сансара",
+   "artists": [
+    "Баста",
+    "Диана Арбенина",
+    "Александр Ф. Скляр",
+    "Сергей Бобунец",
+    "SunSay",
+    "Скриптонит",
+    "Ант"
+   ],
+   "duration": 362,
+   "explicit": false,
+   "rank": 329278,
+   "isrc": "FR2X41755240"
+  },
+  {
+   "id": 4071665021,
+   "albumId": 1000540261,
+   "title": "Мастер и Маргарита",
+   "artists": [
+    "Баста",
+    "Юна"
+   ],
+   "duration": 265,
+   "explicit": false,
+   "rank": 115045,
+   "isrc": "FR10S1799320"
+  },
+  {
+   "id": 4113660591,
+   "albumId": 1014271551,
+   "title": "Улица (Из т/с \"Улица\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 305,
+   "explicit": false,
+   "rank": 106669,
+   "isrc": "FRX201709033"
+  },
+  {
+   "id": 4080285511,
+   "albumId": 1003337941,
+   "title": "Бонни и Клайд",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 192,
+   "explicit": false,
+   "rank": 47128,
+   "isrc": "FR96X1620698"
+  },
+  {
+   "id": 4190676732,
+   "albumId": 1042010022,
+   "title": "Я поднимаюсь над землёй [Astero Remix]",
+   "artists": [
+    "Баста",
+    "Алёна Омаргалиева",
+    "Astero"
+   ],
+   "duration": 181,
+   "explicit": false,
+   "rank": 164504,
+   "isrc": "FR59R1698604"
+  },
+  {
+   "id": 4131385321,
+   "albumId": 1020705251,
+   "title": "Родная",
+   "artists": [
+    "Баста",
+    "Софи"
+   ],
+   "duration": 343,
+   "explicit": false,
+   "rank": 203785,
+   "isrc": "FR96X1636454"
+  },
+  {
+   "id": 4128800481,
+   "albumId": 1019735561,
+   "title": "ЧК (Anton Liss Remix)",
+   "artists": [
+    "Баста",
+    "Anton Liss"
+   ],
+   "duration": 276,
+   "explicit": false,
+   "rank": 17744,
+   "isrc": "FR59R1617259"
+  },
+  {
+   "id": 4113660611,
+   "albumId": 1014271571,
+   "title": "Слон (Из к/ф \"Ке-ды\")",
+   "artists": [
+    "Баста",
+    "Аглая Шиловская"
+   ],
+   "duration": 295,
+   "explicit": false,
+   "rank": 22124,
+   "isrc": "FR10S1672329"
+  },
+  {
+   "id": 4151696062,
+   "albumId": 1028245112,
+   "title": "Приглашение на фестиваль Gazgolder Live",
+   "artists": [
+    "Баста",
+    "Charusha"
+   ],
+   "duration": 412,
+   "explicit": true,
+   "rank": 21214,
+   "isrc": "FR59R1608493"
+  },
+  {
+   "id": 4128791321,
+   "albumId": 1019731411,
+   "title": "I Just Live My Life",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 190,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR2X41615481"
+  },
+  {
+   "id": 4128791331,
+   "albumId": 1019731411,
+   "title": "I Just Live My Life",
+   "artists": [
+    "Баста",
+    "CVPELLV"
+   ],
+   "duration": 263,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR2X41615482"
+  },
+  {
+   "id": 4190648012,
+   "albumId": 1042006702,
+   "title": "Я смотрю на небо (Из к/ф \"Ке-ды\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 280,
+   "explicit": false,
+   "rank": 105848,
+   "isrc": "FR10S1652568"
+  },
+  {
+   "id": 4126124031,
+   "albumId": 1018787091,
+   "title": "Ангел веры",
+   "artists": [
+    "Баста",
+    "Полина Гагарина"
+   ],
+   "duration": 252,
+   "explicit": false,
+   "rank": 232316,
+   "isrc": "FRX201623726"
+  },
+  {
+   "id": 3868704271,
+   "albumId": 927838471,
+   "title": "Вступление (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 167,
+   "explicit": false,
+   "rank": 15341,
+   "isrc": "FR10S1611637"
+  },
+  {
+   "id": 3868704281,
+   "albumId": 927838471,
+   "title": "Это дороже денег (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 283,
+   "explicit": false,
+   "rank": 1026,
+   "isrc": "FR10S1611638"
+  },
+  {
+   "id": 3868704291,
+   "albumId": 927838471,
+   "title": "Хэндз ап! (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 218,
+   "explicit": false,
+   "rank": 18187,
+   "isrc": "FR10S1611639"
+  },
+  {
+   "id": 3868704301,
+   "albumId": 927838471,
+   "title": "Листья пуэра под кипяток (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 222,
+   "explicit": false,
+   "rank": 1999,
+   "isrc": "FR10S1611640"
+  },
+  {
+   "id": 3868704311,
+   "albumId": 927838471,
+   "title": "Кинолента (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 232,
+   "explicit": false,
+   "rank": 31717,
+   "isrc": "FR10S1611641"
+  },
+  {
+   "id": 3868704321,
+   "albumId": 927838471,
+   "title": "Там, где нас нет (Из к/ф \"Родина\") (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 239,
+   "explicit": false,
+   "rank": 29225,
+   "isrc": "FR10S1611642"
+  },
+  {
+   "id": 3868704331,
+   "albumId": 927838471,
+   "title": "Мама (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 255,
+   "explicit": false,
+   "rank": 39712,
+   "isrc": "FR10S1611643"
+  },
+  {
+   "id": 3868704341,
+   "albumId": 927838471,
+   "title": "Всем нашим братьям (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 207,
+   "explicit": false,
+   "rank": 21466,
+   "isrc": "FR10S1611644"
+  },
+  {
+   "id": 3868704351,
+   "albumId": 927838471,
+   "title": "Осень (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 213,
+   "explicit": false,
+   "rank": 6888,
+   "isrc": "FR10S1611645"
+  },
+  {
+   "id": 3868704361,
+   "albumId": 927838471,
+   "title": "Шар (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга",
+    "Tati"
+   ],
+   "duration": 237,
+   "explicit": false,
+   "rank": 18203,
+   "isrc": "FR10S1611646"
+  },
+  {
+   "id": 3868704371,
+   "albumId": 927838471,
+   "title": "Радуга (Live)",
+   "artists": [
+    "Tati"
+   ],
+   "duration": 274,
+   "explicit": false,
+   "rank": 20877,
+   "isrc": "FR10S1611647"
+  },
+  {
+   "id": 3868704381,
+   "albumId": 927838471,
+   "title": "Вселенная (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга",
+    "Tati"
+   ],
+   "duration": 210,
+   "explicit": false,
+   "rank": 32632,
+   "isrc": "FR10S1611648"
+  },
+  {
+   "id": 3868704391,
+   "albumId": 927838471,
+   "title": "Я или ты (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга",
+    "Tati"
+   ],
+   "duration": 292,
+   "explicit": false,
+   "rank": 40245,
+   "isrc": "FR10S1611649"
+  },
+  {
+   "id": 3868704401,
+   "albumId": 927838471,
+   "title": "Свобода (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 279,
+   "explicit": false,
+   "rank": 21106,
+   "isrc": "FR10S1611650"
+  },
+  {
+   "id": 3868704411,
+   "albumId": 927838471,
+   "title": "Раз и навсегда (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 264,
+   "explicit": false,
+   "rank": 8914,
+   "isrc": "FR10S1611651"
+  },
+  {
+   "id": 3868704421,
+   "albumId": 927838471,
+   "title": "Хочу к тебе (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 235,
+   "explicit": false,
+   "rank": 14786,
+   "isrc": "FR10S1611652"
+  },
+  {
+   "id": 3868704431,
+   "albumId": 927838471,
+   "title": "Любовь без памяти (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 223,
+   "explicit": false,
+   "rank": 39540,
+   "isrc": "FR10S1611653"
+  },
+  {
+   "id": 3868704441,
+   "albumId": 927838471,
+   "title": "Рэп, который по-лютому прёт (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 248,
+   "explicit": false,
+   "rank": 16132,
+   "isrc": "FR10S1611654"
+  },
+  {
+   "id": 3868704451,
+   "albumId": 927838471,
+   "title": "crazyMFLove (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 269,
+   "explicit": true,
+   "rank": 2498,
+   "isrc": "FR10S1611656"
+  },
+  {
+   "id": 3868704461,
+   "albumId": 927838471,
+   "title": "ЧК (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 272,
+   "explicit": true,
+   "rank": 17816,
+   "isrc": "FR10S1611657"
+  },
+  {
+   "id": 3868704471,
+   "albumId": 927838471,
+   "title": "Калифорния (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 246,
+   "explicit": false,
+   "rank": 1804,
+   "isrc": "FR10S1611658"
+  },
+  {
+   "id": 3868704481,
+   "albumId": 927838471,
+   "title": "Кирпичи (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 180,
+   "explicit": true,
+   "rank": 26463,
+   "isrc": "FR10S1611659"
+  },
+  {
+   "id": 3868704491,
+   "albumId": 927838471,
+   "title": "Солнца не видно (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 288,
+   "explicit": false,
+   "rank": 64506,
+   "isrc": "FR10S1611660"
+  },
+  {
+   "id": 3868704501,
+   "albumId": 927838471,
+   "title": "Кастинг (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 267,
+   "explicit": false,
+   "rank": 18203,
+   "isrc": "FR10S1611661"
+  },
+  {
+   "id": 3868704511,
+   "albumId": 927838471,
+   "title": "Моя игра (Live)",
+   "artists": [
+    "Баста",
+    "Большой симфонический оркестр Санкт-Петербурга"
+   ],
+   "duration": 282,
+   "explicit": false,
+   "rank": 116955,
+   "isrc": "FR10S1611662"
+  },
+  {
+   "id": 4151695842,
+   "albumId": 1028245092,
+   "title": "Финальный матч (Гимн Матч ТВ)",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 281,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR2X41508859"
+  },
+  {
+   "id": 4190909422,
+   "albumId": 1042068642,
+   "title": "Скрипка Страдивари",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 177,
+   "explicit": false,
+   "rank": 22119,
+   "isrc": "FRX201529458"
+  },
+  {
+   "id": 4128800081,
+   "albumId": 1019735471,
+   "title": "Интро",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 42,
+   "explicit": false,
+   "rank": 31007,
+   "isrc": "FR59R1488167"
+  },
+  {
+   "id": 4128800091,
+   "albumId": 1019735471,
+   "title": "Музыка мафия",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 322,
+   "explicit": true,
+   "rank": 75383,
+   "isrc": "FR59R1488168"
+  },
+  {
+   "id": 4128800101,
+   "albumId": 1019735471,
+   "title": "Каменные цветы",
+   "artists": [
+    "Баста",
+    "Смоки Мо",
+    "Елена Ваенга"
+   ],
+   "duration": 278,
+   "explicit": false,
+   "rank": 109759,
+   "isrc": "FR59R1488169"
+  },
+  {
+   "id": 4128800111,
+   "albumId": 1019735471,
+   "title": "Вера",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 292,
+   "explicit": false,
+   "rank": 112559,
+   "isrc": "FR59R1488170"
+  },
+  {
+   "id": 4128800121,
+   "albumId": 1019735471,
+   "title": "Выпадай в осадок",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 293,
+   "explicit": true,
+   "rank": 116284,
+   "isrc": "FR59R1488171"
+  },
+  {
+   "id": 4128800131,
+   "albumId": 1019735471,
+   "title": "Никто не ожидал",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 264,
+   "explicit": true,
+   "rank": 49409,
+   "isrc": "FR59R1488172"
+  },
+  {
+   "id": 4128800141,
+   "albumId": 1019735471,
+   "title": "Жить достойно",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 294,
+   "explicit": false,
+   "rank": 79181,
+   "isrc": "FR59R1488173"
+  },
+  {
+   "id": 4128800151,
+   "albumId": 1019735471,
+   "title": "Старая школа",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 304,
+   "explicit": true,
+   "rank": 38730,
+   "isrc": "FR59R1488174"
+  },
+  {
+   "id": 4128800161,
+   "albumId": 1019735471,
+   "title": "Музыкант vs. музыкант",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 267,
+   "explicit": true,
+   "rank": 70923,
+   "isrc": "FR59R1488176"
+  },
+  {
+   "id": 4128800171,
+   "albumId": 1019735471,
+   "title": "Африка",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 299,
+   "explicit": false,
+   "rank": 39291,
+   "isrc": "FR59R1488177"
+  },
+  {
+   "id": 4128800181,
+   "albumId": 1019735471,
+   "title": "Суисайд",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 279,
+   "explicit": false,
+   "rank": 16531,
+   "isrc": "FR59R1488178"
+  },
+  {
+   "id": 4128800191,
+   "albumId": 1019735471,
+   "title": "Раненый солджа",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 369,
+   "explicit": false,
+   "rank": 92091,
+   "isrc": "FR59R1488179"
+  },
+  {
+   "id": 4128800201,
+   "albumId": 1019735471,
+   "title": "Посмотри на небо",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 330,
+   "explicit": false,
+   "rank": 36822,
+   "isrc": "FR59R1488180"
+  },
+  {
+   "id": 4128800211,
+   "albumId": 1019735471,
+   "title": "Миллионер из трущоб",
+   "artists": [
+    "Баста",
+    "Смоки Мо",
+    "Скриптонит"
+   ],
+   "duration": 398,
+   "explicit": true,
+   "rank": 41760,
+   "isrc": "FR59R1488181"
+  },
+  {
+   "id": 4128800221,
+   "albumId": 1019735471,
+   "title": "#Живёмумирать",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 340,
+   "explicit": true,
+   "rank": 31690,
+   "isrc": "FR59R1488185"
+  },
+  {
+   "id": 4128800231,
+   "albumId": 1019735471,
+   "title": "Аллилуйя",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 297,
+   "explicit": false,
+   "rank": 48273,
+   "isrc": "FR59R1488187"
+  },
+  {
+   "id": 4045139721,
+   "albumId": 991392471,
+   "title": "Там, где нас нет (Из к/ф \"Родина\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 298,
+   "explicit": false,
+   "rank": 165875,
+   "isrc": "FRX991590079"
+  },
+  {
+   "id": 4080491671,
+   "albumId": 1003399801,
+   "title": "Хочу к тебе",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 221,
+   "explicit": false,
+   "rank": 25010,
+   "isrc": "FR96X1533727"
+  },
+  {
+   "id": 4080491681,
+   "albumId": 1003399801,
+   "title": "Горсть лепестков",
+   "artists": [
+    "Смоки Мо"
+   ],
+   "duration": 194,
+   "explicit": false,
+   "rank": 31448,
+   "isrc": "FR96X1533728"
+  },
+  {
+   "id": 4080491691,
+   "albumId": 1003399801,
+   "title": "Откровение",
+   "artists": [
+    "Tony Tonite"
+   ],
+   "duration": 202,
+   "explicit": false,
+   "rank": 39947,
+   "isrc": "FR96X1533730"
+  },
+  {
+   "id": 4080491701,
+   "albumId": 1003399801,
+   "title": "Кинолента",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 263,
+   "explicit": false,
+   "rank": 10964,
+   "isrc": "FR96X1533731",
+   "audioUrl": "audio/1f522cc0346cb9d7.m4a"
+  },
+  {
+   "id": 4080491711,
+   "albumId": 1003399801,
+   "title": "Я не вернусь",
+   "artists": [
+    "АК-47"
+   ],
+   "duration": 170,
+   "explicit": false,
+   "rank": 11442,
+   "isrc": "FR96X1533732"
+  },
+  {
+   "id": 4080491721,
+   "albumId": 1003399801,
+   "title": "Эпилог",
+   "artists": [
+    "Словетский",
+    "Банума"
+   ],
+   "duration": 206,
+   "explicit": false,
+   "rank": 21329,
+   "isrc": "FR96X1533734"
+  },
+  {
+   "id": 4080491731,
+   "albumId": 1003399801,
+   "title": "Одна любовь",
+   "artists": [
+    "Баста",
+    "Rem Digga"
+   ],
+   "duration": 327,
+   "explicit": false,
+   "rank": 6823,
+   "isrc": "FR96X1533735"
+  },
+  {
+   "id": 4080491741,
+   "albumId": 1003399801,
+   "title": "Чувствуй это",
+   "artists": [
+    "Смоки Мо"
+   ],
+   "duration": 257,
+   "explicit": false,
+   "rank": 25449,
+   "isrc": "FR96X1533736"
+  },
+  {
+   "id": 4080491751,
+   "albumId": 1003399801,
+   "title": "Здорово",
+   "artists": [
+    "Jahmal",
+    "Тати"
+   ],
+   "duration": 165,
+   "explicit": false,
+   "rank": 18348,
+   "isrc": "FR96X1533737"
+  },
+  {
+   "id": 4080491761,
+   "albumId": 1003399801,
+   "title": "Локоны",
+   "artists": [
+    "Скриптонит"
+   ],
+   "duration": 176,
+   "explicit": false,
+   "rank": 25477,
+   "isrc": "FR96X1533738"
+  },
+  {
+   "id": 4080491771,
+   "albumId": 1003399801,
+   "title": "С тобой",
+   "artists": [
+    "Словетский",
+    "Tony Tonite",
+    "Смоки Мо"
+   ],
+   "duration": 184,
+   "explicit": false,
+   "rank": 25166,
+   "isrc": "FR96X1533739"
+  },
+  {
+   "id": 4080491781,
+   "albumId": 1003399801,
+   "title": "CrazyMFLove",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 302,
+   "explicit": false,
+   "rank": 3519,
+   "isrc": "FR96X1533740"
+  },
+  {
+   "id": 4080491791,
+   "albumId": 1003399801,
+   "title": "Вселенная",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 211,
+   "explicit": false,
+   "rank": 2227,
+   "isrc": "FR96X1533741"
+  },
+  {
+   "id": 4080491801,
+   "albumId": 1003399801,
+   "title": "Я и ты",
+   "artists": [
+    "Витя АК"
+   ],
+   "duration": 173,
+   "explicit": false,
+   "rank": 2227,
+   "isrc": "FR96X1533742"
+  },
+  {
+   "id": 4080491811,
+   "albumId": 1003399801,
+   "title": "С ней",
+   "artists": [
+    "Словетский",
+    "Daffy"
+   ],
+   "duration": 187,
+   "explicit": false,
+   "rank": 23869,
+   "isrc": "FR96X1533743"
+  },
+  {
+   "id": 4080491821,
+   "albumId": 1003399801,
+   "title": "Я всё помню",
+   "artists": [
+    "Смоки Мо"
+   ],
+   "duration": 236,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR96X1533744"
+  },
+  {
+   "id": 4080491831,
+   "albumId": 1003399801,
+   "title": "Чк (Чистый кайф)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 365,
+   "explicit": false,
+   "rank": 32510,
+   "isrc": "FR96X1533745"
+  },
+  {
+   "id": 4080491841,
+   "albumId": 1003399801,
+   "title": "Супергерой (Из к/Ф \"Новый человек-паук. Высокое напряжение\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 302,
+   "explicit": false,
+   "rank": 15712,
+   "isrc": "FR96X1533746"
+  },
+  {
+   "id": 4080491851,
+   "albumId": 1003399801,
+   "title": "Я или ты",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 271,
+   "explicit": false,
+   "rank": 6867,
+   "isrc": "FR96X1533747"
+  },
+  {
+   "id": 4080491861,
+   "albumId": 1003399801,
+   "title": "Отпускаю (Live at Crocus city hall)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 182,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR96X1533749"
+  },
+  {
+   "id": 4131391471,
+   "albumId": 1020708431,
+   "title": "Музыка мафия",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 322,
+   "explicit": true,
+   "rank": 46086,
+   "isrc": "FRX761594528"
+  },
+  {
+   "id": 4131391481,
+   "albumId": 1020708431,
+   "title": "С надеждой на крылья",
+   "artists": [
+    "Баста",
+    "Нервы"
+   ],
+   "duration": 328,
+   "explicit": false,
+   "rank": 68482,
+   "isrc": "FRX761594529"
+  },
+  {
+   "id": 4131391491,
+   "albumId": 1020708431,
+   "title": "Делай добро",
+   "artists": [
+    "АК-47"
+   ],
+   "duration": 228,
+   "explicit": false,
+   "rank": 6908,
+   "isrc": "FRX761594530"
+  },
+  {
+   "id": 4131391501,
+   "albumId": 1020708431,
+   "title": "Мою машину украшает рэпак",
+   "artists": [
+    "Триагрутрика"
+   ],
+   "duration": 311,
+   "explicit": true,
+   "rank": 10246,
+   "isrc": "FRX761594531"
+  },
+  {
+   "id": 4131391511,
+   "albumId": 1020708431,
+   "title": "Дети капитана Гранта",
+   "artists": [
+    "Ноггано"
+   ],
+   "duration": 301,
+   "explicit": true,
+   "rank": 206372,
+   "isrc": "FRX761594532"
+  },
+  {
+   "id": 4131391521,
+   "albumId": 1020708431,
+   "title": "Cold Star",
+   "artists": [
+    "Tony Tonite"
+   ],
+   "duration": 232,
+   "explicit": false,
+   "rank": 18080,
+   "isrc": "FRX761594533"
+  },
+  {
+   "id": 4131391531,
+   "albumId": 1020708431,
+   "title": "На восходе",
+   "artists": [
+    "Триагрутрика",
+    "Ноггано"
+   ],
+   "duration": 353,
+   "explicit": true,
+   "rank": 16364,
+   "isrc": "FRX761594534"
+  },
+  {
+   "id": 4131391541,
+   "albumId": 1020708431,
+   "title": "Пацаны уходят на закат",
+   "artists": [
+    "Словетский",
+    "Ноггано"
+   ],
+   "duration": 144,
+   "explicit": true,
+   "rank": 39129,
+   "isrc": "FRX761594535"
+  },
+  {
+   "id": 4131391551,
+   "albumId": 1020708431,
+   "title": "Локоны",
+   "artists": [
+    "Скриптонит"
+   ],
+   "duration": 173,
+   "explicit": true,
+   "rank": 22168,
+   "isrc": "FRX761594537"
+  },
+  {
+   "id": 4131391561,
+   "albumId": 1020708431,
+   "title": "На Луну",
+   "artists": [
+    "Нервы"
+   ],
+   "duration": 200,
+   "explicit": false,
+   "rank": 23103,
+   "isrc": "FRX761594538"
+  },
+  {
+   "id": 4131391571,
+   "albumId": 1020708431,
+   "title": "Ноздри (Скриптонит Remix)",
+   "artists": [
+    "Смоки Мо"
+   ],
+   "duration": 175,
+   "explicit": true,
+   "rank": 25574,
+   "isrc": "FRX761594539"
+  },
+  {
+   "id": 4131391581,
+   "albumId": 1020708431,
+   "title": "Откуда ты приехал",
+   "artists": [
+    "АК-47",
+    "Триагрутрика"
+   ],
+   "duration": 309,
+   "explicit": true,
+   "rank": 3085,
+   "isrc": "FRX761594540"
+  },
+  {
+   "id": 4131391591,
+   "albumId": 1020708431,
+   "title": "Время молчания",
+   "artists": [
+    "Смоки Мо"
+   ],
+   "duration": 197,
+   "explicit": false,
+   "rank": 31419,
+   "isrc": "FRX761594541"
+  },
+  {
+   "id": 4131391601,
+   "albumId": 1020708431,
+   "title": "Через тернии к звёздам",
+   "artists": [
+    "Баста",
+    "NEL"
+   ],
+   "duration": 295,
+   "explicit": true,
+   "rank": 7919,
+   "isrc": "FRX761594542"
+  },
+  {
+   "id": 4070088021,
+   "albumId": 1000222711,
+   "title": "Каменные цветы",
+   "artists": [
+    "Баста",
+    "Смоки Мо",
+    "Елена Ваенга"
+   ],
+   "duration": 278,
+   "explicit": false,
+   "rank": 154817,
+   "isrc": "FR10S1476624"
+  },
+  {
+   "id": 4263875152,
+   "albumId": 1069982882,
+   "title": "Калифорния (iTunes Session)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 263,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR6V82343510"
+  },
+  {
+   "id": 4263875162,
+   "albumId": 1069982882,
+   "title": "CrazyMFLove (iTunes Session)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 262,
+   "explicit": true,
+   "rank": 100000,
+   "isrc": "FR6V82343511"
+  },
+  {
+   "id": 4263875172,
+   "albumId": 1069982882,
+   "title": "Раз и навсегда (iTunes Session)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 181,
+   "explicit": true,
+   "rank": 100000,
+   "isrc": "FR6V82343512"
+  },
+  {
+   "id": 4263875182,
+   "albumId": 1069982882,
+   "title": "Кастинг (iTunes Session)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 254,
+   "explicit": false,
+   "rank": 10049,
+   "isrc": "FR6V82343515"
+  },
+  {
+   "id": 4263875192,
+   "albumId": 1069982882,
+   "title": "Cold Star [iTunes Session]",
+   "artists": [
+    "Баста",
+    "Tony Tonite"
+   ],
+   "duration": 265,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR6V82343516"
+  },
+  {
+   "id": 4190676362,
+   "albumId": 1042010012,
+   "title": "Моё кино (Приглашение в тур Газгольдер)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 237,
+   "explicit": false,
+   "rank": 18156,
+   "isrc": "FR6V82388132"
+  },
+  {
+   "id": 4191109822,
+   "albumId": 1042097632,
+   "title": "Раз и навсегда",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 216,
+   "explicit": true,
+   "rank": 97487,
+   "isrc": "FR6V82363202"
+  },
+  {
+   "id": 4191109832,
+   "albumId": 1042097632,
+   "title": "Так плачет весна",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 231,
+   "explicit": false,
+   "rank": 82930,
+   "isrc": "FR6V82363203"
+  },
+  {
+   "id": 4191109842,
+   "albumId": 1042097632,
+   "title": "Гонки",
+   "artists": [
+    "Баста",
+    "КРП"
+   ],
+   "duration": 310,
+   "explicit": true,
+   "rank": 38962,
+   "isrc": "FR6V82363204"
+  },
+  {
+   "id": 4191109852,
+   "albumId": 1042097632,
+   "title": "Мама",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 237,
+   "explicit": false,
+   "rank": 297873,
+   "isrc": "FR6V82363205"
+  },
+  {
+   "id": 4191109862,
+   "albumId": 1042097632,
+   "title": "Скит (Меньше слов)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 72,
+   "explicit": false,
+   "rank": 11512,
+   "isrc": "FR6V82363206"
+  },
+  {
+   "id": 4191109872,
+   "albumId": 1042097632,
+   "title": "Меньше слов",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 240,
+   "explicit": true,
+   "rank": 29001,
+   "isrc": "FR6V82363207"
+  },
+  {
+   "id": 4191109882,
+   "albumId": 1042097632,
+   "title": "Нами прожитые дни",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 182,
+   "explicit": false,
+   "rank": 61269,
+   "isrc": "FR6V82363208"
+  },
+  {
+   "id": 4191109892,
+   "albumId": 1042097632,
+   "title": "Всё кто в клубе",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 218,
+   "explicit": true,
+   "rank": 17794,
+   "isrc": "FR6V82363209"
+  },
+  {
+   "id": 4191109902,
+   "albumId": 1042097632,
+   "title": "Ты та...",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 243,
+   "explicit": false,
+   "rank": 154769,
+   "isrc": "FR6V82363210"
+  },
+  {
+   "id": 4191109912,
+   "albumId": 1042097632,
+   "title": "Скит (Город в огне)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 34,
+   "explicit": false,
+   "rank": 2909,
+   "isrc": "FR6V82363211"
+  },
+  {
+   "id": 4191109922,
+   "albumId": 1042097632,
+   "title": "Город в огне",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 223,
+   "explicit": false,
+   "rank": 25109,
+   "isrc": "FR6V82363212"
+  },
+  {
+   "id": 4191109932,
+   "albumId": 1042097632,
+   "title": "В городской суете",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 233,
+   "explicit": false,
+   "rank": 100235,
+   "isrc": "FR6V82363213"
+  },
+  {
+   "id": 4191109942,
+   "albumId": 1042097632,
+   "title": "Хочешь жить",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 221,
+   "explicit": true,
+   "rank": 917,
+   "isrc": "FR6V82363216"
+  },
+  {
+   "id": 4191109952,
+   "albumId": 1042097632,
+   "title": "Осень",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 215,
+   "explicit": false,
+   "rank": 201647,
+   "isrc": "FR6V82363217"
+  },
+  {
+   "id": 4191109962,
+   "albumId": 1042097632,
+   "title": "Моё время пришло",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 265,
+   "explicit": false,
+   "rank": 24727,
+   "isrc": "FR6V82363218"
+  },
+  {
+   "id": 4191109972,
+   "albumId": 1042097632,
+   "title": "Сложно",
+   "artists": [
+    "Баста",
+    "КРП"
+   ],
+   "duration": 290,
+   "explicit": false,
+   "rank": 55400,
+   "isrc": "FR6V82363219"
+  },
+  {
+   "id": 4191109982,
+   "albumId": 1042097632,
+   "title": "Моя игра",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 271,
+   "explicit": true,
+   "rank": 273158,
+   "isrc": "FR6V82363220",
+   "audioUrl": "audio/b032bbca0403326a.m4a"
+  },
+  {
+   "id": 4190647842,
+   "albumId": 1042006542,
+   "title": "Супергерой (Из к/ф \"Новый Человек-Паук. Высокое напряжение\")",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 302,
+   "explicit": false,
+   "rank": 40502,
+   "isrc": "FR6V82381320"
+  },
+  {
+   "id": 4190909672,
+   "albumId": 1042068742,
+   "title": "Моя Вселенная",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 211,
+   "explicit": false,
+   "rank": 315853,
+   "isrc": "FR6V82381576"
+  },
+  {
+   "id": 4091309621,
+   "albumId": 1007170361,
+   "title": "Интро",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 85,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR6V82366284"
+  },
+  {
+   "id": 4091309631,
+   "albumId": 1007170361,
+   "title": "Надежда.ру",
+   "artists": [
+    "Баста",
+    "Смоки Мо",
+    "Словетский"
+   ],
+   "duration": 320,
+   "explicit": false,
+   "rank": 11628,
+   "isrc": "FR6V82366285"
+  },
+  {
+   "id": 4091309641,
+   "albumId": 1007170361,
+   "title": "Всем берегам",
+   "artists": [
+    "Баста",
+    "CENTR"
+   ],
+   "duration": 303,
+   "explicit": true,
+   "rank": 25046,
+   "isrc": "FR6V82366286"
+  },
+  {
+   "id": 4091309651,
+   "albumId": 1007170361,
+   "title": "Город дорог",
+   "artists": [
+    "Баста",
+    "CENTR"
+   ],
+   "duration": 268,
+   "explicit": false,
+   "rank": 25539,
+   "isrc": "FR6V82366287"
+  },
+  {
+   "id": 4091309661,
+   "albumId": 1007170361,
+   "title": "Мой стиль",
+   "artists": [
+    "Баста",
+    "ST Mikinphak"
+   ],
+   "duration": 255,
+   "explicit": true,
+   "rank": 100000,
+   "isrc": "FR6V82366289"
+  },
+  {
+   "id": 4091309671,
+   "albumId": 1007170361,
+   "title": "На что ведутся дамы",
+   "artists": [
+    "Баста",
+    "Муза Скат"
+   ],
+   "duration": 384,
+   "explicit": true,
+   "rank": 27030,
+   "isrc": "FR6V82366290"
+  },
+  {
+   "id": 4091309681,
+   "albumId": 1007170361,
+   "title": "Холодный мир",
+   "artists": [
+    "Баста",
+    "Лион"
+   ],
+   "duration": 261,
+   "explicit": false,
+   "rank": 18262,
+   "isrc": "FR6V82366291"
+  },
+  {
+   "id": 4091309691,
+   "albumId": 1007170361,
+   "title": "Жизнь как огонь",
+   "artists": [
+    "Баста",
+    "Marselle"
+   ],
+   "duration": 273,
+   "explicit": false,
+   "rank": 19839,
+   "isrc": "FR6V82366292"
+  },
+  {
+   "id": 4091309701,
+   "albumId": 1007170361,
+   "title": "Весь этот мир",
+   "artists": [
+    "Баста",
+    "Песочные Люди"
+   ],
+   "duration": 260,
+   "explicit": true,
+   "rank": 1998,
+   "isrc": "FR6V82366293"
+  },
+  {
+   "id": 4091309711,
+   "albumId": 1007170361,
+   "title": "Просто верь",
+   "artists": [
+    "Баста",
+    "Витек"
+   ],
+   "duration": 273,
+   "explicit": false,
+   "rank": 17993,
+   "isrc": "FR6V82366294"
+  },
+  {
+   "id": 4091309721,
+   "albumId": 1007170361,
+   "title": "Здрасьте",
+   "artists": [
+    "Баста",
+    "Гига"
+   ],
+   "duration": 217,
+   "explicit": false,
+   "rank": 15567,
+   "isrc": "FR6V82366295"
+  },
+  {
+   "id": 4091309731,
+   "albumId": 1007170361,
+   "title": "Ангел",
+   "artists": [
+    "Баста",
+    "Кажэ Обойма"
+   ],
+   "duration": 198,
+   "explicit": false,
+   "rank": 32058,
+   "isrc": "FR6V82366296"
+  },
+  {
+   "id": 4091309741,
+   "albumId": 1007170361,
+   "title": "Круто верить в чудеса",
+   "artists": [
+    "Витя Ак",
+    "Баста"
+   ],
+   "duration": 203,
+   "explicit": false,
+   "rank": 1797,
+   "isrc": "FR6V82366297"
+  },
+  {
+   "id": 4091309751,
+   "albumId": 1007170361,
+   "title": "Один",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 294,
+   "explicit": false,
+   "rank": 45514,
+   "isrc": "FR6V82366298"
+  },
+  {
+   "id": 4091309761,
+   "albumId": 1007170361,
+   "title": "Свобода",
+   "artists": [
+    "Баста",
+    "Смоки Мо",
+    "Словетский",
+    "Билли"
+   ],
+   "duration": 396,
+   "explicit": false,
+   "rank": 26371,
+   "isrc": "FR6V82366299"
+  },
+  {
+   "id": 4091309771,
+   "albumId": 1007170361,
+   "title": "Всем нашим братьям",
+   "artists": [
+    "Баста",
+    "Ноггано"
+   ],
+   "duration": 207,
+   "explicit": true,
+   "rank": 14193,
+   "isrc": "FR6V82366300"
+  },
+  {
+   "id": 4193689542,
+   "albumId": 1043000792,
+   "title": "Зелёный театр",
+   "artists": [
+    "Баста",
+    "АК-47",
+    "Смоки Мо",
+    "Словетский",
+    "Триагрутрика",
+    "QП"
+   ],
+   "duration": 580,
+   "explicit": false,
+   "rank": 1548,
+   "isrc": "FR6V82381549"
+  },
+  {
+   "id": 4263874962,
+   "albumId": 1069982842,
+   "title": "ЧК (Чистый кайф)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 366,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR6V82381577"
+  },
+  {
+   "id": 4221809982,
+   "albumId": 1053403782,
+   "title": "Интро",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 296,
+   "explicit": true,
+   "rank": 40964,
+   "isrc": "FR6V82323229"
+  },
+  {
+   "id": 4221809992,
+   "albumId": 1053403782,
+   "title": "Это дороже денег",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 315,
+   "explicit": false,
+   "rank": 84185,
+   "isrc": "FR6V82323230"
+  },
+  {
+   "id": 4221810002,
+   "albumId": 1053403782,
+   "title": "Мама",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 276,
+   "explicit": false,
+   "rank": 96793,
+   "isrc": "FR6V82323231"
+  },
+  {
+   "id": 4221810012,
+   "albumId": 1053403782,
+   "title": "Листья пуэра под кипяток",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 241,
+   "explicit": false,
+   "rank": 181901,
+   "isrc": "FR6V82323232"
+  },
+  {
+   "id": 4221810022,
+   "albumId": 1053403782,
+   "title": "Вселенная",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 212,
+   "explicit": false,
+   "rank": 222480,
+   "isrc": "FR6V82323233"
+  },
+  {
+   "id": 4221810032,
+   "albumId": 1053403782,
+   "title": "Рэп, который по-лютому прёт",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 297,
+   "explicit": false,
+   "rank": 63657,
+   "isrc": "FR6V82323234"
+  },
+  {
+   "id": 4221810042,
+   "albumId": 1053403782,
+   "title": "Джузеппе",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 251,
+   "explicit": true,
+   "rank": 159141,
+   "isrc": "FR6V82323235"
+  },
+  {
+   "id": 4221810052,
+   "albumId": 1053403782,
+   "title": "С надеждой на крылья",
+   "artists": [
+    "Баста",
+    "Нервы"
+   ],
+   "duration": 329,
+   "explicit": false,
+   "rank": 159237,
+   "isrc": "FR6V82323236"
+  },
+  {
+   "id": 4221810062,
+   "albumId": 1053403782,
+   "title": "CrazyMFLove",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 300,
+   "explicit": true,
+   "rank": 97963,
+   "isrc": "FR6V82323237"
+  },
+  {
+   "id": 4221810072,
+   "albumId": 1053403782,
+   "title": "Пуэрчик покрепче",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 295,
+   "explicit": true,
+   "rank": 100625,
+   "isrc": "FR6V82323238"
+  },
+  {
+   "id": 4221810082,
+   "albumId": 1053403782,
+   "title": "Я или ты",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 272,
+   "explicit": false,
+   "rank": 76436,
+   "isrc": "FR6V82323239"
+  },
+  {
+   "id": 4221810092,
+   "albumId": 1053403782,
+   "title": "Грустно",
+   "artists": [
+    "Баста",
+    "Green Grey"
+   ],
+   "duration": 332,
+   "explicit": true,
+   "rank": 89980,
+   "isrc": "FR6V82323240"
+  },
+  {
+   "id": 4221810102,
+   "albumId": 1053403782,
+   "title": "Пар",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 281,
+   "explicit": true,
+   "rank": 111691,
+   "isrc": "FR6V82323241"
+  },
+  {
+   "id": 4221810112,
+   "albumId": 1053403782,
+   "title": "ЧК (Чистый Кайф)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 366,
+   "explicit": false,
+   "rank": 18387,
+   "isrc": "FR6V82323242"
+  },
+  {
+   "id": 4221810122,
+   "albumId": 1053403782,
+   "title": "Одна любовь",
+   "artists": [
+    "Баста",
+    "Rem Digga"
+   ],
+   "duration": 328,
+   "explicit": true,
+   "rank": 290155,
+   "isrc": "FR6V82323243"
+  },
+  {
+   "id": 4221810132,
+   "albumId": 1053403782,
+   "title": "Райские яблоки",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 242,
+   "explicit": false,
+   "rank": 51494,
+   "isrc": "FR6V82323244"
+  },
+  {
+   "id": 4221810142,
+   "albumId": 1053403782,
+   "title": "Это всё",
+   "artists": [
+    "Баста",
+    "Адели"
+   ],
+   "duration": 329,
+   "explicit": false,
+   "rank": 62318,
+   "isrc": "FR6V82323245"
+  },
+  {
+   "id": 4131384781,
+   "albumId": 1020705111,
+   "title": "Вступление (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 94,
+   "explicit": false,
+   "rank": 31220,
+   "isrc": "FR6V82381338"
+  },
+  {
+   "id": 4131384791,
+   "albumId": 1020705111,
+   "title": "Олимпиада 80 (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 257,
+   "explicit": false,
+   "rank": 62733,
+   "isrc": "FR6V82381339"
+  },
+  {
+   "id": 4131384811,
+   "albumId": 1020705111,
+   "title": "Раз и навсегда (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 279,
+   "explicit": false,
+   "rank": 2330,
+   "isrc": "FR6V82381340"
+  },
+  {
+   "id": 4131384821,
+   "albumId": 1020705111,
+   "title": "Обернись (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 258,
+   "explicit": false,
+   "rank": 7411,
+   "isrc": "FR6V82381341"
+  },
+  {
+   "id": 4131384831,
+   "albumId": 1020705111,
+   "title": "Кирпичи (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 218,
+   "explicit": false,
+   "rank": 11527,
+   "isrc": "FR6V82381342"
+  },
+  {
+   "id": 4131384841,
+   "albumId": 1020705111,
+   "title": "Война (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 314,
+   "explicit": false,
+   "rank": 21301,
+   "isrc": "FR6V82381343"
+  },
+  {
+   "id": 4131384851,
+   "albumId": 1020705111,
+   "title": "Мама (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 232,
+   "explicit": false,
+   "rank": 31922,
+   "isrc": "FR6V82381344"
+  },
+  {
+   "id": 4131384861,
+   "albumId": 1020705111,
+   "title": "Ростов (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 307,
+   "explicit": false,
+   "rank": 2488,
+   "isrc": "FR6V82381345"
+  },
+  {
+   "id": 4131384871,
+   "albumId": 1020705111,
+   "title": "Любовь без памяти (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 233,
+   "explicit": false,
+   "rank": 27490,
+   "isrc": "FR6V82381346"
+  },
+  {
+   "id": 4131384881,
+   "albumId": 1020705111,
+   "title": "Свобода (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 267,
+   "explicit": false,
+   "rank": 21665,
+   "isrc": "FR6V82381347"
+  },
+  {
+   "id": 4131384891,
+   "albumId": 1020705111,
+   "title": "Театр (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 284,
+   "explicit": false,
+   "rank": 7549,
+   "isrc": "FR6V82381349"
+  },
+  {
+   "id": 4131384901,
+   "albumId": 1020705111,
+   "title": "Осень (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 202,
+   "explicit": false,
+   "rank": 126186,
+   "isrc": "FR6V82381350"
+  },
+  {
+   "id": 4131384911,
+   "albumId": 1020705111,
+   "title": "Джем (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 72,
+   "explicit": false,
+   "rank": 26522,
+   "isrc": "FR6V82381351"
+  },
+  {
+   "id": 4131384921,
+   "albumId": 1020705111,
+   "title": "Кинолента (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 260,
+   "explicit": false,
+   "rank": 7834,
+   "isrc": "FR6V82381352"
+  },
+  {
+   "id": 4131384931,
+   "albumId": 1020705111,
+   "title": "Солнца не видно (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 272,
+   "explicit": true,
+   "rank": 33637,
+   "isrc": "FR6V82381353"
+  },
+  {
+   "id": 4131384941,
+   "albumId": 1020705111,
+   "title": "Урбан (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 274,
+   "explicit": false,
+   "rank": 21949,
+   "isrc": "FR6V82381354"
+  },
+  {
+   "id": 4131384951,
+   "albumId": 1020705111,
+   "title": "Кастинг (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 249,
+   "explicit": false,
+   "rank": 9695,
+   "isrc": "FR6V82381355"
+  },
+  {
+   "id": 4131384961,
+   "albumId": 1020705111,
+   "title": "Моя игра (Live)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 265,
+   "explicit": false,
+   "rank": 110757,
+   "isrc": "FR6V82381356"
+  },
+  {
+   "id": 4165735202,
+   "albumId": 1033704942,
+   "title": "Другая волна",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 303,
+   "explicit": true,
+   "rank": 249438,
+   "isrc": "FR6V82363178"
+  },
+  {
+   "id": 4165735212,
+   "albumId": 1033704942,
+   "title": "Ходим по краю",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 208,
+   "explicit": true,
+   "rank": 151285,
+   "isrc": "FR6V82363179"
+  },
+  {
+   "id": 4165735222,
+   "albumId": 1033704942,
+   "title": "Зеркало",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 324,
+   "explicit": true,
+   "rank": 215744,
+   "isrc": "FR6V82363180"
+  },
+  {
+   "id": 4165735232,
+   "albumId": 1033704942,
+   "title": "Если бы",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 325,
+   "explicit": true,
+   "rank": 171491,
+   "isrc": "FR6V82363181"
+  },
+  {
+   "id": 4165735242,
+   "albumId": 1033704942,
+   "title": "Как есть",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 314,
+   "explicit": true,
+   "rank": 333266,
+   "isrc": "FR6V82363182",
+   "audioUrl": "audio/17ade53435d9a7e6.m4a"
+  },
+  {
+   "id": 4165735252,
+   "albumId": 1033704942,
+   "title": "Китай",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 281,
+   "explicit": true,
+   "rank": 160372,
+   "isrc": "FR6V82363183"
+  },
+  {
+   "id": 4165735262,
+   "albumId": 1033704942,
+   "title": "Вязки",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 328,
+   "explicit": true,
+   "rank": 177478,
+   "isrc": "FR6V82363184"
+  },
+  {
+   "id": 4165735272,
+   "albumId": 1033704942,
+   "title": "Заколоченное",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 249,
+   "explicit": true,
+   "rank": 232557,
+   "isrc": "FR6V82363185"
+  },
+  {
+   "id": 4165735282,
+   "albumId": 1033704942,
+   "title": "Соответственно",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 238,
+   "explicit": true,
+   "rank": 189937,
+   "isrc": "FR6V82363186"
+  },
+  {
+   "id": 4165735292,
+   "albumId": 1033704942,
+   "title": "Самурай",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 312,
+   "explicit": true,
+   "rank": 146609,
+   "isrc": "FR6V82363187"
+  },
+  {
+   "id": 4165735302,
+   "albumId": 1033704942,
+   "title": "Не всё потеряно пока",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 248,
+   "explicit": true,
+   "rank": 165430,
+   "isrc": "FR6V82363188"
+  },
+  {
+   "id": 4165735312,
+   "albumId": 1033704942,
+   "title": "ЧП",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 315,
+   "explicit": true,
+   "rank": 299214,
+   "isrc": "FR6V82363189"
+  },
+  {
+   "id": 4165735322,
+   "albumId": 1033704942,
+   "title": "Только сегодня",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 339,
+   "explicit": true,
+   "rank": 358593,
+   "isrc": "FR6V82363190"
+  },
+  {
+   "id": 4165735332,
+   "albumId": 1033704942,
+   "title": "Личное дело",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 229,
+   "explicit": true,
+   "rank": 206203,
+   "isrc": "FR6V82363191"
+  },
+  {
+   "id": 4190619122,
+   "albumId": 1042000352,
+   "title": "Урбан",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 252,
+   "explicit": false,
+   "rank": 311635,
+   "isrc": "FR6V82356338",
+   "audioUrl": "audio/34a103f4c0baac27.m4a"
+  },
+  {
+   "id": 4190619312,
+   "albumId": 1042000352,
+   "title": "Деньги",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 199,
+   "explicit": false,
+   "rank": 25833,
+   "isrc": "FR6V82356339"
+  },
+  {
+   "id": 4190619072,
+   "albumId": 1042000352,
+   "title": "Олимпиада 80",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 309,
+   "explicit": false,
+   "rank": 152304,
+   "isrc": "FR6V82356340"
+  },
+  {
+   "id": 4190619292,
+   "albumId": 1042000352,
+   "title": "Ростов",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 273,
+   "explicit": false,
+   "rank": 111085,
+   "isrc": "FR6V82356341"
+  },
+  {
+   "id": 4190619282,
+   "albumId": 1042000352,
+   "title": "Кинолента",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 263,
+   "explicit": false,
+   "rank": 290546,
+   "isrc": "FR6V82356342",
+   "audioUrl": "audio/1f522cc0346cb9d7.m4a"
+  },
+  {
+   "id": 4190619272,
+   "albumId": 1042000352,
+   "title": "Ходим по краю",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 208,
+   "explicit": false,
+   "rank": 126185,
+   "isrc": "FR6V82356343"
+  },
+  {
+   "id": 4190619082,
+   "albumId": 1042000352,
+   "title": "Детка",
+   "artists": [
+    "Баста",
+    "Даша Пушкина"
+   ],
+   "duration": 220,
+   "explicit": true,
+   "rank": 32519,
+   "isrc": "FR6V82356344"
+  },
+  {
+   "id": 4190619092,
+   "albumId": 1042000352,
+   "title": "Свобода",
+   "artists": [
+    "Баста",
+    "Искра"
+   ],
+   "duration": 224,
+   "explicit": false,
+   "rank": 31518,
+   "isrc": "FR6V82356345"
+  },
+  {
+   "id": 4190619262,
+   "albumId": 1042000352,
+   "title": "Россия",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 250,
+   "explicit": false,
+   "rank": 55205,
+   "isrc": "FR6V82356346"
+  },
+  {
+   "id": 4190619112,
+   "albumId": 1042000352,
+   "title": "Театр",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 321,
+   "explicit": false,
+   "rank": 57757,
+   "isrc": "FR6V82356347"
+  },
+  {
+   "id": 4190619302,
+   "albumId": 1042000352,
+   "title": "Обернись",
+   "artists": [
+    "Баста",
+    "Город 312"
+   ],
+   "duration": 240,
+   "explicit": false,
+   "rank": 230422,
+   "isrc": "FR6V82356348"
+  },
+  {
+   "id": 4190619242,
+   "albumId": 1042000352,
+   "title": "Хэндз Ап!",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 243,
+   "explicit": false,
+   "rank": 54859,
+   "isrc": "FR6V82356349"
+  },
+  {
+   "id": 4190619222,
+   "albumId": 1042000352,
+   "title": "Отпускаю",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 234,
+   "explicit": false,
+   "rank": 37358,
+   "isrc": "FR6V82356350"
+  },
+  {
+   "id": 4190619192,
+   "albumId": 1042000352,
+   "title": "8800",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 145,
+   "explicit": false,
+   "rank": 207215,
+   "isrc": "FR6V82356351"
+  },
+  {
+   "id": 4190619172,
+   "albumId": 1042000352,
+   "title": "Один",
+   "artists": [
+    "Баста",
+    "Смоки Мо"
+   ],
+   "duration": 294,
+   "explicit": false,
+   "rank": 83386,
+   "isrc": "FR6V82356352"
+  },
+  {
+   "id": 4190619162,
+   "albumId": 1042000352,
+   "title": "Босанова",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 205,
+   "explicit": false,
+   "rank": 144640,
+   "isrc": "FR6V82356353"
+  },
+  {
+   "id": 4190619152,
+   "albumId": 1042000352,
+   "title": "Москва",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 332,
+   "explicit": true,
+   "rank": 75023,
+   "isrc": "FR6V82356354"
+  },
+  {
+   "id": 4190619142,
+   "albumId": 1042000352,
+   "title": "Солнца не видно",
+   "artists": [
+    "Баста",
+    "Бумбокс"
+   ],
+   "duration": 298,
+   "explicit": true,
+   "rank": 330674,
+   "isrc": "FR6V82356356"
+  },
+  {
+   "id": 4190619102,
+   "albumId": 1042000352,
+   "title": "Любовь без памяти",
+   "artists": [
+    "Баста",
+    "Тати"
+   ],
+   "duration": 209,
+   "explicit": false,
+   "rank": 141620,
+   "isrc": "FR6V82356355"
+  },
+  {
+   "id": 4190619132,
+   "albumId": 1042000352,
+   "title": "Кастинг",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 260,
+   "explicit": false,
+   "rank": 160593,
+   "isrc": "FR6V82356357"
+  },
+  {
+   "id": 4090385781,
+   "albumId": 1006858661,
+   "title": "Чувства",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 226,
+   "explicit": false,
+   "rank": 120423,
+   "isrc": "FR6V82366052"
+  },
+  {
+   "id": 4090385791,
+   "albumId": 1006858661,
+   "title": "Так плачет весна",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 231,
+   "explicit": false,
+   "rank": 115934,
+   "isrc": "FR6V82366053"
+  },
+  {
+   "id": 4090385801,
+   "albumId": 1006858661,
+   "title": "Мама",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 236,
+   "explicit": false,
+   "rank": 120816,
+   "isrc": "FR6V82366054"
+  },
+  {
+   "id": 4090385811,
+   "albumId": 1006858661,
+   "title": "Ты та...",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 242,
+   "explicit": false,
+   "rank": 117867,
+   "isrc": "FR6V82366055"
+  },
+  {
+   "id": 4090385831,
+   "albumId": 1006858661,
+   "title": "И мне не понять",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 240,
+   "explicit": false,
+   "rank": 86768,
+   "isrc": "FR6V82366056"
+  },
+  {
+   "id": 4090385841,
+   "albumId": 1006858661,
+   "title": "Кино",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 261,
+   "explicit": false,
+   "rank": 33467,
+   "isrc": "FR6V82366057"
+  },
+  {
+   "id": 4090385851,
+   "albumId": 1006858661,
+   "title": "В городской суете",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 232,
+   "explicit": false,
+   "rank": 25459,
+   "isrc": "FR6V82366058"
+  },
+  {
+   "id": 4090385861,
+   "albumId": 1006858661,
+   "title": "Дай мне",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 326,
+   "explicit": false,
+   "rank": 26044,
+   "isrc": "FR6V82366059"
+  },
+  {
+   "id": 4090385871,
+   "albumId": 1006858661,
+   "title": "Сложно",
+   "artists": [
+    "Баста",
+    "КРП"
+   ],
+   "duration": 289,
+   "explicit": false,
+   "rank": 105463,
+   "isrc": "FR6V82366060"
+  },
+  {
+   "id": 4090385881,
+   "albumId": 1006858661,
+   "title": "Босанова",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 241,
+   "explicit": false,
+   "rank": 54208,
+   "isrc": "FR6V82366061"
+  },
+  {
+   "id": 4090385901,
+   "albumId": 1006858661,
+   "title": "Осень",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 214,
+   "explicit": false,
+   "rank": 6873,
+   "isrc": "FR6V82366062"
+  },
+  {
+   "id": 4090385911,
+   "albumId": 1006858661,
+   "title": "Сон",
+   "artists": [
+    "Баста",
+    "Леся Верба"
+   ],
+   "duration": 309,
+   "explicit": false,
+   "rank": 31820,
+   "isrc": "FR6V82366063"
+  },
+  {
+   "id": 4191197542,
+   "albumId": 1042107422,
+   "title": "Мне нужен бит",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 268,
+   "explicit": false,
+   "rank": 32778,
+   "isrc": "FR6V82357846"
+  },
+  {
+   "id": 4191197502,
+   "albumId": 1042107422,
+   "title": "Наше лето",
+   "artists": [
+    "Баста",
+    "Макsим"
+   ],
+   "duration": 234,
+   "explicit": false,
+   "rank": 87684,
+   "isrc": "FR6V82357847"
+  },
+  {
+   "id": 4191197382,
+   "albumId": 1042107422,
+   "title": "Ну его на",
+   "artists": [
+    "Баста",
+    "КРП"
+   ],
+   "duration": 259,
+   "explicit": false,
+   "rank": 30306,
+   "isrc": "FR6V82357848"
+  },
+  {
+   "id": 4191197392,
+   "albumId": 1042107422,
+   "title": "Чайный пьяница",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 249,
+   "explicit": false,
+   "rank": 65815,
+   "isrc": "FR6V82357849"
+  },
+  {
+   "id": 4191197402,
+   "albumId": 1042107422,
+   "title": "Скит (Бэйби бой)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 50,
+   "explicit": false,
+   "rank": 20547,
+   "isrc": "FR6V82357850"
+  },
+  {
+   "id": 4191197422,
+   "albumId": 1042107422,
+   "title": "Бейби бой",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 282,
+   "explicit": false,
+   "rank": 20886,
+   "isrc": "FR6V82357851"
+  },
+  {
+   "id": 4191197532,
+   "albumId": 1042107422,
+   "title": "Скит (Война)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 33,
+   "explicit": false,
+   "rank": 18681,
+   "isrc": "FR6V82357852"
+  },
+  {
+   "id": 4191197522,
+   "albumId": 1042107422,
+   "title": "Война",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 236,
+   "explicit": false,
+   "rank": 46608,
+   "isrc": "FR6V82357853"
+  },
+  {
+   "id": 4191197432,
+   "albumId": 1042107422,
+   "title": "Чувства",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 228,
+   "explicit": false,
+   "rank": 27798,
+   "isrc": "FR6V82357854"
+  },
+  {
+   "id": 4191197512,
+   "albumId": 1042107422,
+   "title": "Скит (Внутренний боец)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 27,
+   "explicit": false,
+   "rank": 100000,
+   "isrc": "FR6V82357855"
+  },
+  {
+   "id": 4191197442,
+   "albumId": 1042107422,
+   "title": "Внутренний боец",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 229,
+   "explicit": false,
+   "rank": 15393,
+   "isrc": "FR6V82357856"
+  },
+  {
+   "id": 4191197452,
+   "albumId": 1042107422,
+   "title": "Верочка",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 185,
+   "explicit": false,
+   "rank": 18049,
+   "isrc": "FR6V82357857"
+  },
+  {
+   "id": 4191197462,
+   "albumId": 1042107422,
+   "title": "Сон",
+   "artists": [
+    "Баста",
+    "Леся Верба"
+   ],
+   "duration": 311,
+   "explicit": false,
+   "rank": 65335,
+   "isrc": "FR6V82357858"
+  },
+  {
+   "id": 4191197472,
+   "albumId": 1042107422,
+   "title": "Дай мне",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 328,
+   "explicit": false,
+   "rank": 15261,
+   "isrc": "FR6V82357859"
+  },
+  {
+   "id": 4191197552,
+   "albumId": 1042107422,
+   "title": "Моя игра",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 334,
+   "explicit": false,
+   "rank": 217797,
+   "isrc": "FR6V82357860"
+  },
+  {
+   "id": 4191197482,
+   "albumId": 1042107422,
+   "title": "Смерти нет",
+   "artists": [
+    "Баста",
+    "Аля"
+   ],
+   "duration": 191,
+   "explicit": false,
+   "rank": 61271,
+   "isrc": "FR6V82357861"
+  },
+  {
+   "id": 4191197492,
+   "albumId": 1042107422,
+   "title": "Мне нужен бит (Clap Remix)",
+   "artists": [
+    "Баста"
+   ],
+   "duration": 247,
+   "explicit": false,
+   "rank": 22188,
+   "isrc": "FR6V82357862"
+  },
+  {
+   "id": 3966183011,
+   "albumId": 963192361,
+   "title": "В сигаретном дыму",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 270,
+   "explicit": true,
+   "rank": 264391,
+   "isrc": "RUAGT2629906",
+   "audioUrl": "audio/f85276efa24eda30.m4a"
+  },
+  {
+   "id": 2248173007,
+   "albumId": 432424667,
+   "title": "Где ты теперь и с кем",
+   "artists": [
+    "Баста",
+    "HammAli & Navai"
+   ],
+   "duration": 306,
+   "explicit": false,
+   "rank": 481794,
+   "isrc": "RUAGV2301363",
+   "audioUrl": "audio/fb0d0c48e838ce63.m4a"
+  }
+ ]
+}

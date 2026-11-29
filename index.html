@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0e0e10" />
+    <title>Музыка</title>
+    <link rel="icon" href="/music-bot/icon.svg" type="image/svg+xml" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script type="module" crossorigin src="/music-bot/assets/index-CuxtDJ-Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/music-bot/assets/index-C4KuePT-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Playback elements live outside React so re-renders never interrupt the sound. -->
+    <audio id="audio" preload="auto" playsinline></audio>
+    <div id="yt-host" class="yt-host"></div>
+  </body>
+</html>
