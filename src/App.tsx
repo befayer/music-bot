@@ -200,7 +200,7 @@ function NowPlaying({ open }: { open: boolean }) {
         </div>
 
         <div className={`np-source${p.error ? " err" : ""}`}>
-          {p.error ?? (p.source === "stream" ? "Полная версия" : p.source === "youtube" ? "Полная версия · официальный YouTube" : "Фрагмент 30 секунд · Deezer")}
+          {p.error ?? (p.source === "stream" || p.source === "file" ? "Полная версия" : p.source === "youtube" ? "Полная версия · официальный YouTube" : "Фрагмент 30 секунд · Deezer")}
         </div>
 
         {queue.length > 0 && (

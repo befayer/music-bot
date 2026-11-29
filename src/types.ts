@@ -46,6 +46,8 @@ export type Track = {
   isrc?: string;
   /** Full track is on our server (set by the API from the database). */
   audio?: boolean;
+  /** Full audio file, relative to the app root; also works on static hosting. */
+  audioUrl?: string;
   /** Full official version on YouTube (Topic/official channel), if found. */
   yt?: string;
 };

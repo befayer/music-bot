@@ -9,6 +9,7 @@
  * Manual fixes: data/youtube-overrides.json { "<deezer track id>": "<videoId>" | null }.
  */
 import { readFile, writeFile } from "node:fs/promises";
+import { applyStaticAudio } from "./static-audio";
 import type { Album, AlbumType, Artist, Catalog, Track } from "../src/types";
 
 /** youtubeTopicChannels: ids of the auto-generated «Artist - Topic» channels with the label's official uploads. */
@@ -352,5 +353,6 @@ for (const cfg of configs) {
   catalog.tracks.push(...r.tracks);
 }
 await matchYoutube(catalog, configs);
+await applyStaticAudio(catalog);
 await writeJson("public/catalog.json", catalog);
 console.log("✓ public/catalog.json");

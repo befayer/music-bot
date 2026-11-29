@@ -1,0 +1,307 @@
+{
+  "albums": [
+    {
+      "id": 1156596491,
+      "artistId": 4170146,
+      "title": "По краю (Из сериала \"Тайный город\")",
+      "type": "single",
+      "released": "2026-11-27",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/87292abc5720801405c6f7fb9f327463/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/87292abc5720801405c6f7fb9f327463/250x250-000000-80-0-0.jpg",
+      "explicit": true,
+      "label": "GAZ",
+      "live": false,
+      "trackIds": [
+        4442182711
+      ]
+    },
+    {
+      "id": 1031266752,
+      "artistId": 4170146,
+      "title": "Если я буду танцевать",
+      "type": "single",
+      "released": "2026-07-17",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/f6aedd14f1cd84ee2ac688b1facf8519/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/f6aedd14f1cd84ee2ac688b1facf8519/250x250-000000-80-0-0.jpg",
+      "explicit": false,
+      "label": "GAZ",
+      "live": false,
+      "trackIds": [
+        4159509402
+      ]
+    },
+    {
+      "id": 983022661,
+      "artistId": 4170146,
+      "title": "Доедешь - пиши",
+      "type": "single",
+      "released": "2026-05-15",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/8891dbaf483e938481875764dae2f610/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/8891dbaf483e938481875764dae2f610/250x250-000000-80-0-0.jpg",
+      "explicit": false,
+      "label": "NVN prod.",
+      "live": false,
+      "trackIds": [
+        4022375071
+      ]
+    },
+    {
+      "id": 963192361,
+      "artistId": 4170146,
+      "title": "Баста/Гуф 2026",
+      "type": "album",
+      "released": "2026-04-17",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/5341f4770b03f75f435b3a75e6d4d425/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5341f4770b03f75f435b3a75e6d4d425/250x250-000000-80-0-0.jpg",
+      "explicit": true,
+      "label": "GAZ/ Музыкальный лейбл DOMA",
+      "live": false,
+      "trackIds": [
+        3966183011
+      ]
+    },
+    {
+      "id": 432424667,
+      "artistId": 4170146,
+      "title": "Где ты теперь и с кем",
+      "type": "single",
+      "released": "2023-04-21",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/5bc1bfc45e4ecafa2382f91a3f419895/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5bc1bfc45e4ecafa2382f91a3f419895/250x250-000000-80-0-0.jpg",
+      "explicit": false,
+      "label": "Lotus Music / Gazgolder Records",
+      "live": false,
+      "trackIds": [
+        2248173007
+      ]
+    },
+    {
+      "id": 99273612,
+      "artistId": 4170146,
+      "title": "Привет",
+      "type": "single",
+      "released": "2019-06-07",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/42aa31ca908180983ea59810c344f60f/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/42aa31ca908180983ea59810c344f60f/250x250-000000-80-0-0.jpg",
+      "explicit": false,
+      "label": "Gaz",
+      "live": false,
+      "trackIds": [
+        691260242
+      ]
+    },
+    {
+      "id": 1003399801,
+      "artistId": 4170146,
+      "title": "Gazgolder. К тебе",
+      "type": "album",
+      "released": "2015-01-01",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/49da74d882eafadcf94c4deb5cd7444f/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/49da74d882eafadcf94c4deb5cd7444f/250x250-000000-80-0-0.jpg",
+      "explicit": false,
+      "label": "Gaz",
+      "live": false,
+      "trackIds": [
+        4080491701
+      ]
+    },
+    {
+      "id": 1042097632,
+      "artistId": 4170146,
+      "title": "Баста 1",
+      "type": "album",
+      "released": "2014-04-01",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/56dbb4383524d3cc6621665c2994bcbd/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/56dbb4383524d3cc6621665c2994bcbd/250x250-000000-80-0-0.jpg",
+      "explicit": true,
+      "label": "GAZ",
+      "live": false,
+      "trackIds": [
+        4191109982
+      ]
+    },
+    {
+      "id": 1033704942,
+      "artistId": 4170146,
+      "title": "Баста / Гуф",
+      "type": "album",
+      "released": "2010-11-10",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/d97fc82d4e66a12424ad2b8c3a59e2f2/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/d97fc82d4e66a12424ad2b8c3a59e2f2/250x250-000000-80-0-0.jpg",
+      "explicit": true,
+      "label": "GAZ",
+      "live": false,
+      "trackIds": [
+        4165735242
+      ]
+    },
+    {
+      "id": 1042000352,
+      "artistId": 4170146,
+      "title": "Баста 3",
+      "type": "album",
+      "released": "2010-04-20",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/757c111f6cd7016403b841ee430c29b0/1000x1000-000000-80-0-0.jpg",
+      "coverSmall": "https://cdn-images.dzcdn.net/images/cover/757c111f6cd7016403b841ee430c29b0/250x250-000000-80-0-0.jpg",
+      "explicit": true,
+      "label": "Gazgolder Records",
+      "live": false,
+      "trackIds": [
+        4190619282,
+        4190619122
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": 4159509402,
+      "albumId": 1031266752,
+      "title": "Если я буду танцевать",
+      "artists": [
+        "Баста",
+        "Моя Мишель"
+      ],
+      "duration": 180,
+      "explicit": false,
+      "rank": 525791,
+      "isrc": "RUAJE2663536",
+      "audioUrl": "audio/32378099f1009195.m4a"
+    },
+    {
+      "id": 4442182711,
+      "albumId": 1156596491,
+      "title": "По краю (Из сериала \"Тайный город\")",
+      "artists": [
+        "Mona",
+        "Баста"
+      ],
+      "duration": 150,
+      "explicit": true,
+      "rank": 450872,
+      "isrc": "QTAGD2639509",
+      "audioUrl": "audio/d558aa1afdfa81e9.m4a"
+    },
+    {
+      "id": 4080491701,
+      "albumId": 1003399801,
+      "title": "Кинолента",
+      "artists": [
+        "Баста"
+      ],
+      "duration": 263,
+      "explicit": false,
+      "rank": 10964,
+      "isrc": "FR96X1533731",
+      "audioUrl": "audio/1f522cc0346cb9d7.m4a"
+    },
+    {
+      "id": 4190619282,
+      "albumId": 1042000352,
+      "title": "Кинолента",
+      "artists": [
+        "Баста"
+      ],
+      "duration": 263,
+      "explicit": false,
+      "rank": 290546,
+      "isrc": "FR6V82356342",
+      "audioUrl": "audio/1f522cc0346cb9d7.m4a"
+    },
+    {
+      "id": 3966183011,
+      "albumId": 963192361,
+      "title": "В сигаретном дыму",
+      "artists": [
+        "Баста",
+        "Гуф"
+      ],
+      "duration": 270,
+      "explicit": true,
+      "rank": 264391,
+      "isrc": "RUAGT2629906",
+      "audioUrl": "audio/f85276efa24eda30.m4a"
+    },
+    {
+      "id": 4190619122,
+      "albumId": 1042000352,
+      "title": "Урбан",
+      "artists": [
+        "Баста"
+      ],
+      "duration": 252,
+      "explicit": false,
+      "rank": 311635,
+      "isrc": "FR6V82356338",
+      "audioUrl": "audio/34a103f4c0baac27.m4a"
+    },
+    {
+      "id": 4022375071,
+      "albumId": 983022661,
+      "title": "Доедешь - пиши",
+      "artists": [
+        "Каспийский груз",
+        "Баста"
+      ],
+      "duration": 261,
+      "explicit": false,
+      "rank": 345759,
+      "isrc": "FR96X2699902",
+      "audioUrl": "audio/b6ab29670603812b.m4a"
+    },
+    {
+      "id": 4165735242,
+      "albumId": 1033704942,
+      "title": "Как есть",
+      "artists": [
+        "Баста",
+        "Гуф"
+      ],
+      "duration": 314,
+      "explicit": true,
+      "rank": 333266,
+      "isrc": "FR6V82363182",
+      "audioUrl": "audio/17ade53435d9a7e6.m4a"
+    },
+    {
+      "id": 691260242,
+      "albumId": 99273612,
+      "title": "Привет",
+      "artists": [
+        "MATRANG",
+        "Баста"
+      ],
+      "duration": 195,
+      "explicit": false,
+      "rank": 328402,
+      "isrc": "FR59R1910172",
+      "audioUrl": "audio/bdfe82b36b559a4e.m4a"
+    },
+    {
+      "id": 4191109982,
+      "albumId": 1042097632,
+      "title": "Моя игра",
+      "artists": [
+        "Баста"
+      ],
+      "duration": 271,
+      "explicit": true,
+      "rank": 273158,
+      "isrc": "FR6V82363220",
+      "audioUrl": "audio/b032bbca0403326a.m4a"
+    },
+    {
+      "id": 2248173007,
+      "albumId": 432424667,
+      "title": "Где ты теперь и с кем",
+      "artists": [
+        "Баста",
+        "HammAli & Navai"
+      ],
+      "duration": 306,
+      "explicit": false,
+      "rank": 481794,
+      "isrc": "RUAGV2301363",
+      "audioUrl": "audio/fb0d0c48e838ce63.m4a"
+    }
+  ]
+}

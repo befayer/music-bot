@@ -53,6 +53,14 @@ export function HomeScreen() {
   const l = library();
   const likes = useLikes();
   const latest = useMemo(() => [...l.albums].sort((a, b) => b.released.localeCompare(a.released)).slice(0, 12), [l]);
+  const fullTracks = useMemo(() => {
+    const seen = new Set<string>();
+    return l.tracks.filter((t) => {
+      if (!t.audioUrl || seen.has(t.audioUrl)) return false;
+      seen.add(t.audioUrl);
+      return true;
+    });
+  }, [l]);
   const hour = new Date().getHours();
   const hello = hour < 5 ? "Доброй ночи" : hour < 12 ? "Доброе утро" : hour < 18 ? "Добрый день" : "Добрый вечер";
   const name = tg?.initDataUnsafe.user?.first_name;
@@ -66,6 +74,16 @@ export function HomeScreen() {
       {l.artists.map((artist) => (
         <ArtistHero key={artist.id} artist={artist} />
       ))}
+
+      {fullTracks.length > 0 && (
+        <section className="block">
+          <div className="shelf-head"><h2>Полные треки</h2></div>
+          <div className="pad"><PlayButtons ids={fullTracks.map((t) => t.id)} context="Полные треки" /></div>
+          {fullTracks.map((t) => (
+            <TrackRow key={t.id} track={t} list={fullTracks.map((t) => t.id)} context="Полные треки" />
+          ))}
+        </section>
+      )}
 
       {likes.length > 0 && (
         <button className="mix-card" onClick={() => go({ name: "library" })}>
@@ -164,7 +182,7 @@ function PopularBlock({ artist, limit }: { artist: Artist; limit: number }) {
 function Footer() {
   return (
     <footer className="footer">
-      Каталог и 30-секундные фрагменты — Deezer. Полные версии — официальные каналы артистов на YouTube.
+      Каталог и 30-секундные фрагменты — Deezer. Полные версии — загруженные аудиофайлы или официальные каналы артистов на YouTube.
       <br />
       Все права на музыку принадлежат правообладателям.
     </footer>

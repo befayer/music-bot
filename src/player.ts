@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { albumOf, artistsLine, library } from "./catalog";
 import { API } from "./catalog";
-import { createPreviewSource, createStreamSource, createYouTubeSource, type Source, type SourceEvents } from "./sources";
+import { createFileSource, createPreviewSource, createStreamSource, createYouTubeSource, type Source, type SourceEvents } from "./sources";
 import { tg } from "./telegram";
 import type { Track } from "./types";
 
 export type Repeat = "off" | "all" | "one";
-export type SourceName = "stream" | "youtube" | "preview";
+export type SourceName = "file" | "stream" | "youtube" | "preview";
 export type PlayerState = {
   queue: number[];
   index: number;
@@ -64,6 +64,7 @@ export const currentTrack = (s = state): Track | undefined => library().track.ge
 let active: Source | null = null;
 let preview: Source | null = null;
 let stream: Source | null = null;
+let file: Source | null = null;
 let youtube: Source | null = null;
 
 const events = (name: SourceName): SourceEvents => ({
@@ -83,6 +84,7 @@ const events = (name: SourceName): SourceEvents => ({
 export function mountSources(audio: HTMLAudioElement, ytHost: HTMLElement) {
   preview = createPreviewSource(audio, events("preview"));
   stream = createStreamSource(audio, events("stream"), { api: API, initData: () => tg?.initData ?? null });
+  file = createFileSource(audio, events("file"));
   const makeYouTube = () => (youtube ??= createYouTubeSource(ytHost, events("youtube")));
   if (library().tracks.some((t) => t.yt)) makeYouTube();
   getYouTube = makeYouTube;
@@ -93,12 +95,12 @@ let getYouTube: () => Source = () => {
 };
 
 function start(t: Track, autoplay: boolean, force?: "preview", startAt = 0) {
-  const kind: SourceName = force === "preview" ? "preview" : t.audio ? "stream" : t.yt ? "youtube" : "preview";
-  const next = kind === "youtube" ? getYouTube() : kind === "stream" ? stream! : preview!;
+  const kind: SourceName = force === "preview" ? "preview" : t.audioUrl ? "file" : t.audio ? "stream" : t.yt ? "youtube" : "preview";
+  const next = kind === "youtube" ? getYouTube() : kind === "stream" ? stream! : kind === "file" ? file! : preview!;
   if (active && active !== next) active.stop();
   active = next;
   set({ source: kind, error: null, position: startAt, duration: kind === "preview" ? 30 : t.duration, playing: false });
-  next.load(kind === "youtube" ? t.yt! : String(t.id), autoplay, startAt);
+  next.load(kind === "file" ? `${import.meta.env.BASE_URL}${t.audioUrl}` : kind === "youtube" ? t.yt! : String(t.id), autoplay, startAt);
   updateMediaSession(t);
   persist();
 }

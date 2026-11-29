@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T09:43:43.073Z",
+ "updatedAt": "2026-11-29T10:23:19.514Z",
  "artists": [
   {
    "id": 4170146,
@@ -151,6 +151,21 @@
    "live": false,
    "trackIds": [
     4022375071
+   ]
+  },
+  {
+   "id": 963192361,
+   "artistId": 4170146,
+   "title": "Баста/Гуф 2026",
+   "type": "album",
+   "released": "2026-04-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5341f4770b03f75f435b3a75e6d4d425/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5341f4770b03f75f435b3a75e6d4d425/250x250-000000-80-0-0.jpg",
+   "explicit": true,
+   "label": "GAZ/ Музыкальный лейбл DOMA",
+   "live": false,
+   "trackIds": [
+    3966183011
    ]
   },
   {
@@ -661,6 +676,21 @@
    "live": false,
    "trackIds": [
     4080272311
+   ]
+  },
+  {
+   "id": 432424667,
+   "artistId": 4170146,
+   "title": "Где ты теперь и с кем",
+   "type": "single",
+   "released": "2023-04-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5bc1bfc45e4ecafa2382f91a3f419895/1000x1000-000000-80-0-0.jpg",
+   "coverSmall": "https://cdn-images.dzcdn.net/images/cover/5bc1bfc45e4ecafa2382f91a3f419895/250x250-000000-80-0-0.jpg",
+   "explicit": false,
+   "label": "Lotus Music / Gazgolder Records",
+   "live": false,
+   "trackIds": [
+    2248173007
    ]
   },
   {
@@ -2110,7 +2140,8 @@
    "duration": 150,
    "explicit": true,
    "rank": 450872,
-   "isrc": "QTAGD2639509"
+   "isrc": "QTAGD2639509",
+   "audioUrl": "audio/d558aa1afdfa81e9.m4a"
   },
   {
    "id": 4292611992,
@@ -2177,7 +2208,8 @@
    "duration": 180,
    "explicit": false,
    "rank": 525791,
-   "isrc": "RUAJE2663536"
+   "isrc": "RUAJE2663536",
+   "audioUrl": "audio/32378099f1009195.m4a"
   },
   {
    "id": 4129599501,
@@ -2203,7 +2235,8 @@
    "duration": 261,
    "explicit": false,
    "rank": 345759,
-   "isrc": "FR96X2699902"
+   "isrc": "FR96X2699902",
+   "audioUrl": "audio/b6ab29670603812b.m4a"
   },
   {
    "id": 4045139461,
@@ -3480,7 +3513,8 @@
    "duration": 195,
    "explicit": false,
    "rank": 328402,
-   "isrc": "FR59R1910172"
+   "isrc": "FR59R1910172",
+   "audioUrl": "audio/bdfe82b36b559a4e.m4a"
   },
   {
    "id": 4080272511,
@@ -4435,7 +4469,8 @@
    "duration": 263,
    "explicit": false,
    "rank": 10964,
-   "isrc": "FR96X1533731"
+   "isrc": "FR96X1533731",
+   "audioUrl": "audio/1f522cc0346cb9d7.m4a"
   },
   {
    "id": 4080491711,
@@ -5102,7 +5137,8 @@
    "duration": 271,
    "explicit": true,
    "rank": 273158,
-   "isrc": "FR6V82363220"
+   "isrc": "FR6V82363220",
+   "audioUrl": "audio/b032bbca0403326a.m4a"
   },
   {
    "id": 4190647842,
@@ -5858,7 +5894,8 @@
    "duration": 314,
    "explicit": true,
    "rank": 333266,
-   "isrc": "FR6V82363182"
+   "isrc": "FR6V82363182",
+   "audioUrl": "audio/17ade53435d9a7e6.m4a"
   },
   {
    "id": 4165735252,
@@ -5987,7 +6024,8 @@
    "duration": 252,
    "explicit": false,
    "rank": 311635,
-   "isrc": "FR6V82356338"
+   "isrc": "FR6V82356338",
+   "audioUrl": "audio/34a103f4c0baac27.m4a"
   },
   {
    "id": 4190619312,
@@ -6036,7 +6074,8 @@
    "duration": 263,
    "explicit": false,
    "rank": 290546,
-   "isrc": "FR6V82356342"
+   "isrc": "FR6V82356342",
+   "audioUrl": "audio/1f522cc0346cb9d7.m4a"
   },
   {
    "id": 4190619272,
@@ -6579,6 +6618,34 @@
    "explicit": false,
    "rank": 22188,
    "isrc": "FR6V82357862"
+  },
+  {
+   "id": 3966183011,
+   "albumId": 963192361,
+   "title": "В сигаретном дыму",
+   "artists": [
+    "Баста",
+    "Гуф"
+   ],
+   "duration": 270,
+   "explicit": true,
+   "rank": 264391,
+   "isrc": "RUAGT2629906",
+   "audioUrl": "audio/f85276efa24eda30.m4a"
+  },
+  {
+   "id": 2248173007,
+   "albumId": 432424667,
+   "title": "Где ты теперь и с кем",
+   "artists": [
+    "Баста",
+    "HammAli & Navai"
+   ],
+   "duration": 306,
+   "explicit": false,
+   "rank": 481794,
+   "isrc": "RUAGV2301363",
+   "audioUrl": "audio/fb0d0c48e838ce63.m4a"
   }
  ]
 }

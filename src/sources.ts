@@ -1,5 +1,6 @@
 /**
  * Playback sources. Each one plays a catalog track and reports time/state through callbacks.
+ *  - file: full AAC audio file from static hosting, using the native audio player
  *  - stream: full track from our server (HLS: AAC 256/128, signed links — see server/main.ts)
  *  - youtube: full official version, YouTube IFrame player (must stay visible, ≥200×200 px — see .yt-host in CSS)
  *  - preview: 30-second Deezer preview in an <audio> element
@@ -55,6 +56,65 @@ export async function previewUrl(trackId: string): Promise<string | null> {
 }
 
 const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=";
+
+/** Direct files need no API or player library, and start inside the original tap gesture. */
+export function createFileSource(audio: HTMLAudioElement, on: SourceEvents): Source {
+  let url: string | null = null;
+  let startAt = 0;
+  const current = () => url !== null && audio.currentSrc === url;
+  const time = () => on.time(audio.currentTime, Number.isFinite(audio.duration) ? audio.duration : 0);
+  const play = () => {
+    const requested = url;
+    void audio.play().catch(() => {
+      if (url !== requested || !current()) return;
+      on.loading(false);
+      on.playing(false);
+    });
+  };
+  audio.addEventListener("loadedmetadata", () => {
+    if (!current()) return;
+    if (startAt) audio.currentTime = Math.min(startAt, Math.max(0, audio.duration - 0.1));
+    startAt = 0;
+    time();
+    on.loading(false);
+  });
+  audio.addEventListener("timeupdate", () => current() && time());
+  audio.addEventListener("playing", () => current() && (on.loading(false), on.playing(true)));
+  audio.addEventListener("pause", () => current() && on.playing(false));
+  audio.addEventListener("waiting", () => current() && on.loading(true));
+  audio.addEventListener("canplay", () => current() && on.loading(false));
+  audio.addEventListener("ended", () => current() && on.ended());
+  audio.addEventListener("error", () => {
+    if (!current()) return;
+    on.loading(false);
+    on.error(audio.error?.code === 2 ? "network" : "unavailable");
+  });
+  return {
+    load(id, autoplay, position = 0) {
+      url = new URL(id, location.href).href;
+      startAt = Math.max(0, position);
+      on.loading(true);
+      on.time(startAt, 0);
+      audio.volume = 1;
+      audio.src = url;
+      audio.load();
+      if (autoplay) play();
+    },
+    play,
+    pause: () => audio.pause(),
+    seek(seconds) {
+      if (audio.readyState < 1) startAt = Math.max(0, seconds);
+      else audio.currentTime = Math.max(0, Math.min(seconds, audio.duration));
+    },
+    stop() {
+      url = null;
+      startAt = 0;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    },
+  };
+}
 
 export function createPreviewSource(audio: HTMLAudioElement, on: SourceEvents): Source {
   let token = 0;
