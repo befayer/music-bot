@@ -8,7 +8,8 @@ import { back, canGoBack, currentRoute, go, openSheet, switchTab, useRouter, typ
 import { AlbumScreen, ArtistScreen, HomeScreen, LibraryScreen, PlaylistScreen, ReleasesScreen, SearchScreen } from "./screens";
 import { closeMenu, menuOpen, openMenu, useMenus } from "./menus";
 import { Sheets } from "./sheets";
-import { haptic, tg } from "./telegram";
+import { useCoverTones, type Tones } from "./palette";
+import { haptic, setChrome, tg } from "./telegram";
 
 export function App() {
   const r = useRouter();
@@ -16,6 +17,15 @@ export function App() {
   const route = currentRoute(r);
   const hasTrack = !!currentTrack(p);
   const { menu } = useMenus();
+  const cur = currentTrack(p);
+  // Colours of the playing track's cover: the player background follows them.
+  const tones = useCoverTones(cur ? albumOf(cur).coverSmall : undefined);
+  useEffect(() => setChrome(r.sheet && tones ? tones.deepHex : null), [r.sheet, tones]);
+  useEffect(() => {
+    const root = document.documentElement.style;
+    if (tones) (root.setProperty("--tint-light", tones.light), root.setProperty("--tint-dark", tones.dark));
+    document.documentElement.classList.toggle("tinted", !!tones);
+  }, [tones]);
 
   // Telegram's native Back button mirrors our history.
   useEffect(() => {
@@ -49,7 +59,7 @@ export function App() {
       </main>
       {hasTrack && <MiniPlayer />}
       <TabBar active={r.tab} />
-      {hasTrack && <NowPlaying open={r.sheet} />}
+      {hasTrack && <NowPlaying open={r.sheet} tones={tones} />}
       <Sheets />
     </>
   );
@@ -99,7 +109,7 @@ function MiniPlayer() {
   );
 }
 
-function NowPlaying({ open }: { open: boolean }) {
+function NowPlaying({ open, tones }: { open: boolean; tones: Tones | null }) {
   const p = usePlayer();
   const likes = useLikes();
   const t = currentTrack(p)!;
@@ -117,7 +127,8 @@ function NowPlaying({ open }: { open: boolean }) {
   return (
     <div
       ref={sheet}
-      className={`sheet${open ? " open" : ""}`}
+      className={`sheet${open ? " open" : ""}${tones ? " tinted" : ""}`}
+      style={tones ? ({ "--np-bg": tones.deep, "--np-bg2": tones.deeper } as React.CSSProperties) : undefined}
       aria-hidden={!open}
       onTouchStart={(e) => {
         if ((e.target as HTMLElement).closest("input, .yt-slot") || (sheet.current?.scrollTop ?? 0) > 0) return;

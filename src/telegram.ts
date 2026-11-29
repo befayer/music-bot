@@ -28,7 +28,23 @@ export const tg: WebApp | null = (() => {
   return w && w.initData ? w : null;
 })();
 
+let themeBg = "#ffffff";
+
+/** Paint Telegram's header and bottom bars — the theme background, or a cover colour while the player is open. */
+export function setChrome(color: string | null) {
+  if (!tg) return;
+  const c = color ?? themeBg;
+  try {
+    tg.setHeaderColor?.(c);
+    tg.setBackgroundColor?.(c);
+    tg.setBottomBarColor?.(c);
+  } catch {
+    /* older clients */
+  }
+}
+
 export function initTelegram(bg: string) {
+  themeBg = bg;
   if (!tg) return;
   tg.ready();
   tg.expand();

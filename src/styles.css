@@ -1481,3 +1481,9 @@ input[type="range"]::-moz-range-thumb {
 :root[data-theme="dark"].tinted .now-card {
   background: var(--tint-dark);
 }
+.tinted .now-bg {
+  opacity: 0.3;
+}
+:root[data-theme="dark"].tinted .now-bg {
+  opacity: 0.16;
+}
