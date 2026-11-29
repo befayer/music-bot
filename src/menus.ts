@@ -5,7 +5,9 @@ export type Menu =
   | { kind: "track"; trackId: number; playlistId?: string }
   | { kind: "add"; trackIds: number[]; title?: string }
   | { kind: "name"; playlistId?: string; trackIds?: number[]; openAfter?: boolean }
-  | { kind: "playlist"; playlistId: string };
+  | { kind: "playlist"; playlistId: string }
+  /** A release, collection or shared list: add all to a playlist, share. */
+  | { kind: "list"; title: string; subtitle?: string; ids: number[]; cover?: string; share?: { param: string; text: string } };
 
 type State = { menu: Menu | null; toast: string | null };
 let state: State = { menu: null, toast: null };

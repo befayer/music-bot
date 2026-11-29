@@ -21,6 +21,7 @@ type WebApp = {
   HapticFeedback: { impactOccurred(s: "light" | "medium"): void; selectionChanged(): void; notificationOccurred(t: "success"): void };
   CloudStorage?: CloudStorage;
   showConfirm?(message: string, cb: (ok: boolean) => void): void;
+  openTelegramLink?(url: string): void;
 };
 
 export const tg: WebApp | null = (() => {

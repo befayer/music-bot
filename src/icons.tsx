@@ -93,3 +93,22 @@ export const Person = ({ size = 20 }: P) =>
     </>,
     false,
   );
+export const Share = ({ size = 20 }: P) => svg(size, <path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />, false);
+export const Ban = ({ size = 20 }: P) =>
+  svg(
+    size,
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="m6 6 12 12" />
+    </>,
+    false,
+  );
+export const Clock = ({ size = 18 }: P) =>
+  svg(
+    size,
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>,
+    false,
+  );

@@ -1,4 +1,5 @@
 import { isStudio, library } from "./catalog";
+import { isDisliked } from "./dislikes";
 import { getRecent } from "./history";
 import { getLikes } from "./likes";
 import type { Track } from "./types";
@@ -32,8 +33,9 @@ const day = () => Math.floor((Date.now() + 4 * 3600e3) / 864e5); // changes at l
 export function trackOfDay(): Track | undefined {
   const l = library();
   const hits = l.artists.flatMap((a) => a.top.slice(0, 20)).map((id) => l.track.get(id)!).filter(Boolean);
-  const full = hits.filter(isFull);
-  const pool = full.length ? full : hits;
+  const ok = hits.filter((t) => !isDisliked(t.id));
+  const full = ok.filter(isFull);
+  const pool = full.length ? full : ok.length ? ok : hits;
   return pool[day() % Math.max(1, pool.length)];
 }
 
@@ -47,7 +49,7 @@ export function wave(first?: number, size = 80): number[] {
   const one = (ids: number[]) =>
     ids
       .map((id) => l.track.get(id))
-      .filter((t): t is Track => !!t && !seen.has(songKey(t)) && (seen.add(songKey(t)), true))
+      .filter((t): t is Track => !!t && !isDisliked(t.id) && !seen.has(songKey(t)) && (seen.add(songKey(t)), true))
       .map((t) => t.id);
 
   const firstTrack = first !== undefined ? l.track.get(first) : undefined;

@@ -1,10 +1,13 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { albumOf, formatFans, formatTime, formatTotal, isStudio, library, plural, search, TYPE_LABEL, year } from "./catalog";
+import { albumOf, formatFans, formatTime, formatTotal, isStudio, library, plural, TYPE_LABEL, year } from "./catalog";
 import { AlbumCard, Cover, Explicit, PlayButtons, PlaylistCard, PlaylistCover, Shelf, TrackRow } from "./components";
 import { collections, getCollection } from "./collections";
-import { openMenu } from "./menus";
-import { getPlaylist, moveTrack, removeTrack, usePlaylists } from "./playlists";
-import { ArrowDown, ArrowUp, Back, Chevron, Close, Pause, Play, Plus, Search as SearchIcon } from "./icons";
+import { openMenu, showToast } from "./menus";
+import { createPlaylist, getPlaylist, moveTrack, removeTrack, usePlaylists } from "./playlists";
+import { decodePlaylist, encodePlaylist } from "./share";
+import { useDislikes } from "./dislikes";
+import { clearSearches, rememberSearch, searchCatalog, useSearches, type Results } from "./search";
+import { ArrowDown, ArrowUp, Back, Chevron, Clock, Close, Pause, Play, Plus, Search as SearchIcon } from "./icons";
 import { useLikes } from "./likes";
 import { useRecent } from "./history";
 import { currentTrack, playList, playTrackIn, toggle, usePlayer } from "./player";
@@ -374,7 +377,16 @@ export function AlbumScreen({ id }: { id: number }) {
             {artist.name}
           </button>
         )}
-        <PlayButtons ids={album.trackIds} context={album.title} onMore={() => openMenu({ kind: "add", trackIds: album.trackIds, title: "Добавить релиз в плейлист" })} />
+        <PlayButtons ids={album.trackIds} context={album.title} onMore={() =>
+            openMenu({
+              kind: "list",
+              title: album.title,
+              subtitle: `${TYPE_LABEL[album.type]} · ${year(album)}`,
+              ids: album.trackIds,
+              cover: album.coverSmall,
+              share: { param: `album_${album.id}`, text: `${TYPE_LABEL[album.type]} «${album.title}»${artist ? ` — ${artist.name}` : ""}` },
+            })
+          } />
       </div>
       <section className="block">
         {tracks.map((t, i) => (
@@ -402,39 +414,68 @@ export function AlbumScreen({ id }: { id: number }) {
 
 export function SearchScreen() {
   const [q, setQ] = useState("");
+  const [allTracks, setAllTracks] = useState(false);
   const dq = useDeferredValue(q);
-  const res = useMemo(() => search(dq), [dq]);
+  const res = useMemo(() => searchCatalog(dq), [dq]);
+  const recentQueries = useSearches();
   const input = useRef<HTMLInputElement>(null);
   const l = library();
-  const suggestions = useMemo(() => l.artists.flatMap((a) => a.top.slice(0, 8).map((id) => l.track.get(id)!.title)), [l]);
+  const suggestions = useMemo(() => [...new Set(l.artists.flatMap((a) => a.top.slice(0, 8).map((id) => l.track.get(id)!.title.replace(/\s*\(.*$/, ""))))], [l]);
   const ids = res.tracks.map((t) => t.id);
+  const context = `Поиск: ${dq}`;
+  const remember = () => rememberSearch(dq);
+  const total = res.tracks.length + res.albums.length + res.artists.length;
 
   useEffect(() => {
     if (!tg) input.current?.focus(); // On phones the keyboard would cover the suggestions.
   }, []);
+  useEffect(() => setAllTracks(false), [dq]);
 
   return (
     <div className="screen">
       <header className="search-head">
         <h1>Поиск</h1>
-        <label className="search-box">
+        <form
+          className="search-box"
+          onSubmit={(e) => {
+            e.preventDefault();
+            remember();
+            input.current?.blur();
+          }}
+        >
           <SearchIcon size={18} />
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Треки, альбомы" enterKeyHint="search" autoComplete="off" />
+          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Треки, альбомы, артисты" enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false} />
           {q && (
-            <button className="icon-btn" onClick={() => (setQ(""), input.current?.focus())} aria-label="Очистить">
+            <button type="button" className="icon-btn" onClick={() => (setQ(""), input.current?.focus())} aria-label="Очистить">
               <Close />
             </button>
           )}
-        </label>
+        </form>
       </header>
 
       {!dq.trim() ? (
         <section className="block">
-          <h2 className="pad">Часто ищут</h2>
+          {recentQueries.length > 0 && (
+            <>
+              <div className="shelf-head">
+                <h2>Недавние запросы</h2>
+                <button className="link" onClick={clearSearches}>
+                  Очистить
+                </button>
+              </div>
+              {recentQueries.map((r) => (
+                <button key={r} className="recent-query" onClick={() => setQ(r)}>
+                  <Clock />
+                  <span className="ellipsis">{r}</span>
+                </button>
+              ))}
+            </>
+          )}
+          <h2 className="pad section-gap">Часто ищут</h2>
           <div className="chips">
-            {suggestions.map((s) => (
-              <button key={s} className="chip" onClick={() => setQ(s.replace(/\s*\(.*$/, ""))}>
-                {s.replace(/\s*\(.*$/, "")}
+            {suggestions.map((t) => (
+              <button key={t} className="chip" onClick={() => setQ(t)}>
+                {t}
               </button>
             ))}
           </div>
@@ -448,13 +489,49 @@ export function SearchScreen() {
             ))}
           </div>
         </section>
-      ) : res.tracks.length + res.albums.length === 0 ? (
+      ) : total === 0 ? (
         <div className="empty">
           <b>Ничего не нашлось</b>
-          Пока в каталоге только {l.artists.map((a) => a.name).join(", ")} — скоро будет больше.
+          Проверь написание. Пока в каталоге только {l.artists.map((a) => a.name).join(", ")} — скоро будет больше.
         </div>
       ) : (
-        <>
+        <div onClickCapture={remember}>
+          {res.understood && (
+            <p className="search-understood">
+              Показаны результаты для «<b>{res.understood}</b>»
+            </p>
+          )}
+          {res.top && <TopResult top={res.top} list={ids} context={context} />}
+          {res.artists.length > 0 && res.top?.kind !== "artist" && (
+            <section className="block">
+              <h2 className="pad">Артисты</h2>
+              <div className="grid pad">
+                {res.artists.map((a) => (
+                  <button key={a.id} className="artist-card" onClick={() => go({ name: "artist", id: a.id })}>
+                    <img src={a.picture} alt="" />
+                    <span>{a.name}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          {res.tracks.length > 0 && (
+            <section className="block">
+              <div className="shelf-head">
+                <h2>
+                  Треки <span className="count">{res.tracks.length}</span>
+                </h2>
+                {res.tracks.length > 8 && (
+                  <button className="link" onClick={() => setAllTracks(!allTracks)}>
+                    {allTracks ? "Свернуть" : "Все"}
+                  </button>
+                )}
+              </div>
+              {(allTracks ? res.tracks : res.tracks.slice(0, 8)).map((t) => (
+                <TrackRow key={t.id} track={t} list={ids} context={context} />
+              ))}
+            </section>
+          )}
           {res.albums.length > 0 && (
             <Shelf title="Релизы">
               {res.albums.map((a) => (
@@ -462,17 +539,50 @@ export function SearchScreen() {
               ))}
             </Shelf>
           )}
-          {res.tracks.length > 0 && (
-            <section className="block">
-              <h2 className="pad">Треки</h2>
-              {res.tracks.map((t) => (
-                <TrackRow key={t.id} track={t} list={ids} context={`Поиск: ${dq}`} />
-              ))}
-            </section>
-          )}
-        </>
+        </div>
       )}
     </div>
+  );
+}
+
+function TopResult({ top, list, context }: { top: NonNullable<Results["top"]>; list: number[]; context: string }) {
+  const p = usePlayer();
+  if (top.kind === "artist")
+    return (
+      <button className="top-result" onClick={() => (haptic.tap(), go({ name: "artist", id: top.artist.id }))}>
+        <img className="top-art round" src={top.artist.picture} alt="" />
+        <div className="row-meta">
+          <div className="top-kicker">Лучший результат · Артист</div>
+          <div className="top-title ellipsis">{top.artist.name}</div>
+          <div className="row-sub">{formatFans(top.artist.fans)} поклонников</div>
+        </div>
+        <Chevron />
+      </button>
+    );
+  if (top.kind === "album")
+    return (
+      <button className="top-result" onClick={() => (haptic.tap(), go({ name: "album", id: top.album.id }))}>
+        <Cover src={top.album.coverSmall} size={72} radius={8} />
+        <div className="row-meta">
+          <div className="top-kicker">Лучший результат · {TYPE_LABEL[top.album.type]}</div>
+          <div className="top-title ellipsis">{top.album.title}</div>
+          <div className="row-sub">{year(top.album)}</div>
+        </div>
+        <Chevron />
+      </button>
+    );
+  const t = top.track;
+  const playing = currentTrack(p)?.id === t.id && p.playing;
+  return (
+    <button className="top-result" onClick={() => (haptic.tap(), playTrackIn(list, t.id, context))}>
+      <Cover src={albumOf(t).coverSmall} size={72} radius={8} />
+      <div className="row-meta">
+        <div className="top-kicker">Лучший результат · Трек</div>
+        <div className="top-title ellipsis">{t.title}</div>
+        <div className="row-sub ellipsis">{t.artists.join(", ")}</div>
+      </div>
+      <span className="top-play">{playing ? <Pause size={20} /> : <Play size={20} />}</span>
+    </button>
   );
 }
 
@@ -483,6 +593,7 @@ export function LibraryScreen() {
   const playlists = usePlaylists();
   const l = library();
   const liked = likes.filter((id) => l.track.has(id)).length;
+  const hiddenCount = useDislikes().filter((id) => l.track.has(id)).length;
   return (
     <div className="screen">
       <header className="search-head">
@@ -497,6 +608,19 @@ export function LibraryScreen() {
         </div>
         <Chevron />
       </button>
+
+      {hiddenCount > 0 && (
+        <button className="lib-row" onClick={() => (haptic.tap(), go({ name: "playlist", id: "hidden" }))}>
+          <div className="lib-art small hidden-art">⦸</div>
+          <div className="row-meta">
+            <div className="lib-row-title">Не рекомендовать</div>
+            <div className="row-sub">
+              {hiddenCount} {plural(hiddenCount, "трек скрыт", "трека скрыто", "треков скрыто")} из Моей волны
+            </div>
+          </div>
+          <Chevron />
+        </button>
+      )}
 
       <div className="shelf-head lib-section">
         <h2>
@@ -545,6 +669,8 @@ export function PlaylistScreen({ id }: { id: string }) {
   const userId = id.startsWith("u:") ? id.slice(2) : null;
   const user = userId ? getPlaylist(userId) : undefined;
   const coll = id.startsWith("c:") ? getCollection(id) : undefined;
+  const shared = id.startsWith("s:") ? decodePlaylist(id.slice(2)) : null;
+  const hiddenIds = useDislikes();
   const view =
     id === "likes"
       ? { kind: "Плейлист", title: "Мне нравится", sub: undefined, ids: likes, cover: <div className="lib-art playlist-cover">♥</div> }
@@ -552,7 +678,11 @@ export function PlaylistScreen({ id }: { id: string }) {
         ? { kind: "Плейлист", title: user.name, sub: undefined, ids: user.trackIds, cover: <PlaylistCover ids={user.trackIds} radius={12} className="playlist-cover" /> }
         : coll
           ? { kind: "Подборка", title: coll.title, sub: coll.subtitle, ids: coll.trackIds, cover: <PlaylistCover ids={coll.trackIds} colors={coll.colors} label={coll.title} radius={12} className="playlist-cover" /> }
-          : null;
+          : shared
+            ? { kind: "Плейлист", title: shared.name || "Плейлист", sub: "прислали по ссылке", ids: shared.ids, cover: <PlaylistCover ids={shared.ids} radius={12} className="playlist-cover" /> }
+            : id === "hidden"
+              ? { kind: "Скрыто из Моей волны", title: "Не рекомендовать", sub: undefined, ids: hiddenIds, cover: <div className="lib-art playlist-cover hidden-art">⦸</div> }
+              : null;
   if (!view) return <NotFound />;
 
   const ids = view.ids.filter((t) => l.track.has(t));
@@ -574,8 +704,33 @@ export function PlaylistScreen({ id }: { id: string }) {
           <PlayButtons
             ids={ids}
             context={view.title}
-            onMore={() => (user ? openMenu({ kind: "playlist", playlistId: user.id }) : openMenu({ kind: "add", trackIds: ids, title: "Добавить все треки в плейлист" }))}
+            onMore={() => {
+              if (user) return openMenu({ kind: "playlist", playlistId: user.id });
+              const shareTarget = coll
+                ? { param: coll.id.replace(/^c:/, "c_").replace(":", "_"), text: `Подборка «${coll.title}» — ${coll.subtitle}` }
+                : id === "hidden"
+                  ? undefined
+                  : (() => {
+                      const { param, count } = encodePlaylist(view.title, ids);
+                      return { param, text: `Плейлист «${view.title}» · ${count} ${plural(count, "трек", "трека", "треков")}` };
+                    })();
+              openMenu({ kind: "list", title: view.title, ids, share: shareTarget });
+            }}
           />
+        )}
+        {shared && ids.length > 0 && (
+          <button
+            className="link save-shared"
+            onClick={() => {
+              const p = createPlaylist(shared.name || "Плейлист от друга", ids);
+              if (!p) return showToast("Можно создать не больше 40 плейлистов");
+              haptic.success();
+              showToast("Сохранено в «Мою музыку»");
+              go({ name: "playlist", id: `u:${p.id}` });
+            }}
+          >
+            + Сохранить к себе
+          </button>
         )}
         {user && ids.length === 0 && (
           <div className="play-buttons">
@@ -602,6 +757,10 @@ export function PlaylistScreen({ id }: { id: string }) {
           {id === "likes" ? (
             <>
               <b>Здесь будут любимые треки</b>Нажми ♡ у песни — она сохранится в твоём Telegram.
+            </>
+          ) : id === "hidden" ? (
+            <>
+              <b>Ничего не скрыто</b>В Моей волне нажми ⦸, и трек больше не попадётся.
             </>
           ) : (
             <>

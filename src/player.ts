@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { albumOf, artistsLine, library } from "./catalog";
 import { API } from "./catalog";
 import { createFileSource, createPreviewSource, createStreamSource, createYouTubeSource, type Source, type SourceEvents } from "./sources";
+import { isDisliked } from "./dislikes";
 import { pushRecent } from "./history";
 import { trackOfDay, wave } from "./recommend";
 import { storage, tg } from "./telegram";
@@ -148,6 +149,13 @@ export function playTrackIn(ids: number[], id: number, context: string) {
   playList(ids, context, id);
 }
 
+/** Load a list with `id` ready to play (paused) — for links opened from a chat, where autoplay isn't allowed. */
+export function cueTrack(ids: number[], id: number, context: string) {
+  ordered = ids;
+  set({ queue: ids, index: Math.max(0, ids.indexOf(id)), context, origin: null, shuffle: false });
+  start(currentTrack()!, false);
+}
+
 /** Put a track right after the current one (or start it when nothing is queued). */
 export function playNext(id: number) {
   if (!currentTrack()) return playList([id], "Очередь");
@@ -167,9 +175,13 @@ export function toggle() {
   else active.play();
 }
 
+export const WAVE = "Моя волна";
+
 export function next(auto = false) {
   if (!state.queue.length) return;
   let i = state.index + 1;
+  // In Моя волна, tracks marked «Не нравится» are skipped.
+  if (state.context === WAVE) while (i < state.queue.length && isDisliked(state.queue[i]!)) i++;
   if (i >= state.queue.length) {
     if (auto && state.repeat === "off") {
       active?.pause();
@@ -280,7 +292,7 @@ export function recommend() {
   if (!t) return;
   const ids = wave(t.id);
   ordered = ids;
-  set({ queue: ids, index: 0, context: "Моя волна", origin: "pick", shuffle: false });
+  set({ queue: ids, index: 0, context: WAVE, origin: "pick", shuffle: false });
   start(t, false);
 }
 

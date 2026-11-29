@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { albumOf, artistsLine, formatTime, library } from "./catalog";
 import { Cover, Explicit } from "./components";
-import { Down, Heart, Home, Library, Next, Pause, Play, Plus, Prev, Repeat, Search, Shuffle } from "./icons";
+import { Ban, Down, Heart, Home, Library, More, Next, Pause, Play, Plus, Prev, Repeat, Search, Shuffle } from "./icons";
+import { setDisliked } from "./dislikes";
+import { showToast } from "./menus";
 import { toggleLike, useLikes } from "./likes";
-import { currentTrack, cycleRepeat, jumpTo, next, prev, seek, toggle, toggleShuffle, upNext, usePlayer } from "./player";
+import { currentTrack, cycleRepeat, jumpTo, next, prev, seek, toggle, toggleShuffle, upNext, usePlayer, WAVE } from "./player";
 import { back, canGoBack, currentRoute, go, openSheet, switchTab, useRouter, type Tab } from "./router";
 import { AlbumScreen, ArtistScreen, HomeScreen, LibraryScreen, PlaylistScreen, ReleasesScreen, SearchScreen } from "./screens";
 import { closeMenu, menuOpen, openMenu, useMenus } from "./menus";
@@ -154,7 +156,9 @@ function NowPlaying({ open, tones }: { open: boolean; tones: Tones | null }) {
             <span>Играет из</span>
             {p.context || album.title}
           </button>
-          <span style={{ width: 40 }} />
+          <button className="icon-btn" onClick={() => (haptic.tap(), openMenu({ kind: "track", trackId: t.id }))} aria-label="Ещё">
+            <More />
+          </button>
         </div>
 
         {p.source === "youtube" ? (
@@ -171,6 +175,20 @@ function NowPlaying({ open, tones }: { open: boolean; tones: Tones | null }) {
             </div>
             <div className="np-artist ellipsis">{artistsLine(t)}</div>
           </div>
+          {p.context === WAVE && (
+            <button
+              className="icon-btn"
+              aria-label="Не нравится"
+              onClick={() => {
+                haptic.impact();
+                setDisliked(t.id, true);
+                showToast("Больше не будем это предлагать");
+                next();
+              }}
+            >
+              <Ban size={24} />
+            </button>
+          )}
           <button className="icon-btn" onClick={() => (haptic.tap(), openMenu({ kind: "add", trackIds: [t.id] }))} aria-label="Добавить в плейлист">
             <Plus size={26} />
           </button>
