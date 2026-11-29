@@ -16,10 +16,12 @@ import { copyFile, mkdir, readdir, rename, rm, stat } from "node:fs/promises";
 import { basename, extname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { migrate, sql } from "./db";
+import { Storage } from "./storage";
 
 const run = promisify(execFile);
 const MASTERS_DIR = resolve(process.env.MASTERS_DIR ?? "storage/masters");
 const MEDIA_DIR = resolve(process.env.MEDIA_DIR ?? "storage/media");
+const storage = new Storage();
 const AUDIO_EXT = new Set([".flac", ".wav", ".aif", ".aiff", ".mp3", ".m4a", ".alac", ".ogg", ".opus"]);
 const VARIANTS = [
   { kind: "aac256", bitrate: 256_000 },
@@ -86,7 +88,7 @@ async function probe(path: string): Promise<Probe> {
 
 /** Integrated loudness (LUFS) and true peak (dBTP), EBU R128. */
 async function loudness(path: string): Promise<{ lufs: number | null; peak: number | null }> {
-  const { stderr } = await run("ffmpeg", ["-hide_banner", "-nostats", "-i", path, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"], { maxBuffer: 256 << 20 });
+  const { stderr } = await run("ffmpeg", ["-hide_banner", "-nostats", "-i", path, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"], { maxBuffer: 256 << 20, timeout: 10 * 60_000, killSignal: "SIGKILL" });
   const summary = stderr.slice(stderr.lastIndexOf("Summary:"));
   const num = (re: RegExp) => {
     const m = summary.match(re);
@@ -104,7 +106,7 @@ const norm = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
-type CatalogTrack = { id: number; title: string; duration: number; isrc: string | null; album: string };
+type CatalogTrack = { id: number; title: string; artists: string[]; duration: number; isrc: string | null; album: string };
 
 async function match(path: string, p: Probe, all: CatalogTrack[]): Promise<{ how: string; tracks: CatalogTrack[] }> {
   const byId = (id: number) => all.filter((t) => t.id === id);
@@ -119,7 +121,13 @@ async function match(path: string, p: Probe, all: CatalogTrack[]): Promise<{ how
   }
 
   const title = p.tags.title ?? basename(path, extname(path)).replace(/^\d+[\s.\-_]+/, "");
-  const close = all.filter((t) => norm(t.title) === norm(title) && Math.abs(t.duration - p.duration) <= 3);
+  const artistKey = (s: string) => norm(s).replace(/\bguf\b/g, "гуф");
+  const artists = (p.tags.artist ?? "").split(/[,;]/).map(artistKey).filter(Boolean);
+  const close = all.filter((t) => norm(t.title) === norm(title) && Math.abs(t.duration - p.duration) <= 3 &&
+    (!artists.length || t.artists.some((a) => artists.includes(artistKey(a)))));
+  if (!artists.length && new Set(close.map((t) => t.artists.map(artistKey).sort().join(","))).size > 1) {
+    throw new Error("несколько исполнителей с таким названием — добавь тег artist или используй --id");
+  }
   const album = p.tags.album ? close.filter((t) => norm(t.album) === norm(p.tags.album!)) : [];
   return { how: `название «${title}» + длительность`, tracks: album.length ? album : close };
 }
@@ -127,7 +135,7 @@ async function match(path: string, p: Probe, all: CatalogTrack[]): Promise<{ how
 // ───────────── main ─────────────
 
 await migrate();
-const all = await sql<CatalogTrack[]>`select t.id, t.title, t.duration, t.isrc, a.title as album from tracks t join albums a on a.id = t.album_id`;
+const all = await sql<CatalogTrack[]>`select t.id, t.title, t.artists, t.duration, t.isrc, a.title as album from tracks t join albums a on a.id = t.album_id where t.status <> 'blocked'`;
 if (!all.length) {
   console.log("Каталог в базе пуст — сначала pnpm db:catalog");
   process.exit(1);
@@ -135,11 +143,17 @@ if (!all.length) {
 
 let ok = 0;
 const skipped: string[] = [];
+if (Number(process.env.DB_POOL ?? 10) < 2) throw new Error("Ingest requires DB_POOL >= 2");
+// Serialize writes across the CLI and workers, including filesystem changes before DB commit.
+const lock = await sql.reserve();
+await lock`select pg_advisory_lock(217406, 2)`;
+try {
 for (const input of args) {
   for await (const file of walk(resolve(input))) {
     const name = basename(file);
     try {
       const p = await probe(file);
+      if (!Number.isFinite(p.duration) || p.duration < 1 || p.duration > 7200) throw new Error("некорректная длительность (ожидается 1–7200 секунд)");
       const { how, tracks } = await match(file, p, all);
       if (!tracks.length) {
         skipped.push(`${name}: не нашёл в каталоге (title=${p.tags.title ?? "—"}, isrc=${p.tags.isrc ?? p.tags.tsrc ?? "—"}, ${Math.round(p.duration)} с)`);
@@ -160,7 +174,9 @@ for (const input of args) {
       const hash = await sha256(file);
       const dir = `a/${hash.slice(0, 2)}/${hash.slice(0, 16)}`; // relative to MEDIA_DIR
       const masterRel = `${hash.slice(0, 2)}/${hash}${extname(file).toLowerCase()}`;
-      const [known] = await sql<{ n: number }[]>`select count(*)::int as n from track_files where kind = 'master' and sha256 = ${hash}`;
+      const [known] = await sql<{ n: number }[]>`select count(*)::int as n from track_files where kind = 'master' and sha256 = ${hash} and backend = ${storage.backend}`;
+      const keys = [`masters/${masterRel}`, ...VARIANTS.flatMap((v) => [`media/${dir}/${v.kind}.mp4`, `media/${dir}/${v.kind}.m3u8`])];
+      const complete = known?.n && (await Promise.all(keys.map((k) => storage.exists(k)))).every(Boolean);
 
       const lossy = !["flac", "pcm_s16le", "pcm_s24le", "pcm_s32le", "alac", "pcm_s16be", "pcm_s24be"].includes(p.codec);
       if (lossy) console.log(`  ! ${name}: исходник сжатый (${p.codec}${p.bitrate ? ` ${Math.round(p.bitrate / 1000)} кбит/с` : ""}) — для лучшего качества нужен FLAC/WAV`);
@@ -168,7 +184,7 @@ for (const input of args) {
       let lufs: number | null = null;
       let peak: number | null = null;
       const sizes: Record<string, number> = {};
-      if (!known?.n || force) {
+      if (!complete || force) {
         // Master: kept as delivered, never served.
         await mkdir(join(MASTERS_DIR, hash.slice(0, 2)), { recursive: true });
         await copyFile(file, join(MASTERS_DIR, masterRel));
@@ -186,31 +202,38 @@ for (const input of args) {
             ...["-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod", "-hls_segment_type", "fmp4", "-hls_flags", "single_file"],
             ...["-hls_segment_filename", join(tmp, `${v.kind}.mp4`), join(tmp, `${v.kind}.m3u8`)],
           );
-        await run("ffmpeg", ff, { maxBuffer: 64 << 20 });
+        await run("ffmpeg", ff, { maxBuffer: 64 << 20, timeout: 10 * 60_000, killSignal: "SIGKILL" });
         await rm(out, { recursive: true, force: true });
         await mkdir(join(out, ".."), { recursive: true });
         await rename(tmp, out);
         for (const v of VARIANTS) sizes[v.kind] = (await stat(join(out, `${v.kind}.mp4`))).size;
+        // A recording becomes ready only after every object is durable in the chosen backend.
+        await storage.putFile(`masters/${masterRel}`, join(MASTERS_DIR, masterRel));
+        for (const v of VARIANTS) {
+          await storage.putFile(`media/${dir}/${v.kind}.mp4`, join(out, `${v.kind}.mp4`), "audio/mp4");
+          await storage.putFile(`media/${dir}/${v.kind}.m3u8`, join(out, `${v.kind}.m3u8`), "application/vnd.apple.mpegurl");
+        }
       } else {
         const [prev] = await sql<{ loudness_lufs: number | null; true_peak_db: number | null }[]>`
-          select t.loudness_lufs, t.true_peak_db from track_files f join tracks t on t.id = f.track_id where f.kind = 'master' and f.sha256 = ${hash} limit 1`;
+          select t.loudness_lufs, t.true_peak_db from track_files f join tracks t on t.id = f.track_id where f.kind = 'master' and f.sha256 = ${hash} and f.backend = ${storage.backend} limit 1`;
         lufs = prev?.loudness_lufs ?? null;
         peak = prev?.true_peak_db ?? null;
-        for (const v of VARIANTS) sizes[v.kind] = (await stat(join(MEDIA_DIR, dir, `${v.kind}.mp4`))).size;
+        const existing = await sql<{ kind: string; bytes: number }[]>`select kind, bytes from track_files where track_id = (select track_id from track_files where kind = 'master' and sha256 = ${hash} and backend = ${storage.backend} limit 1)`;
+        for (const v of VARIANTS) sizes[v.kind] = existing.find((f) => f.kind === v.kind)!.bytes;
       }
       const masterSize = (await stat(file)).size;
 
       await sql.begin(async (tx) => {
         for (const t of tracks) {
           await tx`
-            insert into track_files (track_id, kind, path, bytes, bitrate, codec, sha256)
-            values (${t.id}, 'master', ${masterRel}, ${masterSize}, ${p.bitrate}, ${p.codec}, ${hash})
-            on conflict (track_id, kind) do update set path = excluded.path, bytes = excluded.bytes, bitrate = excluded.bitrate, codec = excluded.codec, sha256 = excluded.sha256, created_at = now()`;
+            insert into track_files (track_id, kind, path, bytes, bitrate, codec, sha256, backend)
+            values (${t.id}, 'master', ${masterRel}, ${masterSize}, ${p.bitrate}, ${p.codec}, ${hash}, ${storage.backend})
+            on conflict (track_id, kind) do update set path = excluded.path, bytes = excluded.bytes, bitrate = excluded.bitrate, codec = excluded.codec, sha256 = excluded.sha256, backend = excluded.backend, created_at = now()`;
           for (const v of VARIANTS)
             await tx`
-              insert into track_files (track_id, kind, path, bytes, bitrate, codec)
-              values (${t.id}, ${v.kind}, ${`${dir}/${v.kind}`}, ${sizes[v.kind]!}, ${v.bitrate}, 'aac')
-              on conflict (track_id, kind) do update set path = excluded.path, bytes = excluded.bytes, bitrate = excluded.bitrate, codec = excluded.codec, created_at = now()`;
+              insert into track_files (track_id, kind, path, bytes, bitrate, codec, backend)
+              values (${t.id}, ${v.kind}, ${`${dir}/${v.kind}`}, ${sizes[v.kind]!}, ${v.bitrate}, 'aac', ${storage.backend})
+              on conflict (track_id, kind) do update set path = excluded.path, bytes = excluded.bytes, bitrate = excluded.bitrate, codec = excluded.codec, backend = excluded.backend, created_at = now()`;
           await tx`
             update tracks set status = 'ready', loudness_lufs = ${lufs}, true_peak_db = ${peak}, audio_duration = ${p.duration}, ingested_at = now()
             where id = ${t.id} and status <> 'blocked'`;
@@ -218,10 +241,18 @@ for (const input of args) {
       });
       ok++;
       console.log(`✓ ${name} → ${label} (${how}; ${lufs ?? "?"} LUFS)`);
+      if (storage.backend === "s3" && process.env.KEEP_LOCAL_AUDIO !== "1") {
+        await rm(join(MASTERS_DIR, masterRel), { force: true });
+        await rm(join(MEDIA_DIR, dir), { recursive: true, force: true });
+      }
     } catch (e) {
       skipped.push(`${name}: ошибка — ${(e as Error).message.split("\n")[0]}`);
     }
   }
+}
+} finally {
+  await lock`select pg_advisory_unlock(217406, 2)`;
+  lock.release();
 }
 
 if (skipped.length) {
@@ -231,3 +262,4 @@ if (skipped.length) {
 const [n] = await sql<{ ready: number; total: number }[]>`select count(*) filter (where status = 'ready')::int as ready, count(*)::int as total from tracks`;
 console.log(`\n${dryRun ? "Сопоставлено" : "Добавлено"} ${ok}. В каталоге с полной версией: ${n!.ready} из ${n!.total}.`);
 await sql.end();
+if (skipped.length) process.exitCode = 1;

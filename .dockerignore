@@ -7,3 +7,5 @@ storage
 .wrangler
 data/youtube-cache.json
 data/youtube-channels.json
+public/audio
+tests

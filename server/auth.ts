@@ -2,7 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export type TgUser = { id: number; first_name?: string; username?: string; language_code?: string };
 
-const MAX_AGE = 7 * 24 * 3600; // initData of an open app lives as long as the app; refuse very old ones
+const MAX_AGE = 24 * 3600;
 
 /**
  * Verify Telegram.WebApp.initData (https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app).
@@ -10,8 +10,9 @@ const MAX_AGE = 7 * 24 * 3600; // initData of an open app lives as long as the a
  */
 export function verifyInitData(initData: string, botToken: string, now = Date.now() / 1000): TgUser | null {
   const params = new URLSearchParams(initData);
+  if (initData.length > 16384 || [...new Set(params.keys())].some((k) => params.getAll(k).length !== 1)) return null;
   const hash = params.get("hash");
-  if (!hash) return null;
+  if (!hash || !/^[a-f0-9]{64}$/i.test(hash)) return null;
   params.delete("hash");
   const check = [...params.entries()]
     .map(([k, v]) => `${k}=${v}`)
@@ -22,10 +23,10 @@ export function verifyInitData(initData: string, botToken: string, now = Date.no
   const got = Buffer.from(hash, "hex");
   if (got.length !== expected.length || !timingSafeEqual(got, expected)) return null;
   const authDate = Number(params.get("auth_date"));
-  if (!authDate || now - authDate > MAX_AGE) return null;
+  if (!Number.isSafeInteger(authDate) || authDate <= 0 || authDate > now + 60 || now - authDate > MAX_AGE) return null;
   try {
     const user = JSON.parse(params.get("user") ?? "null") as TgUser | null;
-    return user && Number.isSafeInteger(user.id) ? user : null;
+    return user && Number.isSafeInteger(user.id) && user.id > 0 ? user : null;
   } catch {
     return null;
   }
@@ -43,14 +44,15 @@ export function signToken(payload: Record<string, unknown>, secret: string, ttlS
 }
 
 export function readToken<T extends Record<string, unknown>>(token: string | undefined, secret: string): T | null {
-  if (!token) return null;
-  const [body, sig] = token.split(".");
+  if (typeof token !== "string" || !token) return null;
+  const [body, sig, extra] = token.split(".");
+  if (extra !== undefined || token.length > 4096) return null;
   if (!body || !sig) return null;
   const expected = b64url(createHmac("sha256", secret).update(body).digest()).slice(0, 32);
-  if (sig.length !== expected.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+  if (Buffer.byteLength(sig) !== Buffer.byteLength(expected) || !timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
   try {
     const data = JSON.parse(Buffer.from(body, "base64url").toString()) as T & { exp: number };
-    return data.exp > Date.now() / 1000 ? data : null;
+    return Number.isFinite(data.exp) && data.exp > Date.now() / 1000 ? data : null;
   } catch {
     return null;
   }

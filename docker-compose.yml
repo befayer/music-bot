@@ -1,5 +1,28 @@
-# Everything on one server:  docker compose up -d --build
-# Settings come from .env (see .env.example). Data lives in ./storage and the pgdata volume.
+# Use --env-file .env.production. Only Caddy is public; database binds to loopback.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+x-runtime: &runtime
+  NODE_ENV: ${NODE_ENV:-production}
+  DATABASE_URL: postgres://music:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/music
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+  APP_URL: ${APP_URL:-}
+  STREAM_SECRET: ${STREAM_SECRET:?set STREAM_SECRET}
+  MEDIA_SECRET: ${MEDIA_SECRET:?set MEDIA_SECRET}
+  ACCESS_MODE: ${ACCESS_MODE:-allowlist}
+  ALLOWED_USERS: ${ALLOWED_USERS:-}
+  ALLOW_ANON: ${ALLOW_ANON:-0}
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-s3}
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_REGION: ${S3_REGION:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-1}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+  KEEP_LOCAL_AUDIO: ${KEEP_LOCAL_AUDIO:-0}
+  IMPORT_DIR: /srv/import
+
 services:
   db:
     image: postgres:17-alpine
@@ -7,7 +30,7 @@ services:
     environment:
       POSTGRES_DB: music
       POSTGRES_USER: music
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -15,24 +38,78 @@ services:
       interval: 5s
       retries: 20
     ports:
-      - "127.0.0.1:${DB_PORT:-5432}:5432" # for pnpm scripts on the host only, not exposed outside
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    logging: *logging
+    mem_limit: 1g
 
   api:
+    image: ${COMPOSE_PROJECT_NAME:-music-bot}-api:local
     build: { context: ., target: api }
+    init: true
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
     environment:
-      DATABASE_URL: postgres://music:${POSTGRES_PASSWORD}@db:5432/music
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
-      STREAM_SECRET: ${STREAM_SECRET:?set STREAM_SECRET in .env}
-      MEDIA_SECRET: ${MEDIA_SECRET:?set MEDIA_SECRET in .env}
-      ALLOW_ANON: ${ALLOW_ANON:-0}
-      ALLOWED_USERS: ${ALLOWED_USERS:-}
+      <<: *runtime
+      AWS_ACCESS_KEY_ID: ${API_S3_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${API_S3_SECRET_ACCESS_KEY:-}
     volumes:
-      - ./storage/media:/srv/media
-      - ./storage/masters:/srv/masters
+      - ./storage/media:/srv/media:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 30s
+    logging: *logging
+    mem_limit: 512m
+
+  worker:
+    image: ${COMPOSE_PROJECT_NAME:-music-bot}-api:local
+    build: { context: ., target: api }
+    init: true
+    command: ["node", "--import", "tsx", "server/worker.ts"]
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment: *runtime
+    volumes:
       - ./storage/import:/srv/import:ro
+      - ./storage/masters:/srv/masters
+      - ./storage/media:/srv/media
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(Date.now()-require('fs').statSync('/tmp/music-worker-heartbeat').mtimeMs<60000?0:1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: *logging
+    cpus: 1.0
+    mem_limit: 1g
+    stop_grace_period: 30s
+
+  backup:
+    profiles: ["tools"]
+    image: ${COMPOSE_PROJECT_NAME:-music-bot}-api:local
+    user: "0:0" # scheduled dumps are owned by root and mode 0600
+    environment:
+      STORAGE_BACKEND: s3
+      S3_ENDPOINT: ${BACKUP_S3_ENDPOINT:-}
+      S3_REGION: ${BACKUP_S3_REGION:-}
+      S3_BUCKET: ${BACKUP_S3_BUCKET:-}
+      S3_FORCE_PATH_STYLE: ${BACKUP_S3_FORCE_PATH_STYLE:-1}
+      AWS_ACCESS_KEY_ID: ${BACKUP_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${BACKUP_SECRET_ACCESS_KEY:-}
+      DATABASE_URL: postgres://music:${POSTGRES_PASSWORD}@db:5432/music
+      SOURCE_S3_ENDPOINT: ${S3_ENDPOINT:-}
+      SOURCE_S3_REGION: ${S3_REGION:-}
+      SOURCE_S3_BUCKET: ${S3_BUCKET:-}
+      SOURCE_S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-1}
+      SOURCE_ACCESS_KEY_ID: ${BACKUP_SOURCE_ACCESS_KEY_ID:-}
+      SOURCE_SECRET_ACCESS_KEY: ${BACKUP_SOURCE_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ./storage/backups:/srv/backups
+    logging: *logging
 
   web:
     build: { context: ., target: web }
@@ -41,13 +118,17 @@ services:
       MEDIA_SECRET: ${MEDIA_SECRET}
     volumes:
       - ./storage/media:/srv/media:ro
+    logging: *logging
+    mem_limit: 128m
 
   caddy:
-    image: caddy:2.8-alpine
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
-    depends_on: [api, web]
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_started }
     environment:
-      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env, e.g. music.example.ru}
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS}
     ports:
       - "${HTTP_PORT:-80}:80"
       - "${HTTPS_PORT:-443}:443"
@@ -56,6 +137,8 @@ services:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    logging: *logging
+    mem_limit: 128m
 
 volumes:
   pgdata:

@@ -1,0 +1,31 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - run: corepack enable && corepack prepare pnpm@9.15.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm test && pnpm build
+      - run: pnpm audit --prod --audit-level high
+      - run: docker build --target api -t music-api-check . && docker build --target web -t music-web-check .
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: docker compose -p music-readiness -f deploy/compose.test.yml up -d --wait
+      - run: node --import tsx tests/server.integration.ts
+        env:
+          RUN_INTEGRATION: '1'
+          DATABASE_URL: postgres://music:integration-only-password@127.0.0.1:55435/music_test
+          S3_ENDPOINT: http://127.0.0.1:19000
+          S3_REGION: us-east-1
+          S3_BUCKET: music-test
+          AWS_ACCESS_KEY_ID: integration
+          AWS_SECRET_ACCESS_KEY: integration
+      - if: always()
+        run: docker compose -p music-readiness -f deploy/compose.test.yml down

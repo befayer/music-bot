@@ -8,8 +8,9 @@ Mini app для бота [@befayer_music_bot](https://t.me/befayer_music_bot): �
 - **Звук** — загруженный аудиофайл со статического хостинга (AAC 256); либо полная версия со своего сервера
   (HLS, AAC 256/128), если он настроен; иначе полная версия с YouTube
   (если найдена) или 30-секундный фрагмент Deezer. Источники — в `src/sources.ts`.
-- **Сервер** — Docker Compose: PostgreSQL, API на Node, nginx, Caddy с HTTPS. Установка, загрузка треков и что нужно
-  сначала — [docs/server.md](docs/server.md); формат хранения — [docs/audio-storage.md](docs/audio-storage.md).
+- **Сервер** — Docker Compose: PostgreSQL, API, очередь обработки, закрытое S3-хранилище и отдельные резервные копии.
+  Установка и эксплуатация — [docs/server.md](docs/server.md), покупки и бюджет — [docs/deployment-budget.md](docs/deployment-budget.md).
+  Формат аудио — [docs/audio-storage.md](docs/audio-storage.md).
 
 Ограничения YouTube: плеер должен быть виден (не меньше 200×200), поэтому при полной версии над мини-плеером
 показывается видео; на телефоне звук останавливается, когда Telegram свёрнут или экран заблокирован.

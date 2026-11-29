@@ -56,8 +56,9 @@ export function HomeScreen() {
   const fullTracks = useMemo(() => {
     const seen = new Set<string>();
     return l.tracks.filter((t) => {
-      if (!t.audioUrl || seen.has(t.audioUrl)) return false;
-      seen.add(t.audioUrl);
+      const key = t.audioUrl ?? (t.audio ? `${t.title}|${t.artists.join(",")}` : null);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
       return true;
     });
   }, [l]);

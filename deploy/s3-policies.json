@@ -1,0 +1,28 @@
+{
+  "api": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {"Effect":"Allow","Action":["s3:ListBucket"],"Resource":"arn:aws:s3:::MUSIC_BUCKET"},
+      {"Effect":"Allow","Action":["s3:GetObject"],"Resource":"arn:aws:s3:::MUSIC_BUCKET/media/*"}
+    ]
+  },
+  "worker": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {"Effect":"Allow","Action":["s3:ListBucket"],"Resource":"arn:aws:s3:::MUSIC_BUCKET"},
+      {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":["arn:aws:s3:::MUSIC_BUCKET/media/*","arn:aws:s3:::MUSIC_BUCKET/masters/*"]}
+    ]
+  },
+  "backup": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::BACKUP_BUCKET/backups/*"}
+    ]
+  },
+  "backupSource": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {"Effect":"Allow","Action":["s3:GetObject"],"Resource":"arn:aws:s3:::MUSIC_BUCKET/masters/*"}
+    ]
+  }
+}

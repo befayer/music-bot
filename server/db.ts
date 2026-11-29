@@ -11,20 +11,23 @@ export const sql = postgres(url, {
   // bigint ids fit in JS numbers (Deezer and Telegram ids < 2^53)
   types: { bigint: { to: 20, from: [20], serialize: (x: number) => String(x), parse: (x: string) => Number(x) } },
   transform: { undefined: null },
+  connect_timeout: 10,
+  idle_timeout: 30,
 });
 
 /** Apply server/migrations/*.sql that haven't run yet, in name order. */
 export async function migrate() {
-  await sql`create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())`;
   const dir = join(import.meta.dirname, "migrations");
-  const done = new Set((await sql<{ name: string }[]>`select name from _migrations`).map((r) => r.name));
-  for (const name of (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort()) {
-    if (done.has(name)) continue;
-    const text = await readFile(join(dir, name), "utf8");
-    await sql.begin(async (tx) => {
+  const names = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
+  await sql.begin(async (tx) => {
+    await tx`select pg_advisory_xact_lock(217406, 1)`;
+    await tx`create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())`;
+    for (const name of names) {
+      if ((await tx`select name from _migrations where name = ${name}`).length) continue;
+      const text = await readFile(join(dir, name), "utf8");
       await tx.unsafe(text);
       await tx`insert into _migrations (name) values (${name})`;
-    });
-    console.log(`migration ${name} applied`);
-  }
+      console.log(`migration ${name} applied`);
+    }
+  });
 }

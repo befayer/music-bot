@@ -135,7 +135,7 @@ export function playTrackIn(ids: number[], id: number, context: string) {
 
 export function toggle() {
   if (!active || !currentTrack()) return;
-  if (state.error) return start(currentTrack()!, true);
+  if (state.error) return start(currentTrack()!, true, undefined, state.position);
   if (state.playing) active.pause();
   else active.play();
 }

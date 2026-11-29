@@ -13,12 +13,18 @@
     "release": "sh scripts/deploy.sh",
     "server": "tsx watch --env-file-if-exists=.env server/main.ts",
     "db:catalog": "tsx --env-file-if-exists=.env server/import-catalog.ts",
-    "ingest": "tsx --env-file-if-exists=.env server/ingest.ts"
+    "ingest": "tsx --env-file-if-exists=.env server/ingest.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "enqueue": "tsx --env-file-if-exists=.env server/enqueue.ts",
+    "worker": "tsx --env-file-if-exists=.env server/worker.ts",
+    "check:server": "tsx --env-file-if-exists=.env.production server/check-config.ts"
   },
   "dependencies": {
-    "@hono/node-server": "1.14.4",
-    "hls.js": "1.6.5",
-    "hono": "4.7.10",
+    "@aws-sdk/client-s3": "3.1179.0",
+    "@aws-sdk/s3-request-presigner": "3.1179.0",
+    "@hono/node-server": "2.1.11",
+    "hls.js": "1.7.4",
+    "hono": "4.13.23",
     "postgres": "3.4.7",
     "react": "18.3.1",
     "react-dom": "18.3.1"

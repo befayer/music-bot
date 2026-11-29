@@ -140,7 +140,7 @@ export function createPreviewSource(audio: HTMLAudioElement, on: SourceEvents): 
           if (my !== token) return;
           if (!url) return on.loading(false), on.error("unavailable");
           audio.src = url;
-          if (startAt) audio.addEventListener("loadedmetadata", () => (audio.currentTime = startAt), { once: true });
+          if (startAt) audio.addEventListener("loadedmetadata", () => { if (my === token) audio.currentTime = startAt; }, { once: true });
           if (autoplay) audio.play().catch(() => on.playing(false));
           else on.loading(false);
         })
@@ -177,6 +177,7 @@ export function createStreamSource(audio: HTMLAudioElement, on: SourceEvents, op
   };
   addEventListener("pagehide", () => flush());
   document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush());
+  setInterval(() => mine && play && flush(), 15000);
 
   audio.addEventListener("timeupdate", () => {
     if (!mine || !play) return;
@@ -187,7 +188,7 @@ export function createStreamSource(audio: HTMLAudioElement, on: SourceEvents, op
   const real = () => mine && audio.src !== SILENCE;
   audio.addEventListener("timeupdate", () => real() && on.time(audio.currentTime, Number.isFinite(audio.duration) ? audio.duration : 0));
   audio.addEventListener("playing", () => real() && (on.loading(false), on.playing(true)));
-  audio.addEventListener("pause", () => mine && on.playing(false));
+  audio.addEventListener("pause", () => mine && (flush(), on.playing(false)));
   audio.addEventListener("waiting", () => real() && on.loading(true));
   audio.addEventListener("ended", () => real() && (flush(true), on.ended()));
   audio.addEventListener("error", () => real() && !hls && !!audio.src && (on.loading(false), on.error("network")));
@@ -228,7 +229,7 @@ export function createStreamSource(audio: HTMLAudioElement, on: SourceEvents, op
           const url = new URL(r.url, location.href).href;
           if (native) {
             audio.src = url;
-            if (startAt) audio.addEventListener("loadedmetadata", () => (audio.currentTime = startAt), { once: true });
+            if (startAt) audio.addEventListener("loadedmetadata", () => { if (my === token) audio.currentTime = startAt; }, { once: true });
           } else {
             const { default: Hls } = await import("hls.js");
             if (my !== token) return;

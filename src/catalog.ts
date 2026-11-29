@@ -12,12 +12,16 @@ let lib: Library | null = null;
 export const API = `${import.meta.env.BASE_URL}api`;
 
 async function fetchCatalog(): Promise<Catalog> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
   try {
-    const res = await fetch(`${API}/catalog`, { cache: "no-cache" });
+    const res = await fetch(`${API}/catalog`, { cache: "no-cache", signal: controller.signal });
     if (res.ok && res.headers.get("content-type")?.includes("json")) return (await res.json()) as Catalog;
-  } catch {
+    if (import.meta.env.VITE_SERVER_MODE === "1") throw new Error(`catalog API: ${res.status}`);
+  } catch (e) {
+    if (import.meta.env.VITE_SERVER_MODE === "1") throw e;
     /* no API here */
-  }
+  } finally { clearTimeout(timer); }
   const res = await fetch(`${import.meta.env.BASE_URL}catalog.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`catalog: ${res.status}`);
   return (await res.json()) as Catalog;

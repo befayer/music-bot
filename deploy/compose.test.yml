@@ -1,0 +1,21 @@
+# Disposable integration services. Run with a separate project name.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: music
+      POSTGRES_PASSWORD: integration-only-password
+      POSTGRES_DB: music_test
+    ports: ["127.0.0.1:${TEST_DB_PORT:-55435}:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U music -d music_test"]
+      interval: 2s
+      retries: 30
+  s3:
+    image: motoserver/moto@sha256:344e076f31ad1f5ff1ec4492f741e7d42911d1c7a1ef9b1590f56c340b968513
+    ports: ["127.0.0.1:${TEST_S3_PORT:-19000}:5000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',5000),2).close()"]
+      interval: 2s
+      retries: 30

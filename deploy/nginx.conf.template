@@ -3,6 +3,10 @@ server {
     listen 80;
     root /usr/share/nginx/html;
     server_tokens off;
+    # The server build never exposes the public demo's audio or catalog fallback.
+    location ^~ /audio/ { return 404; }
+    location = /catalog.json { return 404; }
+    location ~ /\. { deny all; }
 
     # Audio: only with a link signed by the API (server/auth.ts → mediaUrl), valid for a few hours.
     location /media/ {
@@ -13,7 +17,7 @@ server {
 
         alias /srv/media/;
         types { audio/mp4 mp4; }
-        add_header Cache-Control "private, max-age=43200" always;
+        add_header Cache-Control "private, max-age=3600" always;
         add_header Access-Control-Allow-Origin "*" always;
     }
 

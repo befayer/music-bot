@@ -1,0 +1,9 @@
+[Unit]
+Description=Music database backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/music-bot
+ExecStart=/bin/sh /opt/music-bot/deploy/backup.sh

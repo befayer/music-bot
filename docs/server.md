@@ -1,135 +1,141 @@
-# Свой сервер: полные треки
+# Развёртывание Music
 
-Всё запускается на одном сервере командой `docker compose up -d --build`:
+Подготовлена схема: Caddy (HTTPS) → API и интерфейс; PostgreSQL; отдельный обработчик загрузок; закрытое S3-хранилище; отдельный бакет резервных копий. Доступ к полным трекам проверяется по Telegram initData. Аудио передаётся из S3 по временной ссылке, минуя VPS. Оригиналы наружу не выдаются.
 
-| Контейнер | Что делает |
-|---|---|
-| `caddy` | HTTPS (сертификат Let's Encrypt — автоматически), раздаёт запросы: `/api/*` → api, остальное → web |
-| `web` | nginx: само приложение и аудиофайлы `/media/*` — только по подписанной ссылке (`secure_link`) |
-| `api` | Node: каталог, проверка пользователя Telegram, выдача ссылок на треки, учёт прослушиваний; внутри есть ffmpeg для загрузки треков |
-| `db` | PostgreSQL 17: каталог, файлы треков, пользователи, прослушивания |
+## Что купить
 
-Данные на диске сервера:
+- VPS: Linux x86_64 или ARM64, **2 vCPU, 4 ГБ RAM, 45–80 ГБ SSD/NVMe**, публичный IPv4, SSH, Docker Compose v2.24+. Рекомендуемая ОС: Ubuntu 24.04 LTS или Debian 12. На диске VPS — база, контейнеры и временные файлы импорта; сам каталог аудио хранится в S3.
+- Домен или поддомен существующего домена. DNS A указывает на IPv4 VPS. Сертификат HTTPS выдаёт Caddy автоматически; отдельно покупать SSL не нужно.
+- **Два приватных S3-бакета**: основной для оригиналов и аудио, второй для дампов базы и резервных копий оригиналов. Для независимой копии лучше использовать другой аккаунт/провайдера. Основному бакету нужен стандартный класс с быстрым доступом.
+- Четыре ключа с ограниченными правами: API читает подготовленное аудио; worker читает/записывает оригиналы и аудио; backup читает оригиналы в основном бакете; отдельный ключ пишет/читает резервный бакет. Примеры IAM-политик — `deploy/s3-policies.json`; заменить MUSIC_BUCKET/BACKUP_BUCKET. У провайдера без IAM-политик выбрать ближайшие права и отдельно проверить их ограничения.
 
-```
-storage/import/    ← сюда кладёшь новые треки (FLAC/WAV/MP3…)
-storage/masters/   ← оригиналы как есть, наружу не отдаются
-storage/media/     ← HLS для плеера: AAC 256 + 128 кбит/с
-```
+Для 1000 песен: примерно 30 ГБ FLAC + 12 ГБ AAC 256/128 в основном бакете, ещё 30 ГБ оригиналов в резервном. Точные размеры зависят от длительности и качества. Входящие файлы передавать партиями, которые помещаются на диск VPS; после успешного импорта их можно убрать из `storage/import`.
 
-Схема хранения и почему так — в [audio-storage.md](audio-storage.md).
+Актуальные примеры цен и расчёт трафика — [deployment-budget.md](deployment-budget.md). Это инфраструктура, без стоимости получения записей и прав на их использование.
 
-## Что нужно сначала
+## Настройка S3
 
-1. **Сервер (VPS) в России** — Timeweb Cloud, Selectel или VK Cloud. Ubuntu 24.04, 2 ядра, 4 ГБ памяти,
-   диск 80–100 ГБ, безлимитный трафик или хотя бы 1 ТБ. Около 500–1000 ₽ в месяц.
-2. **Домен** — например `music-что-то.ru` (reg.ru, nic.ru, около 200 ₽ в год). В настройках DNS — запись `A`
-   на IP сервера. Можно поддомен уже существующего домена.
-3. **Docker на сервере:** `curl -fsSL https://get.docker.com | sh`.
-4. **Файлы треков.** Лучше FLAC или WAV; MP3 320 тоже примется, но из сжатого хорошего качества уже не получить.
-   Чтобы трек сам нашёл своё место в каталоге, нужны теги: название (и желательно альбом) или ISRC.
-   Если тегов нет — в начале имени файла можно поставить id трека Deezer: `4159509402 - Если я буду танцевать.flac`.
-5. **Права на треки.** Бот публичный: всё, что лежит на сервере, услышит любой, кто его откроет. Пока нет договора
-   с правообладателем, оставь полные треки только себе — `ALLOWED_USERS=<твой id в Telegram>`, остальные услышат фрагмент.
+1. Создать оба бакета **приватными**. Не включать публичный доступ и статический сайт на бакете.
+2. Записать endpoint, регион, имя бакета и ключи в `.env.production` по шаблону `.env.production.example`. Поддерживаются S3-совместимые сервисы, включая Timeweb, Selectel и R2; особенности конкретного провайдера проверяются smoke-тестом после подключения.
+3. Настроить CORS основного бакета по `deploy/s3-cors.json`, заменив origin на фактический адрес приложения. Разрешены GET/HEAD, Range и заголовки ответа для перемотки. CORS не делает бакет публичным.
+4. Включить версионирование оригиналов и резервных копий, если оно поддерживается. Политика удаления дампов базы может хранить 30 дней объектов с префиксом `backups/music-`; **не применять это автоудаление к `backups/masters/`**. Версии объектов также занимают платное место.
+5. Если endpoint требует виртуальную адресацию бакетов, поставить `S3_FORCE_PATH_STYLE=0`; по умолчанию используется path-style. Рабочий HTTPS endpoint должен быть доступен из сетей слушателей, поскольку подписанные ссылки ведут непосредственно к нему.
 
-## Установка
+CDN не является обязательным сервисом для первого запуска: S3 уже раздаёт файлы напрямую. При добавлении CDN надо сохранить закрытый origin, проверку ссылок, Range и CORS; простая замена домена в подписанной S3-ссылке нарушит её подпись.
 
-На сервере:
+## Подготовка конфигурации
 
-```bash
-git clone https://github.com/befayer/music-bot.git && cd music-bot
-cp .env.example .env
-nano .env
+В локальной копии проекта можно создать новый конфиг:
+
+```sh
+pnpm exec tsx scripts/init-server.ts music.example.ru 123456789
 ```
 
-В `.env` заполнить:
+Заменить домен и свой Telegram ID. Скрипт создаёт `.env.production` с правами 0600 и тремя независимыми случайными секретами; существующий файл не перезаписывает. Вписать токен бота и S3-ключи. Все секреты хранятся в этом файле, в git и образ они не попадают.
 
-- `TELEGRAM_BOT_TOKEN` — токен бота;
-- `SITE_ADDRESS` — домен, например `music.example.ru`;
-- `POSTGRES_PASSWORD`, `STREAM_SECRET`, `MEDIA_SECRET` — случайные строки, по одной на каждую:
-  `openssl rand -hex 32`;
-- `ALLOWED_USERS` — свой id в Telegram (узнать: @userinfobot), пока прав на треки нет.
+По умолчанию `ACCESS_MODE=allowlist`, `ALLOWED_USERS=<твой ID>`, `ALLOW_ANON=0`. Для доступа всех проверенных пользователей Telegram явно поставить `ACCESS_MODE=public` и очистить `ALLOWED_USERS`. В production анонимный доступ запрещён; нужны HTTPS, S3 и разные секреты длиной от 32 символов.
 
-Запуск и каталог:
+## Установка на VPS
 
-```bash
-docker compose up -d --build
-docker compose exec api node --import tsx server/import-catalog.ts
+Установить Docker Engine и Compose по официальной инструкции: https://docs.docker.com/engine/install/ubuntu/ . Открыть входящие TCP 22, 80, 443; UDP 443 необязателен. Базу и API наружу не открывать. SSH настроить по ключу.
+
+```sh
+sudo mkdir -p /opt/music-bot
+sudo chown "$USER" /opt/music-bot
+git clone https://github.com/befayer/music-bot.git /opt/music-bot
+cd /opt/music-bot
+mkdir -p storage/import storage/masters storage/media storage/backups
+sudo chown -R 1000:1000 storage/import storage/masters storage/media
+sudo chmod 750 storage/import storage/masters storage/media
 ```
 
-Проверка: `https://<домен>/api/health` отвечает `{"ok":true}`, а `https://<домен>/` открывает приложение.
+Передать подготовленный `.env.production` на сервер по SSH/SCP и поставить `chmod 600 .env.production`. Docker должен иметь доступ к папке проекта. Node-процессы внутри контейнеров работают под пользователем node (uid 1000); поэтому права каталогов выше обязательны. Директория входящих файлов должна быть читаема uid 1000.
 
-## Загрузка треков
-
-С компьютера на сервер:
-
-```bash
-rsync -av --progress ~/Music/Баста/ root@<IP-сервера>:music-bot/storage/import/
+```sh
+docker compose --env-file .env.production build
+docker compose --env-file .env.production run --rm --no-deps api node --import tsx server/check-config.ts --storage
+docker compose --env-file .env.production up -d --wait
+docker compose --env-file .env.production exec -T api node --import tsx server/import-catalog.ts
+docker compose --env-file .env.production exec -T api node --import tsx server/smoke.ts https://music.example.ru/
 ```
 
-На сервере — сначала посмотреть, что с чем сопоставится, ничего не меняя:
+DNS должен быть настроен до запуска Caddy. Первая команда строит серверную версию интерфейса: в ней отсутствуют публичные аудиофайлы и запасной `catalog.json`; при сбое API приложение показывает ошибку загрузки. Внешние подключения к PostgreSQL не нужны; порт базы привязан к 127.0.0.1.
 
-```bash
-docker compose exec api node --import tsx server/ingest.ts /srv/import --dry-run
+Проверки: `/api/live` — работает процесс; `/api/health` — доступны база и бакет. Включить внешний мониторинг `/api/health` с уведомлением о сбоях. Проверять `docker compose --env-file .env.production ps` и логи API/worker. Контейнеры имеют проверки состояния, перезапуск и ограничение размера логов.
+
+## Загрузка файлов
+
+Скопировать FLAC/WAV/MP3 в `/opt/music-bot/storage/import/`. Оригиналы могут иметь теги title/artist/album/ISRC. Для явного сопоставления использовать `--id` или id Deezer в начале имени файла; id из других сервисов не взаимозаменяемы.
+
+```sh
+# Сначала проверить сопоставление, не загружая файлы:
+docker compose --env-file .env.production run --rm --no-deps -v "$PWD/storage/import:/srv/import:ro" worker node --import tsx server/ingest.ts /srv/import --dry-run
+
+# Поставить файлы в сохраняемую очередь:
+docker compose --env-file .env.production exec -T worker node --import tsx server/enqueue.ts /srv/import
+
+# Состояние очереди и причины ошибок:
+docker compose --env-file .env.production exec -T worker node --import tsx server/jobs.ts
+
+# Повторить исправленное задание из failed:
+docker compose --env-file .env.production exec -T worker node --import tsx server/jobs.ts retry 42
 ```
 
-Потом загрузить по-настоящему:
+Worker измеряет громкость, готовит AAC 256/128 в HLS, сохраняет оригинал и обе версии в S3 и только после успешной загрузки помечает трек готовым. Совпадающие файлы хранятся один раз; при сопоставлении по названию учитывается исполнитель. Недоступные/заблокированные записи не подменяются автоматически.
 
-```bash
-docker compose exec api node --import tsx server/ingest.ts /srv/import
+Выполняется один импорт за раз, чтобы кодирование не вытесняло API. Ошибки повторяются до трёх попыток с задержкой; прерванные задания возвращаются после истечения двухминутной аренды. Исходники в `storage/import` не удаляются автоматически. Подготовленные локальные копии после успешной отправки в S3 удаляются, если `KEEP_LOCAL_AUDIO` не равен 1. Временные файлы неудачных импортов могут остаться на диске; контролировать свободное место и очищать их только при остановленном worker.
+
+## Резервные копии и восстановление
+
+Запустить первую копию от администратора VPS:
+
+```sh
+sudo sh /opt/music-bot/deploy/backup.sh
 ```
 
-Что делает загрузка с каждым файлом:
+Скрипт делает dump PostgreSQL в собственном формате, проверяет его оглавление, отправляет дамп и SHA-256 в резервный бакет. Затем копирует отсутствующие оригиналы из основного бакета в `backups/masters/`, проверяя их SHA-256. AAC восстанавливается из оригиналов и не дублируется в резервном бакете. Первая копия оригиналов создаёт исходящий трафик; следующие отправляют только новые файлы. Локальные дампы в `storage/backups` автоматически не удаляются: настроить срок хранения с учётом диска.
 
-1. Находит трек в каталоге — по id в имени файла, по ISRC или по названию и длительности (± 3 с).
-2. Копирует оригинал в `storage/masters`, меряет громкость (LUFS) и пик.
-3. Кодирует AAC 256 и 128 кбит/с в HLS (`storage/media`).
-4. Отмечает трек в базе как готовый. Плеер сразу играет полную версию, значок «30 с» пропадает.
+Расписание для установки в `/opt/music-bot`:
 
-Если файл не найден в каталоге или его длительность больше чем на 10 с отличается от каталожной (другая версия,
-концертная, запиканная), он пропускается — в конце печатается список с причинами. Если уверен, что всё верно:
-`--id <id трека>` или `--force`. Повторная загрузка того же файла ничего не перекодирует.
-После успешной загрузки папку `storage/import` можно очистить.
-
-## Переключить бота на сервер
-
-На своём компьютере в `.env` записать `APP_URL=https://<домен>/` и выполнить:
-
-```bash
-pnpm bot:setup
+```sh
+sudo cp deploy/music-backup.service deploy/music-backup.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now music-backup.timer
+sudo systemctl list-timers music-backup.timer
+sudo journalctl -u music-backup.service
 ```
 
-Кнопка «Слушать» откроет приложение с сервера. GitHub Pages можно оставить — там будет версия с фрагментами.
+Успешная загрузка файла не заменяет проверку восстановления. Периодически скачать дамп и `.sha256` из резервного бакета, проверить `sha256sum -c`, восстановить в отдельную пустую базу и сверить число записей. Пример для изолированной проверки на сервере:
 
-## Обновления
-
-- **Код:** `git pull && docker compose up -d --build`.
-- **Каталог** (новые релизы): локально `pnpm catalog`, закоммитить `public/catalog.json`, затем на сервере
-  `git pull && docker compose up -d --build api && docker compose exec api node --import tsx server/import-catalog.ts`.
-- **Бэкап:** база — `docker compose exec db pg_dump -U music music > backup.sql`, файлы — папка `storage/masters`
-  (из неё `media` можно пересобрать).
-
-## Статистика
-
-```bash
-docker compose exec db psql -U music music
+```sh
+docker compose --env-file .env.production exec -T db createdb -U music music_restore_check
+docker compose --env-file .env.production exec -T db pg_restore --no-owner -U music -d music_restore_check < storage/backups/music-TIMESTAMP.dump
+docker compose --env-file .env.production exec -T db psql -U music -d music_restore_check -c 'select count(*) from tracks'
 ```
 
-```sql
--- топ треков за 30 дней (засчитываем от 30 секунд)
-select t.title, count(*) from plays p join tracks t on t.id = p.track_id
-where p.started_at > now() - interval '30 days' and p.seconds >= 30 group by 1 order by 2 desc limit 20;
+Для аварийного восстановления основной базы сначала остановить API и worker, сохранить текущее состояние, затем восстановить согласованную копию. Оригиналы взять из резервного бакета; `track_files.path` содержит пути. Если подготовленные файлы утрачены, повторный `ingest` из оригиналов обнаружит пропажу и пересоздаст их. Не удалять том PostgreSQL при обычном обновлении.
 
--- сколько треков с полной версией
-select status, count(*) from tracks group by 1;
+## Переключение Telegram и проверка
+
+После загрузки первой партии открыть мини-приложение на новом домене и проверить полную песню, перемотку, очередь, паузу и повторное открытие на iOS/Android. Автоматические тесты не заменяют проверку фонового воспроизведения на телефоне.
+
+Для проверки реального Telegram initData можно передать локальный файл через `TELEGRAM_INIT_DATA_FILE` и запустить `server/smoke.ts` на своём компьютере с Node. Файл содержит данные авторизации: не публиковать его. Без этого файла smoke проверяет доступность сервисов, закрытые статические пути и отказ анонимному пользователю.
+
+Кнопку бота переключать на новый HTTPS URL после этих проверок. Действующая демонстрация на GitHub Pages остаётся отдельной публикацией и не меняется при развёртывании Docker. Если нужен закрытый доступ ко всей музыке, отдельно отключить раздачу старых публичных копий: настройки нового сервера на GitHub Pages не действуют.
+
+Ссылки на подготовленное аудио действуют час. Блокировка трека сразу запрещает новые запросы плейлистов, но уже выданная ссылка на файл сохраняется до истечения срока.
+
+## Обновление и проверка проекта
+
+Перед обновлением сделать резервную копию. Затем получить проверенный commit, выполнить build, `up -d --wait`, smoke и проверку первого трека. Миграции применяются под блокировкой и не конфликтуют при одновременном старте API и worker. Откат кода должен быть совместим с текущей схемой базы; для несовместимого отката нужна согласованная копия базы.
+
+```sh
+pnpm typecheck
+pnpm test
+pnpm build
+docker compose -p music-readiness -f deploy/compose.test.yml up -d --wait
+RUN_INTEGRATION=1 DATABASE_URL=postgres://music:integration-only-password@127.0.0.1:55435/music_test S3_ENDPOINT=http://127.0.0.1:19000 S3_REGION=us-east-1 S3_BUCKET=music-test AWS_ACCESS_KEY_ID=integration AWS_SECRET_ACCESS_KEY=integration node --import tsx tests/server.integration.ts
+docker compose -p music-readiness -f deploy/compose.test.yml down
 ```
 
-## Локальная разработка
-
-```bash
-cp .env.example .env.local   # SITE_ADDRESS=:80, HTTP_PORT=8088, DB_PORT=55432, ALLOW_ANON=1 и секреты
-docker compose --env-file .env.local -p music-local up -d --build
-pnpm exec tsx --env-file=.env.local server/import-catalog.ts
-pnpm exec tsx --env-file=.env.local server/ingest.ts storage/import
-open http://localhost:8088
-```
+Сквозные тесты используют отдельную базу `music_test` и S3-эмулятор Moto, синтетический звук и тестовый токен. Они проверяют импорт, повторные попытки, авторизацию, приватность бакета, HLS/Range, блокировку и реальное восстановление дампа. После покупки хранилища обязательна повторная проверка с реальным провайдером: CORS, IAM, скорость и доступность из сетей слушателей.
