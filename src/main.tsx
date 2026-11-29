@@ -3,7 +3,8 @@ import { App } from "./App";
 import { library, loadCatalog } from "./catalog";
 import { loadLikes } from "./likes";
 import { loadPlaylists } from "./playlists";
-import { mountSources, restore } from "./player";
+import { loadRecent } from "./history";
+import { loadLastPlay, mountSources, recommend, restore } from "./player";
 import { go } from "./router";
 import { initTelegram, startParam, tg } from "./telegram";
 import "./styles.css";
@@ -22,9 +23,9 @@ tg?.onEvent("themeChanged", applyTheme);
 // No top-level await: older Telegram WebViews (Safari 14 / Chrome 87) don't support it.
 void (async () => {
 try {
-  await Promise.all([loadCatalog(), loadLikes(), loadPlaylists()]);
+  await Promise.all([loadCatalog(), loadLikes(), loadPlaylists(), loadRecent(), loadLastPlay()]);
   mountSources(document.getElementById("audio") as HTMLAudioElement, document.getElementById("yt-host")!);
-  restore();
+  if (!restore()) recommend();
 
   // Deep links: t.me/<bot>/<app>?startapp=album_123 | artist_456
   const m = startParam()?.match(/^(album|artist)_(\d+)$/);

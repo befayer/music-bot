@@ -35,3 +35,4 @@ export const useLikes = () =>
     (l) => (listeners.add(l), () => listeners.delete(l)),
     () => likes,
   );
+export const getLikes = () => likes;

@@ -2,7 +2,9 @@ import { useSyncExternalStore } from "react";
 import { albumOf, artistsLine, library } from "./catalog";
 import { API } from "./catalog";
 import { createFileSource, createPreviewSource, createStreamSource, createYouTubeSource, type Source, type SourceEvents } from "./sources";
-import { tg } from "./telegram";
+import { pushRecent } from "./history";
+import { trackOfDay, wave } from "./recommend";
+import { storage, tg } from "./telegram";
 import type { Track } from "./types";
 
 export type Repeat = "off" | "all" | "one";
@@ -20,11 +22,14 @@ export type PlayerState = {
   shuffle: boolean;
   repeat: Repeat;
   error: string | null;
+  /** Why this track is loaded without being started: the last one listened to, or today's recommendation. */
+  origin: "last" | "pick" | null;
 };
+type Saved = Partial<Pick<PlayerState, "queue" | "index" | "context" | "position" | "shuffle" | "repeat">> & { ordered?: number[]; savedAt?: number };
 
 const saved = (() => {
   try {
-    return JSON.parse(localStorage.getItem("player") ?? "{}") as Partial<PlayerState>;
+    return JSON.parse(localStorage.getItem("player") ?? "{}") as Saved;
   } catch {
     return {};
   }
@@ -42,6 +47,7 @@ let state: PlayerState = {
   shuffle: saved.shuffle ?? false,
   repeat: saved.repeat ?? "off",
   error: null,
+  origin: null,
 };
 /** The queue in its original order, to restore when shuffle is turned off. */
 let ordered: number[] = [];
@@ -69,7 +75,12 @@ let youtube: Source | null = null;
 
 const events = (name: SourceName): SourceEvents => ({
   time: (position, duration) => state.source === name && set({ position, duration: duration || currentTrack()?.duration || 0 }),
-  playing: (playing) => state.source === name && set({ playing }),
+  playing: (playing) => {
+    if (state.source !== name) return;
+    // A loaded-but-not-started track (last one / today's pick) counts as listened once it actually plays.
+    if (playing && state.origin) pushRecent(state.queue[state.index]!);
+    set(playing ? { playing, origin: null } : { playing });
+  },
   loading: (loading) => state.source === name && set({ loading }),
   ended: () => state.source === name && onEnded(),
   error: (kind) => {
@@ -102,6 +113,10 @@ function start(t: Track, autoplay: boolean, force?: "preview", startAt = 0) {
   set({ source: kind, error: null, position: startAt, duration: kind === "preview" ? 30 : t.duration, playing: false });
   next.load(kind === "file" ? `${import.meta.env.BASE_URL}${t.audioUrl}` : kind === "youtube" ? t.yt! : String(t.id), autoplay, startAt);
   updateMediaSession(t);
+  if (autoplay) {
+    if (state.origin) set({ origin: null });
+    pushRecent(t.id);
+  }
   persist();
 }
 
@@ -211,25 +226,62 @@ export function jumpTo(queueIndex: number) {
 // ───────────── persistence ─────────────
 
 function persist() {
+  if (state.origin === "pick") return; // a recommendation nobody has played yet is not «the last track»
+  const savedAt = Date.now();
   try {
     localStorage.setItem(
       "player",
-      JSON.stringify({ queue: state.queue.slice(0, 500), index: state.index, context: state.context, shuffle: state.shuffle, repeat: state.repeat, position: state.position, ordered: ordered.slice(0, 500) }),
+      JSON.stringify({ queue: state.queue.slice(0, 500), index: state.index, context: state.context, shuffle: state.shuffle, repeat: state.repeat, position: state.position, ordered: ordered.slice(0, 500), savedAt }),
     );
   } catch {
     /* ignore */
   }
+  persistCloud(savedAt);
 }
 setInterval(() => state.playing && persist(), 5000);
 
-/** Put back the last queue (paused) after the app reopens. */
-export function restore() {
-  const s = saved as Partial<PlayerState> & { ordered?: number[] };
+/** A compact copy in Telegram CloudStorage, so the other device opens on the same track. Throttled. */
+let cloudAt = 0;
+let cloudTrack = -1;
+function persistCloud(savedAt: number) {
+  const cur = state.queue[state.index];
+  if (cur === undefined || (cur === cloudTrack && savedAt - cloudAt < 30_000)) return;
+  cloudAt = savedAt;
+  cloudTrack = cur;
+  const from = Math.max(0, state.index - 20);
+  storage.set("lastPlay", JSON.stringify({ queue: state.queue.slice(from, from + 120), index: state.index - from, context: state.context, position: Math.floor(state.position), savedAt }));
+}
+
+let cloudSaved: Saved | null = null;
+export async function loadLastPlay() {
+  try {
+    const v = await storage.get("lastPlay");
+    cloudSaved = v ? (JSON.parse(v) as Saved) : null;
+  } catch {
+    cloudSaved = null;
+  }
+}
+
+/** Put back the last track (paused) — from this device or, if newer, from the other one. */
+export function restore(): boolean {
+  const local = saved;
+  const s = cloudSaved && (cloudSaved.savedAt ?? 0) > (local.savedAt ?? 0) ? cloudSaved : local;
   const ids = (s.queue ?? []).filter((id) => library().track.has(id));
-  if (!ids.length || s.index === undefined || s.index < 0 || s.index >= ids.length) return;
+  if (!ids.length || s.index === undefined || s.index < 0 || s.index >= ids.length) return false;
   ordered = (s.ordered ?? ids).filter((id) => library().track.has(id));
-  set({ queue: ids, index: s.index, context: s.context ?? "" });
+  set({ queue: ids, index: s.index, context: s.context ?? "", origin: "last" });
   start(currentTrack()!, false, undefined, s.position ?? 0);
+  return true;
+}
+
+/** No history: load today's recommendation (paused) with «Моя волна» queued after it. */
+export function recommend() {
+  const t = trackOfDay();
+  if (!t) return;
+  const ids = wave(t.id);
+  ordered = ids;
+  set({ queue: ids, index: 0, context: "Моя волна", origin: "pick", shuffle: false });
+  start(t, false);
 }
 
 // ───────────── lock screen ─────────────

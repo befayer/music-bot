@@ -1,12 +1,15 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { albumOf, formatFans, formatTotal, isStudio, library, plural, search, TYPE_LABEL, year } from "./catalog";
+import { albumOf, formatFans, formatTime, formatTotal, isStudio, library, plural, search, TYPE_LABEL, year } from "./catalog";
 import { AlbumCard, Cover, Explicit, PlayButtons, PlaylistCard, PlaylistCover, Shelf, TrackRow } from "./components";
 import { collections, getCollection } from "./collections";
 import { openMenu } from "./menus";
 import { getPlaylist, moveTrack, removeTrack, usePlaylists } from "./playlists";
-import { ArrowDown, ArrowUp, Back, Chevron, Close, Plus, Search as SearchIcon } from "./icons";
+import { ArrowDown, ArrowUp, Back, Chevron, Close, Pause, Play, Plus, Search as SearchIcon } from "./icons";
 import { useLikes } from "./likes";
-import { back, canGoBack, go, switchTab, useRouter } from "./router";
+import { useRecent } from "./history";
+import { currentTrack, playList, playTrackIn, toggle, usePlayer } from "./player";
+import { isFull, wave } from "./recommend";
+import { back, canGoBack, go, openSheet, switchTab, useRouter } from "./router";
 import { haptic, tg } from "./telegram";
 import type { Album, Artist } from "./types";
 
@@ -56,6 +59,7 @@ export function HomeScreen() {
   const l = library();
   const likes = useLikes();
   const playlists = usePlaylists();
+  const recentIds = useRecent().filter((id) => l.track.has(id));
   const latest = useMemo(() => [...l.albums].sort((a, b) => b.released.localeCompare(a.released)).slice(0, 12), [l]);
   const fullTracks = useMemo(() => {
     const seen = new Set<string>();
@@ -76,9 +80,15 @@ export function HomeScreen() {
         <h1>{name ? `${hello}, ${name}` : hello}</h1>
       </header>
 
-      {l.artists.map((artist) => (
-        <ArtistHero key={artist.id} artist={artist} />
-      ))}
+      <NowCard />
+
+      {recentIds.length > 1 && (
+        <Shelf title="Недавно слушали">
+          {recentIds.slice(0, 15).map((id) => (
+            <TrackCard key={id} id={id} list={recentIds} context="Недавно слушали" />
+          ))}
+        </Shelf>
+      )}
 
       <Shelf title="Подборки">
         {collections().map((c) => (
@@ -93,6 +103,10 @@ export function HomeScreen() {
           ))}
         </Shelf>
       )}
+
+      {l.artists.map((artist) => (
+        <ArtistHero key={artist.id} artist={artist} />
+      ))}
 
       {fullTracks.length > 0 && (
         <section className="block">
@@ -148,6 +162,70 @@ export function HomeScreen() {
       })}
       <Footer />
     </div>
+  );
+}
+
+/** Top of the home screen: the last track listened to (or today's pick), ready to continue. */
+function NowCard() {
+  const p = usePlayer();
+  const t = currentTrack(p);
+  if (!t) return null;
+  const album = albumOf(t);
+  const started = p.position > 1;
+  const kicker = p.playing ? "Сейчас играет" : p.origin === "pick" ? "Трек дня · рекомендуем" : p.origin === "last" ? "Вы слушали последним" : "На паузе";
+  const label = p.playing ? "Пауза" : started ? "Продолжить" : "Слушать";
+  const pct = p.duration ? Math.min(100, (p.position / p.duration) * 100) : 0;
+  return (
+    <section className="now-card">
+      <div className="now-bg" style={{ backgroundImage: `url(${album.cover})` }} />
+      <div className="now-kicker">{kicker}</div>
+      <button className="now-main" onClick={() => (haptic.tap(), openSheet(true))}>
+        <Cover src={album.cover} size={112} radius={10} className={`now-cover${p.playing ? " playing" : ""}`} />
+        <div className="now-text">
+          <div className="now-title">
+            <span>{t.title}</span>
+            {t.explicit && <Explicit />}
+          </div>
+          <div className="now-artist ellipsis">{t.artists.join(", ")}</div>
+          {p.context && <div className="now-context ellipsis">{p.origin === "pick" ? "Дальше — Моя волна" : `Из «${p.context}»`}</div>}
+          {!isFull(t) && <span className="badge now-badge">30 с</span>}
+        </div>
+      </button>
+      {started && (
+        <div className="now-progress">
+          <div className="now-bar">
+            <div style={{ width: `${pct}%` }} />
+          </div>
+          <span>осталось {formatTime(Math.max(0, p.duration - p.position))}</span>
+        </div>
+      )}
+      <div className="play-buttons">
+        <button className="btn primary" onClick={() => (haptic.impact(), toggle())}>
+          {p.loading && p.playing ? <span className="spinner light" /> : p.playing ? <Pause size={18} /> : <Play size={18} />}
+          {label}
+        </button>
+        <button
+          className="btn"
+          onClick={() => {
+            haptic.impact();
+            playList(wave(), "Моя волна", undefined, { shuffle: false });
+          }}
+        >
+          Моя волна
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function TrackCard({ id, list, context }: { id: number; list: number[]; context: string }) {
+  const t = library().track.get(id)!;
+  return (
+    <button className="album-card" onClick={() => (haptic.tap(), playTrackIn(list, id, context))}>
+      <Cover src={albumOf(t).cover} radius={10} className="album-card-cover" />
+      <div className="album-card-title ellipsis">{t.title}</div>
+      <div className="album-card-sub ellipsis">{t.artists.join(", ")}</div>
+    </button>
   );
 }
 
