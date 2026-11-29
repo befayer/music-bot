@@ -1,0 +1,13 @@
+# HTTPS certificates are issued automatically (Let's Encrypt) for SITE_ADDRESS, e.g. music.example.ru.
+# Locally: SITE_ADDRESS=:80 serves plain HTTP.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+
+	handle {
+		reverse_proxy web:80
+	}
+}

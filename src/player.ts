@@ -1,9 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { albumOf, artistsLine, library } from "./catalog";
-import { createPreviewSource, createYouTubeSource, type Source, type SourceEvents } from "./sources";
+import { API } from "./catalog";
+import { createPreviewSource, createStreamSource, createYouTubeSource, type Source, type SourceEvents } from "./sources";
+import { tg } from "./telegram";
 import type { Track } from "./types";
 
 export type Repeat = "off" | "all" | "one";
+export type SourceName = "stream" | "youtube" | "preview";
 export type PlayerState = {
   queue: number[];
   index: number;
@@ -13,7 +16,7 @@ export type PlayerState = {
   loading: boolean;
   position: number;
   duration: number;
-  source: "youtube" | "preview" | null;
+  source: SourceName | null;
   shuffle: boolean;
   repeat: Repeat;
   error: string | null;
@@ -60,9 +63,10 @@ export const currentTrack = (s = state): Track | undefined => library().track.ge
 
 let active: Source | null = null;
 let preview: Source | null = null;
+let stream: Source | null = null;
 let youtube: Source | null = null;
 
-const events = (name: "youtube" | "preview"): SourceEvents => ({
+const events = (name: SourceName): SourceEvents => ({
   time: (position, duration) => state.source === name && set({ position, duration: duration || currentTrack()?.duration || 0 }),
   playing: (playing) => state.source === name && set({ playing }),
   loading: (loading) => state.source === name && set({ loading }),
@@ -70,14 +74,15 @@ const events = (name: "youtube" | "preview"): SourceEvents => ({
   error: (kind) => {
     if (state.source !== name) return;
     const t = currentTrack();
-    // Full version blocked for embedding → fall back to the preview.
-    if (name === "youtube" && kind === "unavailable" && t) return start(t, true, "preview");
+    // Full version unavailable (not on our server / blocked for embedding) → fall back to the preview.
+    if (name !== "preview" && kind === "unavailable" && t) return start(t, true, "preview");
     set({ error: kind === "network" ? "Нет соединения — не удалось загрузить трек" : "Трек недоступен", playing: false, loading: false });
   },
 });
 
 export function mountSources(audio: HTMLAudioElement, ytHost: HTMLElement) {
   preview = createPreviewSource(audio, events("preview"));
+  stream = createStreamSource(audio, events("stream"), { api: API, initData: () => tg?.initData ?? null });
   const makeYouTube = () => (youtube ??= createYouTubeSource(ytHost, events("youtube")));
   if (library().tracks.some((t) => t.yt)) makeYouTube();
   getYouTube = makeYouTube;
@@ -88,8 +93,8 @@ let getYouTube: () => Source = () => {
 };
 
 function start(t: Track, autoplay: boolean, force?: "preview", startAt = 0) {
-  const kind = t.yt && force !== "preview" ? "youtube" : "preview";
-  const next = kind === "youtube" ? getYouTube() : preview!;
+  const kind: SourceName = force === "preview" ? "preview" : t.audio ? "stream" : t.yt ? "youtube" : "preview";
+  const next = kind === "youtube" ? getYouTube() : kind === "stream" ? stream! : preview!;
   if (active && active !== next) active.stop();
   active = next;
   set({ source: kind, error: null, position: startAt, duration: kind === "preview" ? 30 : t.duration, playing: false });

@@ -5,3 +5,5 @@ dist/
 !.env.example
 .DS_Store
 .wrangler/
+storage/
+data/youtube-channels.json

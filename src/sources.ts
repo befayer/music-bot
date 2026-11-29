@@ -1,5 +1,6 @@
 /**
  * Playback sources. Each one plays a catalog track and reports time/state through callbacks.
+ *  - stream: full track from our server (HLS: AAC 256/128, signed links — see server/main.ts)
  *  - youtube: full official version, YouTube IFrame player (must stay visible, ≥200×200 px — see .yt-host in CSS)
  *  - preview: 30-second Deezer preview in an <audio> element
  * Swap or add a source (licensed files, another provider) here without touching the UI.
@@ -91,6 +92,109 @@ export function createPreviewSource(audio: HTMLAudioElement, on: SourceEvents): 
     stop() {
       token++;
       audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    },
+  };
+}
+
+// ───────────── our server (HLS) ─────────────
+
+type HlsInstance = { loadSource(u: string): void; attachMedia(a: HTMLMediaElement): void; destroy(): void; on(e: string, cb: (e: unknown, d: { fatal?: boolean }) => void): void };
+
+export function createStreamSource(audio: HTMLAudioElement, on: SourceEvents, opts: { api: string; initData: () => string | null }): Source {
+  let token = 0;
+  let mine = false; // the shared <audio> currently plays our stream (not the preview)
+  let hls: HlsInstance | null = null;
+  let play: { t: string; listened: number; last: number } | null = null;
+  const native = !!audio.canPlayType("application/vnd.apple.mpegurl");
+
+  /** Report how long the current track was listened to (server keeps the max, so repeating is fine). */
+  const flush = (completed = false) => {
+    if (!play || play.listened < 1) return;
+    const body = JSON.stringify({ t: play.t, seconds: Math.round(play.listened), completed });
+    if (!navigator.sendBeacon?.(`${opts.api}/plays`, body)) void fetch(`${opts.api}/plays`, { method: "POST", body, keepalive: true }).catch(() => {});
+  };
+  addEventListener("pagehide", () => flush());
+  document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush());
+
+  audio.addEventListener("timeupdate", () => {
+    if (!mine || !play) return;
+    const d = audio.currentTime - play.last;
+    if (!audio.paused && d > 0 && d < 2) play.listened += d;
+    play.last = audio.currentTime;
+  });
+  const real = () => mine && audio.src !== SILENCE;
+  audio.addEventListener("timeupdate", () => real() && on.time(audio.currentTime, Number.isFinite(audio.duration) ? audio.duration : 0));
+  audio.addEventListener("playing", () => real() && (on.loading(false), on.playing(true)));
+  audio.addEventListener("pause", () => mine && on.playing(false));
+  audio.addEventListener("waiting", () => real() && on.loading(true));
+  audio.addEventListener("ended", () => real() && (flush(true), on.ended()));
+  audio.addEventListener("error", () => real() && !hls && !!audio.src && (on.loading(false), on.error("network")));
+
+  const detach = () => {
+    hls?.destroy();
+    hls = null;
+  };
+
+  return {
+    load(id, autoplay, startAt = 0) {
+      flush();
+      const my = ++token;
+      mine = true;
+      play = null;
+      detach();
+      on.loading(true);
+      on.time(startAt, 0);
+      // iOS only lets a gesture start audio: start silence now, swap in the stream when the link arrives.
+      if (autoplay) {
+        audio.src = SILENCE;
+        audio.play().catch(() => {});
+      }
+      const initData = opts.initData();
+      fetch(`${opts.api}/play`, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...(initData ? { "x-telegram-init-data": initData } : {}) },
+        body: JSON.stringify({ trackId: Number(id) }),
+      })
+        .then(async (res) => {
+          if (my !== token) return;
+          if (!res.ok) return on.loading(false), on.error(res.status >= 500 ? "network" : "unavailable");
+          const r = (await res.json()) as { url: string; gain: number; playToken: string };
+          if (my !== token) return;
+          play = { t: r.playToken, listened: 0, last: startAt };
+          // Loudness: only turn loud masters down (boosting would need Web Audio, which breaks iOS background play).
+          audio.volume = r.gain < 0 ? Math.max(0.1, 10 ** (r.gain / 20)) : 1;
+          const url = new URL(r.url, location.href).href;
+          if (native) {
+            audio.src = url;
+            if (startAt) audio.addEventListener("loadedmetadata", () => (audio.currentTime = startAt), { once: true });
+          } else {
+            const { default: Hls } = await import("hls.js");
+            if (my !== token) return;
+            if (!Hls.isSupported()) return on.loading(false), on.error("unavailable");
+            const h = new Hls({ startPosition: startAt || -1 }) as unknown as HlsInstance;
+            hls = h;
+            h.on(Hls.Events.ERROR, (_e, d) => d.fatal && my === token && (on.loading(false), on.error("network")));
+            h.loadSource(url);
+            h.attachMedia(audio);
+          }
+          if (autoplay) audio.play().catch(() => on.playing(false));
+          else on.loading(false);
+        })
+        .catch(() => my === token && (on.loading(false), on.error("network")));
+    },
+    play: () => void audio.play().catch(() => {}),
+    pause: () => audio.pause(),
+    seek: (s) => void (audio.currentTime = s),
+    stop() {
+      flush();
+      token++;
+      mine = false;
+      play = null;
+      detach();
+      audio.pause();
+      audio.volume = 1;
       audio.removeAttribute("src");
       audio.load();
     },

@@ -61,7 +61,7 @@ export const TrackRow = memo(function TrackRow({ track, list, context, index, sh
           {track.explicit && <Explicit />}
         </div>
         <div className="row-sub ellipsis">
-          {!track.yt && <span className="badge">30 с</span>}
+          {!track.audio && !track.yt && <span className="badge">30 с</span>}
           {artistsLine(track)}
         </div>
       </div>

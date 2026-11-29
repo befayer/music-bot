@@ -77,6 +77,7 @@ type DzTrack = {
   explicit_content_lyrics: number;
   artist: { id: number; name: string };
   contributors?: { name: string }[];
+  isrc?: string;
   disk_number?: number;
   track_position?: number;
 };
@@ -130,6 +131,7 @@ async function loadArtist(cfg: ArtistConfig) {
         duration: t.duration,
         explicit: [1, 4].includes(t.explicit_content_lyrics) || t.explicit_lyrics,
         rank: t.rank,
+        ...(full.isrc ? { isrc: full.isrc } : {}),
       });
       kept.push(t.id);
     }

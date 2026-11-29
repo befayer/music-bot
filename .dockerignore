@@ -1,0 +1,9 @@
+node_modules
+dist
+storage
+.env
+.env.*
+.git
+.wrangler
+data/youtube-cache.json
+data/youtube-channels.json

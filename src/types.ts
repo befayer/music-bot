@@ -42,6 +42,10 @@ export type Track = {
   duration: number;
   explicit: boolean;
   rank: number;
+  /** International Standard Recording Code — matches audio files to catalog tracks. */
+  isrc?: string;
+  /** Full track is on our server (set by the API from the database). */
+  audio?: boolean;
   /** Full official version on YouTube (Topic/official channel), if found. */
   yt?: string;
 };

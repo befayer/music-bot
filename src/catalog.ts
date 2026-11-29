@@ -8,10 +8,23 @@ export type Library = Catalog & {
 
 let lib: Library | null = null;
 
-export async function loadCatalog(): Promise<Library> {
+/** Our API (same origin). Absent on static hosting (GitHub Pages) — then the static catalog is used. */
+export const API = `${import.meta.env.BASE_URL}api`;
+
+async function fetchCatalog(): Promise<Catalog> {
+  try {
+    const res = await fetch(`${API}/catalog`, { cache: "no-cache" });
+    if (res.ok && res.headers.get("content-type")?.includes("json")) return (await res.json()) as Catalog;
+  } catch {
+    /* no API here */
+  }
   const res = await fetch(`${import.meta.env.BASE_URL}catalog.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`catalog: ${res.status}`);
-  const c = (await res.json()) as Catalog;
+  return (await res.json()) as Catalog;
+}
+
+export async function loadCatalog(): Promise<Library> {
+  const c = await fetchCatalog();
   lib = {
     ...c,
     track: new Map(c.tracks.map((t) => [t.id, t])),

@@ -1,0 +1,28 @@
+# ${MEDIA_SECRET} is filled in from the environment when the container starts (nginx image envsubst).
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    # Audio: only with a link signed by the API (server/auth.ts → mediaUrl), valid for a few hours.
+    location /media/ {
+        secure_link $arg_md5,$arg_expires;
+        secure_link_md5 "$secure_link_expires$uri ${MEDIA_SECRET}";
+        if ($secure_link = "") { return 403; }
+        if ($secure_link = "0") { return 410; }
+
+        alias /srv/media/;
+        types { audio/mp4 mp4; }
+        add_header Cache-Control "private, max-age=43200" always;
+        add_header Access-Control-Allow-Origin "*" always;
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -10,9 +10,16 @@
     "typecheck": "tsc --noEmit",
     "catalog": "tsx --env-file-if-exists=.env scripts/catalog.ts",
     "bot:setup": "tsx --env-file-if-exists=.env scripts/bot-setup.ts",
-    "release": "sh scripts/deploy.sh"
+    "release": "sh scripts/deploy.sh",
+    "server": "tsx watch --env-file-if-exists=.env server/main.ts",
+    "db:catalog": "tsx --env-file-if-exists=.env server/import-catalog.ts",
+    "ingest": "tsx --env-file-if-exists=.env server/ingest.ts"
   },
   "dependencies": {
+    "@hono/node-server": "1.14.4",
+    "hls.js": "1.6.5",
+    "hono": "4.7.10",
+    "postgres": "3.4.7",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
